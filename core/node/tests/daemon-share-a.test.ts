@@ -49,7 +49,8 @@ describe('sharing a directory with another machine', () => {
 
   it('the host mounts it as /mnt/NAME, both sides see each other\'s changes, and stopping unmounts it', async () => {
     const { me, remote } = await shared()
-    expect(await remote.run('cat /mnt/demo/hello.txt')).toContain('from the machine')
+    // the host mounts it a moment after the machine reports the share
+    await eventually(async () => (await remote.run('cat /mnt/demo/hello.txt')).includes('from the machine'), 'the host to mount the share')
     await remote.run('echo from the host > /mnt/demo/h.txt')
     await eventually(async () => (await local(me, 'cat /tmp/data/h.txt')) === 'from the host', 'the machine to have the file the host wrote')
     expect(await local(me, 'share -l')).toContain('demo')
@@ -60,7 +61,8 @@ describe('sharing a directory with another machine', () => {
 
   it('a read-only share cannot be changed from the host', async () => {
     const { me, remote } = await shared('-r')
-    expect(await remote.run('cat /mnt/demo/hello.txt')).toContain('from the machine')
+    // the host mounts it a moment after the machine reports the share
+    await eventually(async () => (await remote.run('cat /mnt/demo/hello.txt')).includes('from the machine'), 'the host to mount the share')
     await remote.run('echo changed > /mnt/demo/hello.txt')
     await new Promise(resolve => setTimeout(resolve, 1500))
     expect(await local(me, 'cat /tmp/data/hello.txt')).toBe('from the machine')

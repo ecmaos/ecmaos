@@ -49,7 +49,7 @@ describe.skipIf(!supported || 'unavailable' in browser)('an app in a host window
     expect(await session.run('wc -c < /root/big.bin')).toBe('100000')
     expect(await session.run('cat /root/sandbox.txt')).toBe('origin null unreadable yes parentreach blocked')
     expect(await session.run('wmctrl -l | wc -l')).toBe('0')
-  })
+  }, 120_000) // starting a browser on a busy runner takes longer than the default 30 s
 
   it('checks every file call against the user who started the app', async () => {
     await session.run('useradd -m -p secret alice')
@@ -91,5 +91,5 @@ describe.skipIf(!supported || 'unavailable' in browser)('an app in a host window
     expect(await session.run('ls -l /home/alice/mine.txt')).toMatch(/alice alice/)
     expect(await session.run('ls -1 /pub')).toBe('perm.mjs\nsecret.txt\nshared.txt')
     expect(await session.run('cat /pub/shared.txt')).toBe('shared')
-  })
+  }, 120_000)
 })

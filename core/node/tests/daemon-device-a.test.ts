@@ -93,11 +93,12 @@ describe('using a device of another machine: loopback and files', () => {
 
     // a second device of the same host: a regular file is read to its end, which ends the device
     const mark = me.output.length
-    me.send(`attach root@127.0.0.1:${port}/log\r`)
+    // not named `log`: /dev/log is the system log's own socket
+    me.send(`attach root@127.0.0.1:${port}/log ended\r`)
     await me.waitFor('unlocks your key', mark)
     me.send('root\r')
-    await me.waitFor('Attached log', mark)
-    await eventually(async () => !(await local(me, 'ls /dev')).match(/\blog\b/), 'the device to go when the file ended')
+    await me.waitFor('as /dev/ended', mark)
+    await eventually(async () => !(await local(me, 'ls /dev')).match(/\bended\b/), 'the device to go when the file ended')
     void code
   })
 })

@@ -36,10 +36,10 @@ const withValue = ['text', 'title', 'entry-text', 'ok-label', 'cancel-label', 'w
 
 /** The text of a message: `\n` is a newline, and Pango markup (`<b>`, `&amp;`) is shown as the plain text it stands for */
 export function plain(text) {
-  return text
-    .replace(/\\n/g, '\n')
-    .replace(/<\/?[a-zA-Z][^>]*>/g, '')
-    .replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&apos;/g, "'").replace(/&amp;/g, '&')
+  // strip until nothing changes, so `<<b>script>` cannot leave a tag behind
+  let stripped = text.replace(/\\n/g, '\n')
+  for (let previous; previous !== stripped;) { previous = stripped; stripped = stripped.replace(/<\/?[a-zA-Z][^>]*>/g, '') }
+  return stripped.replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&apos;/g, "'").replace(/&amp;/g, '&')
 }
 
 /** One line from standard input without its newline, or undefined at the end of input */

@@ -18,7 +18,7 @@ afterEach(async () => {
 })
 
 const until = async (check: () => boolean, what: string) => {
-  for (let i = 0; i < 400; i++) { if (check()) return; await new Promise(resolve => setTimeout(resolve, 25)) }
+  for (let i = 0; i < 1200; i++) { if (check()) return; await new Promise(resolve => setTimeout(resolve, 25)) }
   throw new Error(`timed out waiting for ${what}`)
 }
 

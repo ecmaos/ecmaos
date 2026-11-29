@@ -176,7 +176,7 @@ export function evaluateMarker(text, env) {
     const token = tokens[at++]
     if (token?.type === 'string') return { text: token.value }
     if (token?.type === 'variable') {
-      const key = token.value.replace(/^python_implementation$/, 'platform_python_implementation').replace(/^extra$/, 'extra')
+      const key = token.value.replace(/^python_implementation$/, 'platform_python_implementation')
       if (!(key in env)) throw new Error(`Invalid marker variable: ${token.value}`)
       return { text: env[key], variable: key }
     }

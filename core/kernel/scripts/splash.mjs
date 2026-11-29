@@ -19,7 +19,7 @@ const root = path.resolve(import.meta.dirname, '..')
 const text = process.env.FIGLET_TEXT || 'ECMAOS'
 figlet.parseFont('Poison', font)
 const logo = figlet.textSync(text, { font: 'Poison' }).replace(/\s+$/, '').split('\n').map(line => line.replace(/\s+$/, '')).join('\n')
-const escape = value => value.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+const escape = value => value.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
 
 const block = `<!--splash:start-->
     <style>

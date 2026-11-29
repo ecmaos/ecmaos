@@ -80,7 +80,7 @@ export class ModuleCatalog {
     if (!response.ok) throw new Error(`${name}: ${response.status} ${response.statusText}`)
     const bytes = new Uint8Array(await response.arrayBuffer())
     const sha = globalThis.crypto?.subtle ? hex(await globalThis.crypto.subtle.digest('SHA-256', bytes as BufferSource)) : undefined
-    if (sha && sha !== entry.sha256) throw new Error(`${name}: the download does not match the catalog`)
+    if (sha && sha !== entry.sha256) throw new Error(`${name}: the download does not match the catalog (${bytes.length} bytes, sha256 ${sha.slice(0, 12)}; the catalog has ${entry.size} bytes, ${entry.sha256.slice(0, 12)})`)
 
     const dir = `${this.host.dir()}/kernel`
     await this.host.fs.mkdir(dir, { recursive: true })
