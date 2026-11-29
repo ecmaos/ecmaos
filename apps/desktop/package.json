@@ -1,0 +1,50 @@
+{
+  "name": "@ecmaos-apps/desktop",
+  "version": "0.1.0",
+  "description": "A desktop environment for ecmaOS: taskbar, launcher and terminal windows",
+  "license": "MIT OR Apache-2.0",
+  "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ecmaos/ecmaos.git",
+    "directory": "apps/desktop"
+  },
+  "homepage": "https://ecmaos.sh",
+  "bin": {
+    "startx": "dist/index.js",
+    "desktop": "dist/index.js"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "build": "tsc && esbuild src/index.ts --bundle --sourcemap --platform=neutral --format=esm --outfile=dist/index.js --banner:js=#!/bin/app",
+    "dev": "esbuild src/index.ts --bundle --sourcemap --platform=neutral --format=esm --outfile=dist/index.js --banner:js=#!/bin/app --watch",
+    "test": "vitest run",
+    "publish:dev": "npm run build && npm publish --registry=http://localhost:4873",
+    "republish:dev": "npm run unpublish:dev && npm run publish:dev",
+    "unpublish:dev": "npm unpublish @ecmaos-apps/desktop --registry=http://localhost:4873 --force"
+  },
+  "devDependencies": {
+    "@ecmaos/config-typescript": "workspace:^",
+    "@ecmaos/types": "workspace:^",
+    "esbuild": "^0.28.2",
+    "typescript": "^7.0.2",
+    "vitest": "^5.0.5"
+  },
+  "ecmaos": {
+    "app": {
+      "title": "Desktop",
+      "privileged": true
+    }
+  }
+}

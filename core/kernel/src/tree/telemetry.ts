@@ -1,34 +1,49 @@
-import type { Kernel, TelemetryOptions } from '@ecmaos/types'
-import { trace } from '@opentelemetry/api'
-import { WebTracerProvider } from '@opentelemetry/sdk-trace-web'
-import { ZoneContextManager } from '@opentelemetry/context-zone'
-import { DocumentLoadInstrumentation } from '@opentelemetry/instrumentation-document-load'
-import { registerInstrumentations } from '@opentelemetry/instrumentation'
-import { OTLPTraceExporter } from '@opentelemetry/exporter-trace-otlp-http'
-import { BatchSpanProcessor, SimpleSpanProcessor } from '@opentelemetry/sdk-trace-base'
+import type { KernelContext, TelemetryOptions } from '@ecmaos/types'
+import { context, trace } from '@opentelemetry/api'
 
+/**
+ * Tracing is optional and the web OpenTelemetry stack is browser-only: `@opentelemetry/context-zone` patches
+ * globals (zone.js) and breaks `MessagePort` dispatch in Node. It is therefore imported on demand by `init()`,
+ * and only in a browser, never at module load.
+ */
 export class Telemetry {
-  private _kernel: Kernel
-  private _provider?: WebTracerProvider
+  private _ctx: KernelContext
+  private _provider?: { forceFlush?: () => Promise<void> }
   private _active: boolean = false
 
-  get kernel() { return this._kernel }
   get active() { return this._active }
 
   constructor(options: TelemetryOptions) {
-    this._kernel = options.kernel
-    const endpoint = import.meta.env.ECMAOS_OPENTELEMETRY_ENDPOINT
+    this._ctx = options.context
+  }
 
-    if (endpoint) {
-      try {
-        this._initialize(endpoint)
-      } catch (error) {
-        this._kernel.log.error(`Failed to initialize OpenTelemetry: ${error}`)
-      }
+  /** Starts tracing when an endpoint is configured and a DOM is present; otherwise a no-op. */
+  async init() {
+    const endpoint = import.meta.env.ECMAOS_OPENTELEMETRY_ENDPOINT
+    if (!endpoint || !globalThis.document || this._active) return
+
+    try {
+      await this._initialize(endpoint)
+    } catch (error) {
+      this._ctx.log.error(`Failed to initialize OpenTelemetry: ${error}`)
     }
   }
 
-  private _initialize(endpoint: string) {
+  private async _initialize(endpoint: string) {
+    const [
+      { BatchSpanProcessor, SimpleSpanProcessor, TracerProvider },
+      { ZoneContextManager },
+      { DocumentLoadInstrumentation },
+      { registerInstrumentations },
+      { OTLPTraceExporter }
+    ] = await Promise.all([
+      import('@opentelemetry/sdk-trace'),
+      import('@opentelemetry/context-zone'),
+      import('@opentelemetry/instrumentation-document-load'),
+      import('@opentelemetry/instrumentation'),
+      import('@opentelemetry/exporter-trace-otlp-http')
+    ])
+
     const exporter = new OTLPTraceExporter({
       url: endpoint,
       headers: {}
@@ -36,20 +51,20 @@ export class Telemetry {
 
     const useSimpleProcessor = import.meta.env.ECMAOS_OPENTELEMETRY_SIMPLE_PROCESSOR === 'true'
     const spanProcessor = useSimpleProcessor
-      ? new SimpleSpanProcessor(exporter)
-      : new BatchSpanProcessor(exporter, {
+      ? new SimpleSpanProcessor({ exporter })
+      : new BatchSpanProcessor({
+          exporter,
           scheduledDelayMillis: 100,
           maxQueueSize: 2048,
           maxExportBatchSize: 512
         })
 
-    this._provider = new WebTracerProvider({
+    const provider = new TracerProvider({
       spanProcessors: [spanProcessor]
     })
 
-    this._provider.register({
-      contextManager: new ZoneContextManager()
-    })
+    trace.setGlobalTracerProvider(provider)
+    context.setGlobalContextManager(new ZoneContextManager().enable())
 
     registerInstrumentations({
       instrumentations: [
@@ -57,8 +72,9 @@ export class Telemetry {
       ]
     })
 
+    this._provider = provider
     this._active = true
-    this._kernel.log.info(`OpenTelemetry initialized with endpoint: ${endpoint}`)
+    this._ctx.log.info(`OpenTelemetry initialized with endpoint: ${endpoint}`)
   }
 
   getTracer(name: string, version?: string) {

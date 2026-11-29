@@ -1,8 +1,7 @@
-import type { Terminal } from '@ecmaos/types'
-import type { EditorState } from '../types.js'
+import type { EditorState, KeyEvent, Terminal } from '../types.js'
 
 export function handleInsertMode(
-  event: globalThis.KeyboardEvent,
+  event: KeyEvent,
   state: EditorState,
   terminal: Terminal
 ): void {

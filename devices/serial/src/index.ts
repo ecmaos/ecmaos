@@ -1,9 +1,15 @@
 /// <reference types="w3c-web-serial" />
 
-import type { DeviceDriver, Device } from '@zenfs/core'
-import type { Kernel, KernelDeviceCLIOptions, KernelDeviceData } from '@ecmaos/types'
+import { Class } from '@zenfs/linux'
+import type { TTYDriver } from '@zenfs/linux'
+import { controlOperations } from '@ecmaos-devices/session'
+import type { KernelCharDevice, KernelContext, KernelDeviceCLIOptions } from '@ecmaos/types'
 
-const availablePorts = new Set<SerialPort>()
+import { attachPort, detachPort, lineName, serialTerminals } from './tty.js'
+
+export { openSerialSession, SerialError } from './session.js'
+export type { SerialDeviceSession, SerialSessionOptions } from './session.js'
+export { acmDriver, attachPort, detachPort, lineName, rfcommDriver, speedOf, supportedCflag, usbSerialDriver } from './tty.js'
 
 export const pkg = {
   name: 'serial',
@@ -16,8 +22,9 @@ export const pkg = {
   https://developer.mozilla.org/en-US/docs/Web/API/Navigator/serial#browser_compatibility
 
   Usage:
-    serial devices                       List paired serial devices
-    serial request <options>             Request serial device (blank for user choice)
+    serialctl devices                    List the ports this browser has granted, with their nodes
+    serialctl request <options>          Ask for a port (blank for the browser's choice); it becomes /dev/ttyACM<n>,
+                                         /dev/ttyUSB<n> (a USB-serial bridge chip) or /dev/rfcomm<n> (Bluetooth)
 
   Options:
     --help                               Print this help message
@@ -43,7 +50,7 @@ export async function cli(options: KernelDeviceCLIOptions) {
       const data = await Promise.all(
         devices.map(async (device, index) => {
           const { usbProductId, usbVendorId } = await device.getInfo()
-          return { index, usbProductId, usbVendorId }
+          return { index, node: lineName(device) ? `/dev/${lineName(device)}` : null, usbProductId, usbVendorId }
         })
       )
       terminal.writeln(JSON.stringify(data, null, 2))
@@ -53,7 +60,7 @@ export async function cli(options: KernelDeviceCLIOptions) {
     case 'request': {
       const vendorIndex = args.indexOf('--vendor')
       const productIndex = args.indexOf('--product')
-      const filter: any = {}
+      const filter: { usbVendorId?: number, usbProductId?: number } = {}
       
       if (vendorIndex !== -1 && args[vendorIndex + 1]) {
         filter.usbVendorId = parseInt(args[vendorIndex + 1] || '')
@@ -66,7 +73,7 @@ export async function cli(options: KernelDeviceCLIOptions) {
         const device = await navigator.serial.requestPort({
           filters: Object.keys(filter).length ? [filter] : []
         })
-        terminal.writeln(`Device connected: ${JSON.stringify(await device.getInfo())}`)
+        terminal.writeln(`/dev/${attachPort(device)}: ${JSON.stringify(device.getInfo())}`)
         return 0
       } catch (err) {
         terminal.writeln(`Error: Failed to request device: ${err}`)
@@ -80,47 +87,26 @@ export async function cli(options: KernelDeviceCLIOptions) {
   }
 }
 
-async function createDriver(name: string): Promise<DeviceDriver<KernelDeviceData>> {
-  return {
-    name,
-    init: () => {
-      return {
-        major: 4,
-        minor: 64
-      }
-    },
-    read: (_: Device<KernelDeviceData>, buffer: ArrayBufferView, offset: number, end: number) => {
-      navigator.serial.getPorts().then((ports) => {
-        const port = ports[offset]
-        if (!port) return
-        port.readable?.getReader().read().then(({ value, done }) => {
-          if (done || !value) return
-          const view = new Uint8Array(buffer.buffer)
-          const bytesToCopy = Math.min(end, value.length)
-          view.set(new Uint8Array(value.buffer, 0, bytesToCopy), offset)
-        })
-      })
-      return end
-    },
-    write: () => {
-      return 0
-    }
-  }
+/** `/sys/class/serial` */
+const serial_class = new Class('serial')
+
+let listening = false
+
+/** `/dev/serialctl`, the control node (`/dev/serial` is the directory of `by-id` links); the ports are terminals (see `getTTYDrivers`) */
+export async function getDrivers(ctx: KernelContext): Promise<KernelCharDevice[]> {
+  const control: KernelCharDevice = { name: 'serialctl', major: 0, minor: 0, class: serial_class, ops: controlOperations }
+  if (typeof navigator === 'undefined' || !navigator.serial || listening) return [control]
+  listening = true
+  // A port that is plugged in gets its line, and one that is unplugged hangs its line up
+  navigator.serial.addEventListener('connect', event => {
+    ctx.events.emit('device:connect', event.target)
+    attachPort(event.target as SerialPort)
+  })
+  navigator.serial.addEventListener('disconnect', event => detachPort(event.target as SerialPort))
+  return [control]
 }
 
-export async function getDrivers(kernel: Kernel): Promise<DeviceDriver<KernelDeviceData>[]> {
-  if (typeof navigator === 'undefined' || !navigator.serial) return []
-  navigator.serial.addEventListener('connect', async (event) => {
-    kernel.events.emit('device:connect', event.target)
-    if (event.target && !availablePorts.has(event.target as SerialPort)) {
-      availablePorts.add(event.target as SerialPort)
-    }
-
-    console.log({ availablePorts })
-  })
-
-  const drivers: DeviceDriver<KernelDeviceData>[] = [await createDriver('serial')]
-  const ports = await navigator.serial.getPorts()
-  for (let i = 0; i < ports.length; i++) drivers.push(await createDriver(`ttyS${i}`))
-  return drivers
+/** `ttyACM<n>`, `ttyUSB<n>` and `rfcomm<n>`, with a line for each port already granted */
+export async function getTTYDrivers(ctx: KernelContext): Promise<TTYDriver[]> {
+  return await serialTerminals(ctx)
 }

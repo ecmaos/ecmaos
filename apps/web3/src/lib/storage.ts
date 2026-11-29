@@ -1,4 +1,4 @@
-import type { Shell } from '@ecmaos/types'
+import type { Shell } from '../types.js'
 import type { StoredAccount, AccountInfo } from '../types.js'
 import { privateKeyToAccount, mnemonicToAccount, generateMnemonic, english } from 'viem/accounts'
 

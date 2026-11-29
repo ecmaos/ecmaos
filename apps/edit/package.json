@@ -1,7 +1,15 @@
 {
   "name": "@ecmaos-apps/edit",
-  "version": "0.1.2",
+  "version": "0.2.0",
+  "description": "edit: a text editor for the ecmaOS terminal",
+  "license": "MIT OR Apache-2.0",
   "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ecmaos/ecmaos.git",
+    "directory": "apps/edit"
+  },
+  "homepage": "https://ecmaos.sh",
   "bin": {
     "edit": "./dist/index.js"
   },
@@ -31,8 +39,8 @@
     "@ecmaos/config-typescript": "workspace:^",
     "@ecmaos/types": "workspace:^",
     "@types/ansi-escape-sequences": "^4.0.4",
-    "esbuild": "^0.27.2",
-    "esbuild-plugins-node-modules-polyfill": "^1.7.1",
-    "typescript": "^5.6.3"
+    "esbuild": "^0.28.2",
+    "esbuild-plugins-node-modules-polyfill": "^1.8.3",
+    "typescript": "^7.0.2"
   }
 }

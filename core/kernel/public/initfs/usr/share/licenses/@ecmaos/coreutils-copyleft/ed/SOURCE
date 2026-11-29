@@ -1,0 +1,24 @@
+ed 1.22.5 (GPL-2.0-or-later)
+
+programs/ed.wasm is built from the upstream source below, with the changes listed under it. Together they
+are the complete corresponding source of the binary; this is the offer of it.
+
+Upstream source
+  ed_1.22.5.orig.tar.gz  (ed 1.22.5, GPL-2.0-or-later)
+    sha256 3e411ca3a799cccd90b185a2ad14c90a9d5d2899620e95277c2d4838a6394722
+    from https://deb.debian.org/debian/pool/main/e/ed/ed_1.22.5.orig.tar.gz
+
+Changes and build scripts (in wasm/ of the package, and in the repository under core/utils-copyleft/wasm/)
+  wasm/ed/build.sh
+    compile and link flags only; the source is unmodified. The archive is Debian's gzip copy of upstream's ed-1.22.5.tar.lz, since upstream publishes only lzip
+
+The changes were made in 2026; the repository history dates each one.
+
+Toolchain: WALI's musl and the LLVM runtimes (musl 243ec00c3ffb910375db487d7eb24ea76d1e2c9f, LLVM 22.1.8), with the patches in utils/wali/patches;
+utils/wali-version in the repository pins them, and utils/wali/build-sysroot.sh builds them. Its compiler then
+puts a signal check in each loop of the linked program (utils/wali/signal-checks.mjs).
+
+Where to get it
+  - /sources/ed_1.22.5.orig.tar.gz on the site that served this program, and the other archives listed above in the same place
+  - the sources/ and wasm/ directories of the npm package @ecmaos/coreutils-copyleft, in the version that holds this file
+  - https://github.com/ecmaos/ecmaos (core/utils-copyleft), at the tag of the release that holds this file

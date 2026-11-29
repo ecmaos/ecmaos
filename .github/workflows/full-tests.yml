@@ -1,0 +1,44 @@
+name: Full tests
+
+# The corpus suites (hundreds of commands compared with what the real tools print) are left out of the regular CI run.
+# This runs everything, once a month and whenever someone starts it by hand.
+on:
+  schedule:
+    - cron: '0 4 1 * *'
+  workflow_dispatch:
+
+env:
+  TURBO_TELEMETRY_DISABLED: '1'
+
+jobs:
+  full:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: pnpm/action-setup@v6
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+
+      - run: pnpm install --frozen-lockfile
+
+      # The copyleft build downloads every pinned upstream tarball (sha256-checked), and GNU's mirror is sometimes unreachable
+      - name: Upstream source cache
+        uses: actions/cache@v6
+        with:
+          path: core/utils-copyleft/sources
+          key: copyleft-sources-${{ hashFiles('core/utils-copyleft/programs/manifest.json') }}
+          restore-keys: copyleft-sources-
+
+      - name: Seed kernel .env from template
+        run: cp core/kernel/.env.template core/kernel/.env
+
+      - name: Build
+        run: pnpm build
+
+      - name: Kernel tests, corpus included
+        run: pnpm --filter @ecmaos/kernel test:full

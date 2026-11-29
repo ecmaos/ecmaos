@@ -1,5 +1,16 @@
 # @ecmaos/coreutils
 
+## 1.0.0
+
+### Major Changes
+
+- 81334b3: Released with ecmaOS 1.0.0. `ShellConfig` is now `TerminalConfig` and `shell.toml` is `terminal.toml`; the legacy `Process` types, `TerminalCommand`, `CommandArgs` and the types only they used are removed.
+
+### Patch Changes
+
+- Updated dependencies [81334b3]
+  - @ecmaos/types@1.0.0
+
 ## 0.6.5
 
 ### Patch Changes
@@ -325,7 +336,6 @@
   Files Modified: 9 files (+166, -327)
 
   ***
-
   2. b4454a1 - chore: Bump turbo package version from 2.5.4 to 2.7.2
 
   Type: Dependency Update
@@ -338,7 +348,6 @@
   Impact: Infrastructure improvement for better monorepo tooling support
 
   ***
-
   3. 6660f4c - chore: Update pnpm-lock.yaml files across multiple applications and modules
 
   Type: Dependency Maintenance
@@ -356,7 +365,6 @@
   Impact: Improved dependency consistency and resolved potential checksum issues
 
   ***
-
   4. 01da80e - feat: improve and move edit command to its own package
 
   Type: Feature (Major Refactor)
@@ -379,7 +387,6 @@
   Impact: Better separation of concerns, improved maintainability, and enhanced editor functionality
 
   ***
-
   5. 90072ec - feat: add 'ln' command and enhance 'ls' command to support symbolic and hard link information
 
   Type: Feature

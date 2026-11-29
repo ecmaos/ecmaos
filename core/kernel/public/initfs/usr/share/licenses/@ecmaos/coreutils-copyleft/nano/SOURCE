@@ -1,0 +1,27 @@
+nano 9.2 (GPL-3.0-or-later AND X11)
+
+programs/nano.wasm is built from the upstream source below, with the changes listed under it. Together they
+are the complete corresponding source of the binary; this is the offer of it.
+
+Upstream source
+  nano-9.2.tar.xz  (nano 9.2, GPL-3.0-or-later)
+    sha256 05ecb99247b782e8a5b3a25ed4101dd034b0236902f7449bc9795b717642f7e9
+    from https://www.nano-editor.org/dist/v9/nano-9.2.tar.xz
+  ncurses-6.5.tar.gz  (ncurses 6.5, X11)
+    sha256 136d91bc269a9a5785e5f9e980bc76ab57428f604ce3e5a5a90cebc767971cc6
+    from https://ftpmirror.gnu.org/ncurses/ncurses-6.5.tar.gz
+
+Changes and build scripts (in wasm/ of the package, and in the repository under core/utils-copyleft/wasm/)
+  wasm/nano/build.sh
+    the build; patches src/nano.c so TERM=xterm.js (or unset) falls back to xterm-256color and a SHELL that is not a path falls back to /bin/sh, and src/files.c and src/text.c so an executed command, the formatter and the linter are started with posix_spawn where nano forks, and the text a command filters is sent from a thread where a forked process sent it; builds ncurses with built-in terminfo entries
+
+The changes were made in 2026; the repository history dates each one.
+
+Toolchain: WALI's musl and the LLVM runtimes (musl 243ec00c3ffb910375db487d7eb24ea76d1e2c9f, LLVM 22.1.8), with the patches in utils/wali/patches;
+utils/wali-version in the repository pins them, and utils/wali/build-sysroot.sh builds them. Its compiler then
+puts a signal check in each loop of the linked program (utils/wali/signal-checks.mjs).
+
+Where to get it
+  - /sources/nano-9.2.tar.xz on the site that served this program, and the other archives listed above in the same place
+  - the sources/ and wasm/ directories of the npm package @ecmaos/coreutils-copyleft, in the version that holds this file
+  - https://github.com/ecmaos/ecmaos (core/utils-copyleft), at the tag of the release that holds this file

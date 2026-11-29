@@ -1,0 +1,35 @@
+# Local registry for testing installs before anything is published: `pnpm verdaccio`, then `pnpm publish:local`.
+storage: ./.verdaccio/storage
+auth:
+  htpasswd:
+    file: ./.verdaccio/htpasswd
+    max_users: 100
+uplinks:
+  npmjs:
+    url: https://registry.npmjs.org/
+packages:
+  '@ecmaos/*':
+    access: $all
+    publish: $authenticated
+  '@ecmaos-apps/*':
+    access: $all
+    publish: $authenticated
+  '@ecmaos-devices/*':
+    access: $all
+    publish: $authenticated
+  '@ecmaos-modules/*':
+    access: $all
+    publish: $authenticated
+  'ecmaos':
+    access: $all
+    publish: $authenticated
+  '@*/*':
+    access: $all
+    proxy: npmjs
+  '**':
+    access: $all
+    proxy: npmjs
+max_body_size: 2gb
+server:
+  keepAliveTimeout: 60
+log: { type: stdout, format: pretty, level: warn }

@@ -1,10 +1,11 @@
-interface GeoCoordinates extends GeolocationCoordinates {
-  toJSON: () => string
-}
-
 import ansi from 'ansi-escape-sequences'
-import type { DeviceDriver, Device } from '@zenfs/core'
-import type { Kernel, KernelDeviceCLIOptions, KernelDeviceData } from '@ecmaos/types'
+import { Class } from '@zenfs/linux'
+import { sessionOperations, firstReading } from '@ecmaos-devices/session'
+import type { KernelCharDevice, KernelContext, KernelDeviceCLIOptions } from '@ecmaos/types'
+
+import { openGeoSession } from './session.js'
+
+export { openGeoSession } from './session.js'
 
 export const pkg = {
   name: 'geo',
@@ -86,75 +87,18 @@ Commands:
   }
 }
 
-export async function getDrivers(kernel: Kernel): Promise<DeviceDriver<KernelDeviceData>[]> {
-  const drivers: DeviceDriver<KernelDeviceData>[] = []
+/** `/sys/class/geo` */
+const geo_class = new Class('geo')
 
-  if ('geolocation' in navigator) {
-    let lastPosition: GeoCoordinates = {
-      latitude: 0,
-      longitude: 0,
-      accuracy: 0,
-      altitude: null,
-      altitudeAccuracy: null,
-      heading: null,
-      speed: null,
-      toJSON: function() {
-        return JSON.stringify({
-          latitude: this.latitude,
-          longitude: this.longitude,
-          accuracy: this.accuracy,
-          altitude: this.altitude
-        })
-      }
-    }
-
-    // Only start watching if permission is already granted
-    const permission = await navigator.permissions.query({ name: 'geolocation' })
-    if (permission.state === 'granted') {
-      navigator.geolocation.watchPosition(
-        (position) => {
-          lastPosition = {
-            ...position.coords,
-            toJSON: function() {
-              return JSON.stringify({
-                latitude: this.latitude,
-                longitude: this.longitude,
-                accuracy: this.accuracy,
-                altitude: this.altitude
-              })
-            }
-          }
-        },
-        (error) => {
-          console.warn('Geolocation error:', error)
-        }
-      )
-    }
-
-    drivers.push({
-      name: 'geo',
-      init: () => ({
-        major: 10,
-        minor: 101,
-        data: {
-          kernelId: kernel.id,
-          version: pkg.version
-        }
-      }),
-      read: (_: Device<KernelDeviceData>, buffer: ArrayBufferView) => {
-        const view = new Float64Array(buffer.buffer, 0, 4)
-        view.set([
-          lastPosition.latitude,
-          lastPosition.longitude,
-          lastPosition.accuracy,
-          lastPosition.altitude || 0
-        ])
-
-        return 32
-      },
-      write: () => 0
-    })
-  }
-
-  return drivers
+// A read waits for a fix and gives it as one JSON line, and then the end of the file; the position is asked for when the node is
+// opened, so nothing is watched while no one reads
+export async function getDrivers(ctx: KernelContext): Promise<KernelCharDevice[]> {
+  if (typeof navigator === 'undefined' || !('geolocation' in navigator)) return []
+  return [{
+    name: 'geo',
+    major: 10,
+    minor: 101,
+    class: geo_class,
+    ops: sessionOperations({ open: async () => firstReading(await openGeoSession()), onError: error => ctx.log.warn(`geo: ${error.message}`) })
+  }]
 }

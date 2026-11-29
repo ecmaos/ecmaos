@@ -1,0 +1,35 @@
+{
+  "experimental": "EXPERIMENTELL",
+  "madeBy": "Gemacht mit ❤️  von",
+  "knownIssues": "Bekannte Probleme",
+  "tips": "Tipps",
+  "tipsList": [
+    "Um die Tipps zu deaktivieren, gib `touch /etc/notips` ein",
+    "ecmaos.sh hat keinen Backend-Server; alle Daten werden vollständig in deinem Browser gespeichert und verarbeitet",
+    "Falls der Start jemals fehlschlägt, prüfe deine Logs, lösche alle Daten, versuche den Inkognito-Modus oder einen anderen Browser",
+    "Du kannst mit STRG+UMSCHALT+<0-9> zwischen virtuellen Konsolen wechseln",
+    "Gib 'startx' ein, um den Desktop zu öffnen, oder 'news' für die neuesten Nachrichten zu ecmaOS",
+    "Installiere Pakete im Linux-Stil mit 'apt update' und 'apt install jq', oder beliebige npm-Pakete mit 'install jquery'",
+    "Gib 'ls /bin /usr/bin /dev' ein, um die integrierten Befehle, die installierten Befehle und die Geräte zu sehen",
+    "Du kannst das Terminal-Theme mit dem Befehl `theme` ändern",
+    "Du kannst einige Geräte mit CLI ausführen - z. B. '/dev/battery --help'",
+    "Mit dem Befehl 'mount' kannst du Dateisysteme anzeigen und einhängen (/etc/fstab wird unterstützt)",
+    "Du kannst Umgebungsvariablen in ~/.env festlegen (setze z. B. PROMPT in einem PS1-ähnlichen Format)",
+    "Ändere dein Passwort mit 'passwd', oder registriere einen Passkey: 'passkey register' und 'passkey list'",
+    "Mit dem Befehl 'man' kannst du die Handbuchseiten von Paketen ansehen: 'man @ecmaos/kernel'",
+    "Probiere 'fetch /xkcd-os.sixel'"
+  ],
+  "defaultLogin": "Standard-Login",
+  "panic": "Oh oh, Kernel Panic! Überprüfen Sie die Logs für weitere Details.",
+  "permissionNotificationDenied": "Benachrichtigungsberechtigung verweigert",
+  "passkeyAuthenticate": "Bitte verwenden Sie Ihren Passkey zur Authentifizierung...",
+  "passkeyCancelled": "Passkey-Authentifizierung abgebrochen oder fehlgeschlagen. Rückfall auf Passwort...",
+  "passkeyError": "Passkey-Authentifizierungsfehler: {{error}}. Rückfall auf Passwort...",
+  "loginFailed": "Anmeldung fehlgeschlagen",
+  "userNotFound": "Benutzer nicht gefunden",
+  "connectionDataFailed": "Fehler beim Abrufen der Verbindungsdaten",
+  "commandNotFound": "{{command}}: Befehl nicht gefunden",
+  "modules": {
+    "blacklisted": "Überspringe blockiertes Modul {{module}}"
+  }
+}

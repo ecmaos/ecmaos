@@ -1,16 +1,13 @@
-#!ecmaos:bin:app:news
-
-import type { ProcessEntryParams } from '@ecmaos/types'
+import process from 'node:process'
 
 const newsUrl = 'https://raw.githubusercontent.com/ecmaos/ecmaos/main/NEWS.md'
 
-const main = async (params: ProcessEntryParams) => {
-  const { args, terminal } = params
-  const numEntries = parseInt(args[0] || '5')
-  const news = await fetch(newsUrl || args[1])
-  const newsData = await news.text()
-  const entries = newsData.split('---').slice(1).slice(0, numEntries)
-  for (const entry of entries) terminal.writeln(entry.trim())
+const [count, url] = process.argv.slice(2)
+const news = await fetch(url || newsUrl)
+if (!news.ok) {
+  process.stderr.write(`news: ${news.status} ${news.statusText}\n`)
+  process.exit(1)
 }
 
-export default main
+const entries = (await news.text()).split('---').slice(1).slice(0, parseInt(count || '5'))
+for (const entry of entries) process.stdout.write(entry.trim() + '\n')

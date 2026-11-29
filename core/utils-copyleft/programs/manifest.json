@@ -1,0 +1,655 @@
+{
+  "package": "@ecmaos/coreutils-copyleft",
+  "toolchain": {
+    "emscripten": "6.0.9",
+    "wali": "musl 243ec00c3ffb910375db487d7eb24ea76d1e2c9f, LLVM 23.1.3"
+  },
+  "programs": {
+    "bash": {
+      "file": "bash.wasm",
+      "version": "5.3",
+      "license": "GPL-3.0-or-later",
+      "description": "GNU Bash; it forks, so it is built with Asyncify",
+      "homepage": "https://www.gnu.org/software/bash/",
+      "toolchain": "wali",
+      "built": "musl 243ec00c3ffb910375db487d7eb24ea76d1e2c9f, LLVM 22.1.8",
+      "sources": [
+        {
+          "name": "bash",
+          "version": "5.3",
+          "license": "GPL-3.0-or-later",
+          "archive": "bash-5.3.tar.gz",
+          "url": "https://ftpmirror.gnu.org/bash/bash-5.3.tar.gz",
+          "sha256": "0d5cd86965f869a26cf64f4b71be7b96f90a3ba8b3d74e27e8e9d9d5550f31ba"
+        }
+      ],
+      "size": 1566913,
+      "sha256": "68632c170258ac74c0cc6e27f6562c1023cf49ca1a91f62805963815a0dbb148",
+      "modifications": [
+        {
+          "file": "wasm/bash/build.sh",
+          "what": "the build: configures with the bundled readline and termcap and without bash's malloc, drops configure's -Wl,--fatal-warnings, and changes shell.c so main takes (argc, argv) as the C library calls it, with the environment from environ; Asyncify rewrites the program, told where its calls through a pointer reach fork"
+        }
+      ]
+    },
+    "make": {
+      "file": "make.wasm",
+      "version": "4.4.1",
+      "license": "GPL-3.0-or-later",
+      "description": "GNU make, with parallel jobs (-j)",
+      "package": "@ecmaos-apps/make",
+      "homepage": "https://www.gnu.org/software/make/",
+      "toolchain": "wali",
+      "built": "musl 243ec00c3ffb910375db487d7eb24ea76d1e2c9f, LLVM 22.1.8",
+      "sources": [
+        {
+          "name": "make",
+          "version": "4.4.1",
+          "license": "GPL-3.0-or-later",
+          "archive": "make-4.4.1.tar.gz",
+          "url": "https://ftpmirror.gnu.org/make/make-4.4.1.tar.gz",
+          "sha256": "dd16fb1d67bfab79a72f5e8390735c49e3e8e70b4945a15ab1f81ddb78658fb3"
+        }
+      ],
+      "size": 283285,
+      "sha256": "6acdcc898dffddc729fc9ec86fff6f23de1df513d7d5abcad31abb6371d27902",
+      "modifications": [
+        {
+          "file": "wasm/make/build.sh",
+          "what": "the build: configures make to start its jobs with posix_spawn and to wait for jobserver tokens without pselect; the make source is unmodified"
+        }
+      ]
+    },
+    "nano": {
+      "file": "nano.wasm",
+      "version": "9.2",
+      "license": "GPL-3.0-or-later AND X11",
+      "description": "GNU nano, with ncurses",
+      "homepage": "https://www.nano-editor.org",
+      "toolchain": "wali",
+      "built": "musl 243ec00c3ffb910375db487d7eb24ea76d1e2c9f, LLVM 22.1.8",
+      "sources": [
+        {
+          "name": "nano",
+          "version": "9.2",
+          "license": "GPL-3.0-or-later",
+          "archive": "nano-9.2.tar.xz",
+          "url": "https://www.nano-editor.org/dist/v9/nano-9.2.tar.xz",
+          "sha256": "05ecb99247b782e8a5b3a25ed4101dd034b0236902f7449bc9795b717642f7e9"
+        },
+        {
+          "name": "ncurses",
+          "version": "6.5",
+          "license": "X11",
+          "archive": "ncurses-6.5.tar.gz",
+          "url": "https://ftpmirror.gnu.org/ncurses/ncurses-6.5.tar.gz",
+          "sha256": "136d91bc269a9a5785e5f9e980bc76ab57428f604ce3e5a5a90cebc767971cc6"
+        }
+      ],
+      "size": 689817,
+      "sha256": "d7f9773e38b270df80a45921883f1a102505079541c3cd794a6fcd122c47b1a7",
+      "modifications": [
+        {
+          "file": "wasm/nano/build.sh",
+          "what": "the build; patches src/nano.c so TERM=xterm.js (or unset) falls back to xterm-256color and a SHELL that is not a path falls back to /bin/sh, and src/files.c and src/text.c so an executed command, the formatter and the linter are started with posix_spawn where nano forks, and the text a command filters is sent from a thread where a forked process sent it; builds ncurses with built-in terminfo entries"
+        }
+      ]
+    },
+    "tree": {
+      "file": "tree.wasm",
+      "version": "2.2.1",
+      "license": "GPL-2.0-or-later",
+      "description": "tree, the directory lister",
+      "package": "@ecmaos-apps/tree",
+      "homepage": "https://oldmanprogrammer.net/source.php?dir=projects/tree",
+      "toolchain": "wali",
+      "built": "musl 243ec00c3ffb910375db487d7eb24ea76d1e2c9f, LLVM 22.1.8",
+      "sources": [
+        {
+          "name": "tree",
+          "version": "2.2.1",
+          "license": "GPL-2.0-or-later",
+          "archive": "tree-2.2.1.tar.gz",
+          "url": "https://github.com/Old-Man-Programmer/tree/archive/refs/tags/2.2.1.tar.gz",
+          "sha256": "5caddcbca805131ff590b126d3218019882e4ca10bc9eb490bba51c05b9b3b75"
+        }
+      ],
+      "size": 131039,
+      "sha256": "557423710745f78031affefa0485b70e7fb6da817671adffa4def16ac94c5fa9",
+      "modifications": [
+        {
+          "file": "wasm/tree/build.sh",
+          "what": "compile and link flags, and the counts (size_t and ssize_t) are printed with %zd where the source has %ld, which on WALI is wider"
+        }
+      ]
+    },
+    "evtest": {
+      "file": "evtest.wasm",
+      "version": "1.35",
+      "license": "GPL-2.0-or-later",
+      "description": "evtest, which lists the input devices and prints what one reports",
+      "package": "@ecmaos-apps/evtest",
+      "homepage": "https://gitlab.freedesktop.org/libevdev/evtest",
+      "toolchain": "wali",
+      "built": "musl 243ec00c3ffb910375db487d7eb24ea76d1e2c9f, LLVM 22.1.8",
+      "sources": [
+        {
+          "name": "evtest",
+          "version": "1.35",
+          "license": "GPL-2.0-or-later",
+          "archive": "evtest-evtest-1.35.tar.gz",
+          "url": "https://gitlab.freedesktop.org/libevdev/evtest/-/archive/evtest-1.35/evtest-evtest-1.35.tar.gz",
+          "sha256": "06dfe6b9760b78f3f73aca2120cbcb79339b33e59d5c79a49b4bd5d34844b054"
+        }
+      ],
+      "modifications": [
+        {
+          "file": "wasm/evtest/build.sh",
+          "what": "compile and link flags, with the version named on the command line in place of the configure script's config.h; no source changes"
+        }
+      ],
+      "size": 96477,
+      "sha256": "9622eee8d565ee84207b8d4ec224afd617d5d8e15811e50742a97b0bb99e9efd"
+    },
+    "vim": {
+      "file": "vim.wasm",
+      "version": "9.1.0",
+      "license": "Vim",
+      "description": "Vim, the modal text editor (the `normal` feature set)",
+      "homepage": "https://www.vim.org",
+      "toolchain": "wali",
+      "built": "musl 243ec00c3ffb910375db487d7eb24ea76d1e2c9f, LLVM 22.1.8",
+      "sources": [
+        {
+          "name": "vim",
+          "version": "9.1.0",
+          "license": "Vim",
+          "archive": "vim-9.1.0.tar.gz",
+          "url": "https://github.com/vim/vim/archive/refs/tags/v9.1.0.tar.gz",
+          "sha256": "ddb435f6e386c53799a3025bdc5a3533beac735a0ee596cb27ada97366a1c725"
+        }
+      ],
+      "size": 3139596,
+      "sha256": "93bd1e6e7dc1b780fdf8b77a43d5440a2a24e30b27cad4af12bf7abe09494796",
+      "modifications": [
+        {
+          "file": "core/utils/wasm/lib/ecmaos/termcap.c (in the repository; wasm/lib/ecmaos/termcap.c in the npm package @ecmaos/coreutils)",
+          "what": "linked into the program: a termcap that finds no terminal, so Vim uses its builtin terminal entries"
+        },
+        {
+          "file": "wasm/vim/build.sh",
+          "what": "configure flags and defines (SYS_VIMRC_FILE, VIM_DEFAULTS_FILE, USE_SYSTEM, MODIFIED_BY, and <sys/wait.h> included), and one line of src/ui.c changed: inchar_loop's wait for a key stops at zero instead of waiting forever when the time already passed is taken off a wait of none"
+        }
+      ],
+      "runtime": {
+        "file": "vim-runtime.tar.gz",
+        "size": 807391,
+        "sha256": "bfda4dc8bf136e319389977a73139bb2874a06eb43492b10aebf2864c9278ad9"
+      }
+    },
+    "ed": {
+      "file": "ed.wasm",
+      "version": "1.22.5",
+      "license": "GPL-2.0-or-later",
+      "description": "GNU ed, the line editor",
+      "package": "@ecmaos-apps/ed",
+      "homepage": "https://www.gnu.org/software/ed/",
+      "toolchain": "wali",
+      "built": "musl 243ec00c3ffb910375db487d7eb24ea76d1e2c9f, LLVM 22.1.8",
+      "sources": [
+        {
+          "name": "ed",
+          "version": "1.22.5",
+          "license": "GPL-2.0-or-later",
+          "archive": "ed_1.22.5.orig.tar.gz",
+          "url": "https://deb.debian.org/debian/pool/main/e/ed/ed_1.22.5.orig.tar.gz",
+          "sha256": "3e411ca3a799cccd90b185a2ad14c90a9d5d2899620e95277c2d4838a6394722"
+        }
+      ],
+      "modifications": [
+        {
+          "file": "wasm/ed/build.sh",
+          "what": "compile and link flags only; the source is unmodified. The archive is Debian's gzip copy of upstream's ed-1.22.5.tar.lz, since upstream publishes only lzip"
+        }
+      ],
+      "size": 155443,
+      "sha256": "55c3f58ccfd39d58bb90fbf3d244272e2b87d2fc5b030464e57d4b68b46ed25f"
+    },
+    "lz4": {
+      "file": "lz4.wasm",
+      "version": "1.10.0",
+      "license": "GPL-2.0-or-later AND BSD-2-Clause",
+      "description": "lz4, and unlz4 and lz4cat (links to it)",
+      "homepage": "https://lz4.org",
+      "sources": [
+        {
+          "name": "lz4",
+          "version": "1.10.0",
+          "license": "GPL-2.0-or-later AND BSD-2-Clause",
+          "archive": "lz4-1.10.0.tar.gz",
+          "url": "https://github.com/lz4/lz4/archive/refs/tags/v1.10.0.tar.gz",
+          "sha256": "537512904744b35e232912055ccf8ec66d768639ff3abe5788d90d792ec5f48b"
+        }
+      ],
+      "modifications": [
+        {
+          "file": "wasm/lz4/build.sh",
+          "what": "compile and link flags only (with threads); the source is unmodified"
+        }
+      ],
+      "toolchain": "wali",
+      "built": "musl 243ec00c3ffb910375db487d7eb24ea76d1e2c9f, LLVM 22.1.8",
+      "size": 226492,
+      "sha256": "8536740f26374da8baa279cae0177b7d5dc104a703ece9d381e202a00ab6e14c"
+    },
+    "doom": {
+      "file": "doom.wasm",
+      "version": "0.1.0",
+      "revision": 2,
+      "license": "GPL-2.0-or-later AND Zlib AND MIT AND BSD-3-Clause",
+      "description": "doom, id Software's Doom (doomgeneric) in a window on SDL 3, with the Freedoom game data (needs wlcomp running)",
+      "package": "@ecmaos-apps/doom",
+      "homepage": "https://github.com/ozkl/doomgeneric",
+      "toolchain": "wali",
+      "built": "musl 243ec00c3ffb910375db487d7eb24ea76d1e2c9f, LLVM 23.1.3",
+      "sources": [
+        {
+          "name": "doomgeneric",
+          "version": "e257a09527062bfb986b6e5e0780839b6cbd5b71",
+          "license": "GPL-2.0-or-later",
+          "archive": "doomgeneric-e257a09527062bfb986b6e5e0780839b6cbd5b71.tar.gz",
+          "url": "https://github.com/ozkl/doomgeneric/archive/e257a09527062bfb986b6e5e0780839b6cbd5b71.tar.gz",
+          "sha256": "26f8f60daa6c6e4d3c01e5eac9fb700d592dede803d13ac848154ff356b2a2e7"
+        },
+        {
+          "name": "sdl",
+          "version": "3.4.18",
+          "license": "Zlib",
+          "archive": "SDL3-3.4.18.tar.gz",
+          "url": "https://github.com/libsdl-org/SDL/releases/download/release-3.4.18/SDL3-3.4.18.tar.gz",
+          "sha256": "9c75cf16330322c217dedd2e0609f1124f1b54b8633e763467b4684d0f4334a3"
+        },
+        {
+          "name": "wayland",
+          "version": "1.26.0",
+          "license": "MIT",
+          "archive": "wayland-1.26.0.tar.xz",
+          "url": "https://gitlab.freedesktop.org/wayland/wayland/-/releases/1.26.0/downloads/wayland-1.26.0.tar.xz",
+          "sha256": "64176eaa46e4969903e286f8e5ef8331affc17fdf03ac9b58381d2b23162b7a3"
+        },
+        {
+          "name": "xkbcommon",
+          "version": "1.13.2",
+          "license": "MIT",
+          "archive": "libxkbcommon-xkbcommon-1.13.2.tar.gz",
+          "url": "https://github.com/xkbcommon/libxkbcommon/archive/refs/tags/xkbcommon-1.13.2.tar.gz",
+          "sha256": "acc4d5f7c3cbba5f9f8d08d8bdbeede84ecede46792f47929aa9321873385528"
+        },
+        {
+          "name": "freedoom",
+          "version": "0.13.0",
+          "license": "BSD-3-Clause",
+          "archive": "freedoom-0.13.0.zip",
+          "url": "https://github.com/freedoom/freedoom/releases/download/v0.13.0/freedoom-0.13.0.zip",
+          "sha256": "3f9b264f3e3ce503b4fb7f6bdcb1f419d93c7b546f4df3e874dd878db9688f59"
+        }
+      ],
+      "size": 2289345,
+      "sha256": "7bcc446cc13f8c3281b2cb39d46f2db07f6647efc6938300f82ac5f8bb9c8dca",
+      "modifications": [
+        {
+          "file": "wasm/doom/build.sh",
+          "what": "the build: compiles the doomgeneric engine without its other platform layers and its SDL_mixer sound and music modules"
+        },
+        {
+          "file": "wasm/doom/doomecma.c",
+          "what": "new file, linked into the program: the platform layer, which draws the engine's frames into a window on SDL 3 and turns SDL key events into Doom keys, and looks for a WAD in DOOMWADDIR, DOOMWADPATH and /usr/share/games/doom when -iwad is not given and the current directory has none"
+        },
+        {
+          "file": "wasm/doom/doomsound.c",
+          "what": "new file, linked into the program: the engine's sound module, a mixer that plays the sound effect lumps through an SDL 3 audio stream"
+        },
+        {
+          "file": "core/utils/wasm/lib/sdl.sh (in the repository; wasm/lib/sdl.sh and wasm/lib/sdl-gl/ in the npm package @ecmaos/coreutils)",
+          "what": "builds SDL as a static library for a Unix program on Wayland: a software window surface for its Wayland driver, audio and joystick drivers of its own, and the other changes its header lists"
+        },
+        {
+          "file": "core/utils/wasm/lib/wayland.sh (in the repository; wasm/lib/wayland.sh in the npm package @ecmaos/coreutils)",
+          "what": "builds libwayland-client, -cursor and -egl as static libraries, with listener calls made without libffi"
+        },
+        {
+          "file": "core/utils/wasm/lib/xkbcommon.sh (in the repository; wasm/lib/xkbcommon.sh in the npm package @ecmaos/coreutils)",
+          "what": "builds libxkbcommon as a static library without meson; a missing Compose table is logged at debug level"
+        },
+        {
+          "file": "wasm/doom/runtime.sh",
+          "what": "packs freedoom1.wad from the Freedoom release into programs/doom-runtime.tar.gz, which installs it as /usr/share/games/doom/freedoom1.wad, where the engine looks for a WAD; the WAD itself is not changed"
+        }
+      ],
+      "runtime": {
+        "file": "doom-runtime.tar.gz",
+        "size": 10285459,
+        "sha256": "c34dc407cda6afbd841bdae6bffd01b967943f698b590f9b2ae0bcc6c50753e2"
+      }
+    },
+    "screen": {
+      "file": "screen.wasm",
+      "version": "5.0.1",
+      "license": "GPL-3.0-or-later AND X11",
+      "description": "GNU screen, with ncurses: terminal multiplexer, and a serial console (screen /dev/ttyACM0 115200)",
+      "homepage": "https://www.gnu.org/software/screen/",
+      "toolchain": "wali",
+      "built": "musl 243ec00c3ffb910375db487d7eb24ea76d1e2c9f, LLVM 22.1.8",
+      "sources": [
+        {
+          "name": "screen",
+          "version": "5.0.1",
+          "license": "GPL-3.0-or-later",
+          "archive": "screen-5.0.1.tar.gz",
+          "url": "https://ftpmirror.gnu.org/screen/screen-5.0.1.tar.gz",
+          "sha256": "2dae36f4db379ffcd14b691596ba6ec18ac3a9e22bc47ac239789ab58409869d"
+        },
+        {
+          "name": "ncurses",
+          "version": "6.5",
+          "license": "X11",
+          "archive": "ncurses-6.5.tar.gz",
+          "url": "https://ftpmirror.gnu.org/ncurses/ncurses-6.5.tar.gz",
+          "sha256": "136d91bc269a9a5785e5f9e980bc76ab57428f604ce3e5a5a90cebc767971cc6"
+        }
+      ],
+      "modifications": [
+        {
+          "file": "wasm/screen/build.sh",
+          "what": "the build; patches screen.c so TERM=xterm.js (or unset) falls back to xterm-256color and a SHELL that is not a path falls back to /bin/sh; configured without PAM, utmp or the socket directory (sockets are in ~/.screen), and linked with Asyncify so it can fork; builds ncurses with built-in terminfo entries"
+        }
+      ],
+      "size": 862574,
+      "sha256": "13aa58a339dbadf1ed7a50fcc3afee58cd9cb9f6af956424ee9ac15fcfe32949"
+    },
+    "aplay": {
+      "file": "aplay.wasm",
+      "version": "1.2.16",
+      "license": "GPL-2.0-or-later AND LGPL-2.1-or-later",
+      "description": "aplay, ALSA's command line player: plays WAV and raw sound to the card behind /dev/snd/pcmC0D0p (aplay -l lists it; -D hw:0,0 is the card as it is, the default converts format, rate and channels), with alsa-lib",
+      "package": "@ecmaos-apps/aplay",
+      "homepage": "https://www.alsa-project.org/",
+      "toolchain": "wali",
+      "built": "musl 243ec00c3ffb910375db487d7eb24ea76d1e2c9f, LLVM 22.1.8",
+      "sources": [
+        {
+          "name": "alsa-lib",
+          "version": "1.2.16.1",
+          "license": "LGPL-2.1-or-later",
+          "archive": "alsa-lib-1.2.16.1.tar.bz2",
+          "url": "https://www.alsa-project.org/files/pub/lib/alsa-lib-1.2.16.1.tar.bz2",
+          "sha256": "f740db7f488255944ffd4428416ee3390a96742856916433df468c281436480e"
+        },
+        {
+          "name": "alsa-utils",
+          "version": "1.2.16",
+          "license": "GPL-2.0-or-later",
+          "archive": "alsa-utils-1.2.16.tar.bz2",
+          "url": "https://www.alsa-project.org/files/pub/utils/alsa-utils-1.2.16.tar.bz2",
+          "sha256": "092399d5e8749a1d5e188e393157521cec4b75693b60ebb79bbce728cff2232c"
+        }
+      ],
+      "modifications": [
+        {
+          "file": "wasm/alsa-utils/build.sh",
+          "what": "the build; alsa-lib is a static library without dlopen, the sequencer, rawmidi, hwdep, topology or use-case manager, reading /usr/share/alsa/alsa.conf; include/local.h loses its claim that the linker is GNU ld (WebAssembly's assembler has no .gnu.warning sections) and include/alsa-symbols.h makes the public names of versioned functions as weak aliases instead of .weak and .set directives, which WebAssembly's assembler drops"
+        }
+      ],
+      "size": 436884,
+      "sha256": "fcf64b54e05e08881908f379e8c6bd0ef72215f15feae470b1696189c46f0c4f"
+    },
+    "arecord": {
+      "file": "arecord.wasm",
+      "version": "1.2.16",
+      "license": "GPL-2.0-or-later AND LGPL-2.1-or-later",
+      "description": "arecord, ALSA's command line recorder: records the microphone behind /dev/snd/pcmC0D0c to a WAV file (aplay's program, run as arecord), with alsa-lib",
+      "package": "@ecmaos-apps/arecord",
+      "homepage": "https://www.alsa-project.org/",
+      "toolchain": "wali",
+      "built": "musl 243ec00c3ffb910375db487d7eb24ea76d1e2c9f, LLVM 22.1.8",
+      "sources": [
+        {
+          "name": "alsa-lib",
+          "version": "1.2.16.1",
+          "license": "LGPL-2.1-or-later",
+          "archive": "alsa-lib-1.2.16.1.tar.bz2",
+          "url": "https://www.alsa-project.org/files/pub/lib/alsa-lib-1.2.16.1.tar.bz2",
+          "sha256": "f740db7f488255944ffd4428416ee3390a96742856916433df468c281436480e"
+        },
+        {
+          "name": "alsa-utils",
+          "version": "1.2.16",
+          "license": "GPL-2.0-or-later",
+          "archive": "alsa-utils-1.2.16.tar.bz2",
+          "url": "https://www.alsa-project.org/files/pub/utils/alsa-utils-1.2.16.tar.bz2",
+          "sha256": "092399d5e8749a1d5e188e393157521cec4b75693b60ebb79bbce728cff2232c"
+        }
+      ],
+      "modifications": [
+        {
+          "file": "wasm/alsa-utils/build.sh",
+          "what": "the build; alsa-lib is a static library without dlopen, the sequencer, rawmidi, hwdep, topology or use-case manager, reading /usr/share/alsa/alsa.conf; include/local.h loses its claim that the linker is GNU ld (WebAssembly's assembler has no .gnu.warning sections) and include/alsa-symbols.h makes the public names of versioned functions as weak aliases instead of .weak and .set directives, which WebAssembly's assembler drops"
+        }
+      ],
+      "size": 436884,
+      "sha256": "fcf64b54e05e08881908f379e8c6bd0ef72215f15feae470b1696189c46f0c4f"
+    },
+    "amixer": {
+      "file": "amixer.wasm",
+      "version": "1.2.16",
+      "license": "GPL-2.0-or-later AND LGPL-2.1-or-later",
+      "description": "amixer, ALSA's command line mixer: shows and sets the card's Master and Capture volumes and switches (amixer sset Master 50%), with alsa-lib",
+      "package": "@ecmaos-apps/amixer",
+      "homepage": "https://www.alsa-project.org/",
+      "toolchain": "wali",
+      "built": "musl 243ec00c3ffb910375db487d7eb24ea76d1e2c9f, LLVM 22.1.8",
+      "sources": [
+        {
+          "name": "alsa-lib",
+          "version": "1.2.16.1",
+          "license": "LGPL-2.1-or-later",
+          "archive": "alsa-lib-1.2.16.1.tar.bz2",
+          "url": "https://www.alsa-project.org/files/pub/lib/alsa-lib-1.2.16.1.tar.bz2",
+          "sha256": "f740db7f488255944ffd4428416ee3390a96742856916433df468c281436480e"
+        },
+        {
+          "name": "alsa-utils",
+          "version": "1.2.16",
+          "license": "GPL-2.0-or-later",
+          "archive": "alsa-utils-1.2.16.tar.bz2",
+          "url": "https://www.alsa-project.org/files/pub/utils/alsa-utils-1.2.16.tar.bz2",
+          "sha256": "092399d5e8749a1d5e188e393157521cec4b75693b60ebb79bbce728cff2232c"
+        }
+      ],
+      "modifications": [
+        {
+          "file": "wasm/alsa-utils/build.sh",
+          "what": "the build; alsa-lib is a static library without dlopen, the sequencer, rawmidi, hwdep, topology or use-case manager, reading /usr/share/alsa/alsa.conf; include/local.h loses its claim that the linker is GNU ld (WebAssembly's assembler has no .gnu.warning sections) and include/alsa-symbols.h makes the public names of versioned functions as weak aliases instead of .weak and .set directives, which WebAssembly's assembler drops"
+        }
+      ],
+      "size": 224318,
+      "sha256": "d1a375c98de7b35f993e38babf09b6f5070d9498449b13e94a8cd3277aad8c90"
+    },
+    "speaker-test": {
+      "file": "speaker-test.wasm",
+      "version": "1.2.16",
+      "license": "GPL-2.0-or-later AND LGPL-2.1-or-later",
+      "description": "speaker-test, ALSA's test tone and noise generator for the speakers (speaker-test -t sine -c 2), with alsa-lib",
+      "package": "@ecmaos-apps/speaker-test",
+      "homepage": "https://www.alsa-project.org/",
+      "toolchain": "wali",
+      "built": "musl 243ec00c3ffb910375db487d7eb24ea76d1e2c9f, LLVM 22.1.8",
+      "sources": [
+        {
+          "name": "alsa-lib",
+          "version": "1.2.16.1",
+          "license": "LGPL-2.1-or-later",
+          "archive": "alsa-lib-1.2.16.1.tar.bz2",
+          "url": "https://www.alsa-project.org/files/pub/lib/alsa-lib-1.2.16.1.tar.bz2",
+          "sha256": "f740db7f488255944ffd4428416ee3390a96742856916433df468c281436480e"
+        },
+        {
+          "name": "alsa-utils",
+          "version": "1.2.16",
+          "license": "GPL-2.0-or-later",
+          "archive": "alsa-utils-1.2.16.tar.bz2",
+          "url": "https://www.alsa-project.org/files/pub/utils/alsa-utils-1.2.16.tar.bz2",
+          "sha256": "092399d5e8749a1d5e188e393157521cec4b75693b60ebb79bbce728cff2232c"
+        }
+      ],
+      "modifications": [
+        {
+          "file": "wasm/alsa-utils/build.sh",
+          "what": "the build; alsa-lib is a static library without dlopen, the sequencer, rawmidi, hwdep, topology or use-case manager, reading /usr/share/alsa/alsa.conf; include/local.h loses its claim that the linker is GNU ld (WebAssembly's assembler has no .gnu.warning sections) and include/alsa-symbols.h makes the public names of versioned functions as weak aliases instead of .weak and .set directives, which WebAssembly's assembler drops"
+        }
+      ],
+      "size": 387637,
+      "sha256": "4611c06a831a18f222c1618542fd525725f58dc3f1c5945b33bebcbf4a9a6309"
+    },
+    "htop": {
+      "file": "htop.wasm",
+      "version": "3.5.3",
+      "license": "GPL-2.0-or-later AND X11",
+      "description": "htop, with ncurses: interactive process viewer",
+      "homepage": "https://htop.dev/",
+      "toolchain": "wali",
+      "built": "musl 243ec00c3ffb910375db487d7eb24ea76d1e2c9f, LLVM 22.1.8",
+      "sources": [
+        {
+          "name": "htop",
+          "version": "3.5.3",
+          "license": "GPL-2.0-or-later",
+          "archive": "htop-3.5.3.tar.xz",
+          "url": "https://github.com/htop-dev/htop/releases/download/3.5.3/htop-3.5.3.tar.xz",
+          "sha256": "a8b164386494cb85bb255a415a3f5f80afe7a0c4491da5d113b3a0f951087e65"
+        },
+        {
+          "name": "ncurses",
+          "version": "6.5",
+          "license": "X11",
+          "archive": "ncurses-6.5.tar.gz",
+          "url": "https://ftpmirror.gnu.org/ncurses/ncurses-6.5.tar.gz",
+          "sha256": "136d91bc269a9a5785e5f9e980bc76ab57428f604ce3e5a5a90cebc767971cc6"
+        }
+      ],
+      "modifications": [
+        {
+          "file": "wasm/htop/build.sh",
+          "what": "the build; patches htop.c so TERM=xterm.js (or unset) falls back to xterm-256color; configured without affinity, hwloc, capabilities, delay accounting and sensors; builds ncurses with built-in terminfo entries"
+        }
+      ],
+      "size": 714604,
+      "sha256": "868b74988f4744d0175fa6bc04800ce1cea4202df93288a12fab8193dc2553a2"
+    },
+    "perl": {
+      "file": "perl.wasm",
+      "version": "5.44.0",
+      "license": "Artistic-1.0-Perl OR GPL-1.0-or-later",
+      "description": "Perl, with fork, system and pipe opens, and the core modules; it forks, so it is built with Asyncify",
+      "package": "@ecmaos-apps/perl",
+      "homepage": "https://www.perl.org/",
+      "toolchain": "wali",
+      "built": "musl 243ec00c3ffb910375db487d7eb24ea76d1e2c9f, LLVM 22.1.8",
+      "sources": [
+        {
+          "name": "perl",
+          "version": "5.44.0",
+          "license": "Artistic-1.0-Perl OR GPL-1.0-or-later",
+          "archive": "perl-5.44.0.tar.xz",
+          "url": "https://www.cpan.org/src/5.0/perl-5.44.0.tar.xz",
+          "sha256": "505cf43912e9480495c344c70260452e32aa2a73c546a026b3f100053b23ce91"
+        },
+        {
+          "name": "perl-cross",
+          "version": "1.6.5",
+          "license": "Artistic-1.0-Perl OR GPL-1.0-or-later",
+          "archive": "perl-cross-1.6.5.tar.gz",
+          "url": "https://github.com/arsv/perl-cross/releases/download/1.6.5/perl-cross-1.6.5.tar.gz",
+          "sha256": "81130cd4b8c6d9eb2a1959f37d44391a46ad6a6794fc41fed5441f74e85e3dd0"
+        }
+      ],
+      "modifications": [
+        {
+          "file": "wasm/perl/build.sh",
+          "what": "the build: a cross build with perl-cross; extensions linked in statically (no dlopen; ext/re, Compress::Raw::Zlib and Compress::Raw::Bzip2 left out); a stand-in readelf over llvm-nm so configure can size types in a WebAssembly object; byte order given; main() without the env argument; no source file of Perl is changed"
+        }
+      ],
+      "size": 6919943,
+      "sha256": "6089b6afb38721685462511e2bcca12ef2f09bc404dba7a8b46d6700513aa57c",
+      "runtime": {
+        "file": "perl-lib.tar.gz",
+        "size": 4775910,
+        "sha256": "3e14b07fcb3c0cd53cf2eb428676cbeae8bc2bfd94bd2de867ced24e9f32140b"
+      }
+    },
+    "rsync": {
+      "file": "rsync.wasm",
+      "version": "3.5.1",
+      "license": "GPL-3.0-or-later",
+      "description": "rsync, the fast incremental file copier, locally and over ssh; it forks, so it is built with Asyncify",
+      "package": "@ecmaos-apps/rsync",
+      "homepage": "https://rsync.samba.org/",
+      "toolchain": "wali",
+      "built": "musl 243ec00c3ffb910375db487d7eb24ea76d1e2c9f, LLVM 23.1.3",
+      "sources": [
+        {
+          "name": "rsync",
+          "version": "3.5.1",
+          "license": "GPL-3.0-or-later",
+          "archive": "rsync-3.5.1.tar.gz",
+          "url": "https://download.samba.org/pub/rsync/src/rsync-3.5.1.tar.gz",
+          "sha256": "c55f9c9dc10fb8bec397b399a0fdded53cc9a2d8e30891bb0d63724d25c37bef"
+        }
+      ],
+      "size": 1013178,
+      "sha256": "218688fd89741739105ab3a60553106744598839ed054ce3946d486a6e310673",
+      "modifications": [
+        {
+          "file": "wasm/rsync/build.sh",
+          "what": "configure and link flags only; the source is built as released"
+        }
+      ]
+    },
+    "cmatrix": {
+      "file": "cmatrix.wasm",
+      "version": "2.0",
+      "license": "GPL-3.0-or-later AND X11",
+      "description": "cmatrix, the falling characters of The Matrix, with ncurses",
+      "package": "@ecmaos-apps/cmatrix",
+      "homepage": "https://github.com/abishekvashok/cmatrix",
+      "toolchain": "wali",
+      "built": "musl 243ec00c3ffb910375db487d7eb24ea76d1e2c9f, LLVM 23.1.3",
+      "sources": [
+        {
+          "name": "cmatrix",
+          "version": "2.0",
+          "license": "GPL-3.0-or-later",
+          "archive": "cmatrix-2.0.tar.gz",
+          "url": "https://github.com/abishekvashok/cmatrix/archive/refs/tags/v2.0.tar.gz",
+          "sha256": "ad93ba39acd383696ab6a9ebbed1259ecf2d3cf9f49d6b97038c66f80749e99a"
+        },
+        {
+          "name": "ncurses",
+          "version": "6.5",
+          "license": "X11",
+          "archive": "ncurses-6.5.tar.gz",
+          "url": "https://ftpmirror.gnu.org/ncurses/ncurses-6.5.tar.gz",
+          "sha256": "136d91bc269a9a5785e5f9e980bc76ab57428f604ce3e5a5a90cebc767971cc6"
+        }
+      ],
+      "modifications": [
+        {
+          "file": "wasm/cmatrix/build.sh",
+          "what": "the build, without autotools or CMake (the defines CMake would give, and none for the Linux console fonts or TIOCSTI); patches cmatrix.c so TERM=xterm.js (or unset) falls back to xterm-256color; builds ncurses with built-in terminfo entries"
+        }
+      ],
+      "size": 226953,
+      "sha256": "a6026fe824ba1fe4b10f55ca1aaecc105729efb8db165be2df2c1f793ca37e78"
+    }
+  }
+}

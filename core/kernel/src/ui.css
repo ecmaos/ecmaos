@@ -225,3 +225,64 @@ body::before {
 .tty-indicator:not(.show) {
   transition: opacity 0.3s ease-in, transform 0.3s ease-in;
 }
+
+.mobile-controls-container {
+  position: fixed;
+  bottom: 50px;
+  right: 20px;
+  z-index: 10000;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  pointer-events: none;
+}
+
+.d-pad {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: repeat(2, 1fr);
+  gap: 5px;
+  pointer-events: auto;
+}
+
+.d-pad-btn {
+  width: 50px;
+  height: 50px;
+  background: rgba(40, 40, 40, 0.4);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 8px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 24px;
+  user-select: none;
+  touch-action: manipulation;
+  backdrop-filter: blur(4px);
+  transition: background 0.1s;
+}
+
+.d-pad-btn:active {
+  background: rgba(60, 60, 60, 0.6);
+  transform: scale(0.95);
+}
+
+.btn-up { grid-column: 2; grid-row: 1; }
+.btn-left { grid-column: 1; grid-row: 2; }
+.btn-down { grid-column: 2; grid-row: 2; }
+.btn-right { grid-column: 3; grid-row: 2; }
+
+/*
+ * Notifications (Notyf). Its own style gives the dismiss control the whole height of the toast, so a toast of several
+ * lines gets a tall strip down its right side, and paints the colour with a 400px circle that grows from the top
+ * corner and does not fill a toast that tall. The colour layer fills the toast here, and the dismiss control is a small
+ * round button. The `.notyf` prefix is for the specificity: Notyf's stylesheet loads after this one.
+ */
+.notyf .notyf__toast { max-width: min(26rem, calc(100vw - 2rem)); padding: 0; border-radius: 6px; box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35); }
+.notyf .notyf__ripple { inset: 0; width: 100%; height: 100%; transform: none; border-radius: 6px; animation: none; }
+.notyf .notyf__wrapper, .notyf .notyf__toast--dismissible .notyf__wrapper { padding: 14px 44px 14px 16px; border-radius: 6px; }
+.notyf .notyf__message { line-height: 1.45; }
+.notyf .notyf__dismiss { top: 8px; right: 8px; width: 24px; height: 24px; margin: 0; }
+.notyf .notyf__dismiss-btn { width: 24px; height: 24px; border-radius: 50%; background-color: rgba(0, 0, 0, 0.22); }
+.notyf .notyf__dismiss-btn:after, .notyf .notyf__dismiss-btn:before { height: 10px; top: calc(50% - 5px); }

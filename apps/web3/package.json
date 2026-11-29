@@ -1,7 +1,15 @@
 {
   "name": "@ecmaos-apps/web3",
-  "version": "0.1.2",
+  "version": "0.2.0",
+  "description": "web3: wallets, chains, transactions and contracts from the ecmaOS terminal",
+  "license": "MIT OR Apache-2.0",
   "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ecmaos/ecmaos.git",
+    "directory": "apps/web3"
+  },
+  "homepage": "https://ecmaos.sh",
   "bin": {
     "web3": "./dist/index.js"
   },
@@ -27,8 +35,8 @@
   "devDependencies": {
     "@ecmaos/config-typescript": "workspace:^",
     "@ecmaos/types": "workspace:^",
-    "esbuild": "^0.27.2",
-    "typescript": "^5.6.3",
-    "viem": "^2.45.1"
+    "esbuild": "^0.28.2",
+    "typescript": "^7.0.2",
+    "viem": "^2.57.11"
   }
 }

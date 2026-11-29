@@ -1,0 +1,60 @@
+name: Deploy to Cloudflare
+
+# Builds the kernel site and publishes it as Workers static assets (hosting/cloudflare).
+# Needs two repository secrets: CLOUDFLARE_API_TOKEN (Workers Scripts: Edit) and CLOUDFLARE_ACCOUNT_ID.
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-cloudflare
+  cancel-in-progress: false
+
+env:
+  TURBO_TELEMETRY_DISABLED: '1'
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: pnpm/action-setup@v6
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+
+      - run: pnpm install --frozen-lockfile
+
+      # The template is a development setup: it auto-logs in as root and points OpenTelemetry at localhost:4318,
+      # which would turn tracing on in every visitor's browser. Production keeps the template's other settings.
+      # The copyleft build downloads every pinned upstream tarball (sha256-checked), and GNU's mirror is sometimes unreachable
+      - name: Upstream source cache
+        uses: actions/cache@v6
+        with:
+          path: core/utils-copyleft/sources
+          key: copyleft-sources-${{ hashFiles('core/utils-copyleft/programs/manifest.json') }}
+          restore-keys: copyleft-sources-
+
+      - name: Seed kernel .env from template (without auto-login or telemetry)
+        run: grep -vE '^(ECMAOS_AUTOLOGIN_(USERNAME|PASSWORD)|ECMAOS_OPENTELEMETRY_ENDPOINT)=' core/kernel/.env.template > core/kernel/.env
+
+      - name: Build
+        run: pnpm build --filter @ecmaos/kernel
+
+      - name: Hosting configs
+        run: node hosting/check.mjs
+
+      - name: Install cf
+        working-directory: hosting/cloudflare
+        run: npm ci
+
+      - name: Deploy
+        working-directory: hosting/cloudflare
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: npm run deploy

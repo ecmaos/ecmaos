@@ -1,20 +1,10 @@
-import type { DeviceDriver } from '@zenfs/core'
-import type { Kernel, KernelDeviceCLIOptions, KernelDeviceData } from '@ecmaos/types'
+import { Class } from '@zenfs/linux'
+import type { Kernel, KernelCharDevice, KernelContext, KernelDeviceCLIOptions } from '@ecmaos/types'
 
 export const pkg = {
   name: 'webgl',
   version: '0.1.0',
   description: 'WebGL device driver'
-}
-
-interface WebGLDeviceData extends KernelDeviceData {
-  context: WebGLRenderingContext
-  info: {
-    vendor: string
-    renderer: string
-    version: string
-    extensions: string[]
-  }
 }
 
 export async function cli(options: KernelDeviceCLIOptions) {
@@ -53,8 +43,11 @@ Commands:
   return 0
 }
 
-export async function getDrivers(kernel: Kernel): Promise<DeviceDriver<WebGLDeviceData>[]> {
-  const drivers: DeviceDriver<WebGLDeviceData>[] = []
+/** `/sys/class/webgl` */
+const webgl_class = new Class('webgl')
+
+export async function getDrivers(ctx: KernelContext): Promise<KernelCharDevice[]> {
+  const drivers: KernelCharDevice[] = []
 
   try {
     const canvas = document.createElement('canvas')
@@ -63,25 +56,17 @@ export async function getDrivers(kernel: Kernel): Promise<DeviceDriver<WebGLDevi
     if (context instanceof WebGLRenderingContext) {
       drivers.push({
         name: 'webgl',
-        init: () => ({
-          major: 1,
-          minor: 0,
-          data: {
-            context,
-            info: {
-              vendor: context.getParameter(context.VENDOR),
-              renderer: context.getParameter(context.RENDERER),
-              version: context.getParameter(context.VERSION),
-              extensions: context.getSupportedExtensions() || []
-            }
-          }
-        }),
-        read: () => 0,
-        write: () => 0
+        major: 226,
+        minor: 0,
+        class: webgl_class,
+        ops: {
+          read: () => 0,
+          write: () => {}
+        }
       })
     }
   } catch (error) {
-    kernel.log.error(`Failed to initialize WebGL device: ${error}`)
+    ctx.log.error(`Failed to initialize WebGL device: ${error}`)
   }
 
   return drivers
@@ -120,7 +105,7 @@ async function test(kernel: Kernel) {
     throw new Error('WebGL not available')
   }
 
-  // @ts-ignore
+  // @ts-ignore - the terminal's element is not part of its public type
   if (kernel.terminal?.element) kernel.terminal.element.style.display = 'none'
 
   canvas.width = window.innerWidth
@@ -135,7 +120,7 @@ async function test(kernel: Kernel) {
   await runWebGLTest(context as WebGLRenderingContext)
 
   setTimeout(() => {
-    // @ts-ignore
+    // @ts-ignore - the terminal's element is not part of its public type
     if (kernel.terminal?.element) kernel.terminal.element.style.display = ''
     canvas.remove()
     kernel.terminal?.focus()

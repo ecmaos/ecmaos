@@ -1,10 +1,10 @@
-import type { ParsedArgs, CommandContext, ProcessEntryParams } from '../types.js'
+import type { ParsedArgs, CommandContext, Host } from '../types.js'
 import { formatEth, formatAddress, formatError } from '../lib/utils.js'
 
 export async function handleChain(
   args: ParsedArgs,
   context: CommandContext,
-  params: ProcessEntryParams
+  params: Host
 ): Promise<number> {
   const { terminal } = params
   const { params: cmdParams } = args

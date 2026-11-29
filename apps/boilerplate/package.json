@@ -1,11 +1,21 @@
 {
   "name": "@ecmaos-apps/boilerplate",
+  "version": "0.3.0",
   "description": "Boilerplate App for EcmaOS",
-  "version": "0.2.3",
+  "license": "MIT OR Apache-2.0",
   "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ecmaos/ecmaos.git",
+    "directory": "apps/boilerplate"
+  },
+  "homepage": "https://ecmaos.sh",
   "bin": {
     "boilerplate": "dist/index.js"
   },
+  "files": [
+    "dist"
+  ],
   "exports": {
     ".": {
       "types": "./dist/index.d.ts",
@@ -25,6 +35,6 @@
   "devDependencies": {
     "@ecmaos/config-typescript": "workspace:^",
     "@ecmaos/types": "workspace:^",
-    "typescript": "^5.6.3"
+    "typescript": "^7.0.2"
   }
 }

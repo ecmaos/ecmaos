@@ -1,8 +1,7 @@
-import type { Terminal } from '@ecmaos/types'
-import type { EditorState } from '../types.js'
+import type { EditorState, KeyEvent, Terminal } from '../types.js'
 
 export async function handleNormalMode(
-  event: globalThis.KeyboardEvent,
+  event: KeyEvent,
   state: EditorState,
   terminal: Terminal
 ): Promise<boolean> {

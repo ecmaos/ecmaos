@@ -4,3 +4,13 @@ packages:
   - 'devices/*'
   - 'modules/*'
   - 'utils/*'
+  - '!utils/opentelemetry'
+  - '!utils/registry'
+  - '!utils/wali'
+  - '!utils/wasm'
+  - '!utils/webtransport'
+
+minimumReleaseAgeExclude:
+  - '@zenfs/*'
+  - 'kerium'
+  - 'utilium'

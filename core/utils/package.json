@@ -1,8 +1,8 @@
 {
   "name": "@ecmaos/coreutils",
   "description": "ecmaOS: Core utilities for the ecmaOS framework",
-  "version": "0.6.5",
-  "license": "MIT+Apache-2.0",
+  "version": "1.0.0",
+  "license": "MIT OR Apache-2.0",
   "homepage": "https://ecmaos.sh",
   "repository": "https://github.com/ecmaos/ecmaos",
   "author": {
@@ -15,45 +15,55 @@
     "email": "code@mathis.network"
   },
   "type": "module",
+  "files": [
+    "dist",
+    "programs",
+    "licenses",
+    "src/commands-execve",
+    "src/lib",
+    "wasm"
+  ],
   "exports": {
-    ".": "./src/index.ts"
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./package.json": "./package.json",
+    "./lib/*": {
+      "types": "./dist/lib/*.d.ts",
+      "default": "./dist/lib/*.js"
+    },
+    "./programs/*": "./programs/*"
   },
   "scripts": {
-    "build": "tsc",
-    "dev": "tsc --watch"
+    "build": "tsc && node ../../utils/programs-manifest.mjs --check",
+    "dev": "tsc --watch",
+    "test": "vitest run"
   },
   "publishConfig": {
     "access": "public"
   },
   "dependencies": {
-    "@alenaksu/json-viewer": "^2.1.2",
-    "@aws-sdk/client-s3": "^3.965.0",
+    "@aws-sdk/client-s3": "^3.1156.0",
     "@ecmaos/types": "workspace:^",
-    "@zenfs/archives": "^1.3.1",
-    "@zenfs/cloud": "^0.2.4",
-    "@zenfs/core": "^2.4.4",
-    "@zenfs/dom": "^1.2.5",
-    "@zip.js/zip.js": "^2.7.52",
+    "@zenfs/core": "^2.8.3",
+    "@zenfs/linux": "0.6.1",
+    "@zip.js/zip.js": "^2.24.0",
     "ansi-escape-sequences": "^6.2.4",
-    "chalk": "^5.3.0",
+    "buffer": "6.0.3",
     "columnify": "^1.6.0",
-    "command-line-args": "^6.0.0",
-    "command-line-usage": "^7.0.3",
     "cron-schedule": "^6.0.0",
-    "cronstrue": "^3.9.0",
-    "dropbox": "^10.34.0",
-    "human-format": "^1.2.1",
-    "isomorphic-git": "^1.36.3",
-    "marked": "^17.0.1",
-    "modern-tar": "^0.7.3",
-    "smol-toml": "^1.6.0",
-    "vim-wasm": "^0.0.13"
+    "cronstrue": "^3.38.0",
+    "human-format": "^1.4.0",
+    "isomorphic-git": "^1.44.4",
+    "modern-tar": "^0.8.6",
+    "smol-toml": "^1.9.1"
   },
   "devDependencies": {
     "@types/ansi-escape-sequences": "^4.0.4",
     "@types/columnify": "^1.5.4",
-    "@types/command-line-args": "^5.2.3",
-    "@types/command-line-usage": "^5.0.4",
-    "user-agent-data-types": "^0.4.2"
+    "@types/node": "22.20.2",
+    "user-agent-data-types": "^0.4.3",
+    "vitest": "^5.0.5"
   }
 }

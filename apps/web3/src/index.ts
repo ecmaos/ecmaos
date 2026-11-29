@@ -1,5 +1,6 @@
-import type { ProcessEntryParams } from '@ecmaos/types'
-import type { ParsedArgs, CommandContext, ClientConfig } from './types.js'
+import process from 'node:process'
+import { createHost } from './host.js'
+import type { ParsedArgs, CommandContext, ClientConfig, Host } from './types.js'
 import { createPublicClientFromConfig, createWalletClientFromAccount } from './lib/client.js'
 import * as storage from './lib/storage.js'
 import { parseChainId } from './lib/utils.js'
@@ -88,7 +89,7 @@ Examples:
 For command-specific help: web3 <command> help
 `
 
-const main = async (params: ProcessEntryParams) => {
+const main = async (params: Host) => {
   const { args, shell, terminal } = params
   const parsed = parseArgs(args)
   
@@ -150,4 +151,4 @@ const main = async (params: ProcessEntryParams) => {
   }
 }
 
-export default main
+process.exit(await main(createHost(process.argv.slice(2))))

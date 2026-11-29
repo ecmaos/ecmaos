@@ -3,12 +3,8 @@
   "include": ["src/**/*.ts", "src/**/*.d.ts"],
   "exclude": ["**/node_modules/**", "dist"],
   "compilerOptions": {
-    "baseUrl": "./",
     "rootDir": "./src",
     "outDir": "./dist",
-    "paths": {
-      "vim-wasm/vimwasm.js": ["./src/types/vim-wasm.d.ts"]
-    },
     "target": "ESNext",
     "useDefineForClassFields": true,
     "module": "ESNext",
@@ -17,6 +13,7 @@
     "skipDefaultLibCheck": true,
 
     "types": [
+      "node",
       "./node_modules/user-agent-data-types"
     ],
 

@@ -5,10 +5,11 @@
     "**/node_modules/**/*",
     "**/dist/**/*",
     "**/tests/**/*",
-    "core/metal",
     "core/swapi",
-    "core/bios",
-    "core/kernel/src/ui.ts"
+    "core/kernel/src/ui.ts",
+    "**/vite.config.ts",
+    "**/vite-plugin-*.ts",
+    "**/vitest*.config.ts"
   ],
   "compilerOptions": {
     "rootDir": "./core",
@@ -18,9 +19,10 @@
     "resolveJsonModule": true,
     "module": "ES2022",
     "target": "ES2022",
-    "lib": ["ES2022", "DOM", "DOM.Iterable", "DOM.AsyncIterable"],
+    "lib": ["ESNext", "DOM", "DOM.Iterable", "DOM.AsyncIterable"],
     "moduleResolution": "bundler",
     "isolatedModules": true,
-    "noEmit": true
+    "noEmit": true,
+    "allowImportingTsExtensions": true
   }
 }

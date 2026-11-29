@@ -2,14 +2,17 @@
  * Storage types and interfaces
  */
 
-import type { Kernel } from './kernel.ts'
+import type { Host } from './host.ts'
+import type { KernelContext } from './kernel.ts'
 
 /**
  * Options for configuring storage
  */
 export interface StorageOptions {
-  /** Reference to kernel instance */
-  kernel: Kernel
+  /** The cross-cutting kernel primitives (log is the only one Storage uses) */
+  context: KernelContext
+  /** Where `local`, `session` and `indexed` come from; the page's own globals when omitted */
+  host?: Pick<Host, 'storage'>
   /** IndexedDB configuration */
   indexed?: {
     /** Database name */
@@ -25,11 +28,9 @@ export interface StorageOptions {
 export interface StorageProvider {
   /** Get the IndexedDB database instance */
   readonly db: IDBDatabase | null
-  /** Get the kernel instance */
-  readonly kernel: Kernel
 
   /** IndexedDB interface */
-  readonly indexed: IDBFactory
+  readonly indexed: IDBFactory | undefined
   /** LocalStorage interface */
   readonly local: Storage
   /** SessionStorage interface */

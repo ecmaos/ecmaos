@@ -1,0 +1,193 @@
+name: CI
+
+on:
+  push:
+    branches: ['feat/1.0.0', 'feat/1.0.0-**', 'main']
+  pull_request:
+    branches: ['feat/1.0.0', 'main']
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  TURBO_TELEMETRY_DISABLED: '1'
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: pnpm/action-setup@v6
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+
+      - run: pnpm install --frozen-lockfile
+
+      - name: Turbo cache
+        uses: actions/cache@v6
+        with:
+          path: .turbo
+          key: turbo-${{ runner.os }}-${{ github.sha }}
+          restore-keys: turbo-${{ runner.os }}-
+
+      # The copyleft build downloads every pinned upstream tarball (sha256-checked), and GNU's mirror is sometimes unreachable
+      - name: Upstream source cache
+        uses: actions/cache@v6
+        with:
+          path: core/utils-copyleft/sources
+          key: copyleft-sources-${{ hashFiles('core/utils-copyleft/programs/manifest.json') }}
+          restore-keys: copyleft-sources-
+
+      - name: Seed kernel .env from template
+        run: cp core/kernel/.env.template core/kernel/.env
+
+      # Before the build, which rebuilds the tarball itself and would hide one that was never committed
+      - name: Initfs is up to date
+        run: pnpm check:initfs
+
+      # Package manifests: one version of each dependency across the workspace, dependencies sorted (pnpm fix:repo fixes it)
+      - name: Hosting configs send the isolation headers
+        run: node hosting/check.mjs
+
+      - name: Workspace manifests
+        run: pnpm lint:repo
+
+      - name: Build
+        run: pnpm build
+
+      # The kernel and node bundles must not hold a copyleft program (they are separate files, run as processes)
+      - name: Copyleft boundary in the built bundles
+        run: node scripts/check-license-boundary.mjs --dist
+
+      - name: Typecheck error-budget ratchet
+        run: node scripts/typecheck-ratchet.mjs
+
+      - name: Typecheck the service worker, the Node host and peer
+        run: pnpm --filter @ecmaos/swapi --filter @ecmaos/node --filter @ecmaos/peer run typecheck
+
+      - name: Lint
+        run: pnpm lint
+
+      - name: Test
+        run: pnpm test
+
+  licenses:
+    name: licenses
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      - uses: pnpm/action-setup@v6
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+
+      - run: pnpm install --frozen-lockfile
+
+      # REUSE.toml is generated from the programs' manifests; the other files' licenses come from their headers
+      - name: REUSE.toml is up to date
+        run: node scripts/reuse-toml.mjs --check
+
+      - name: Every file has a license (REUSE)
+        run: pipx run reuse==6.2.0 lint
+
+      - name: Every dependency is under an allowed license
+        run: pnpm check:licenses
+
+      - name: Every published package carries its license text
+        run: pnpm check:package-licenses
+
+      - name: Only the copyleft package holds, depends on or imports the copyleft programs
+        run: pnpm check:license-boundary
+
+      - name: Every commit is signed off (Developer Certificate of Origin)
+        if: github.event_name == 'pull_request'
+        run: node scripts/check-dco.mjs "origin/${{ github.base_ref }}..HEAD"
+
+  node:
+    name: node ${{ matrix.node }} on ${{ matrix.os }}
+    runs-on: ${{ matrix.os }}
+    # Windows is best-effort: its failures are reported, and do not fail the run
+    continue-on-error: ${{ matrix.os == 'windows-latest' }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+        node: [24, 26]
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: pnpm/action-setup@v6
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: ${{ matrix.node }}
+          cache: pnpm
+
+      - run: pnpm install --frozen-lockfile
+
+      - name: Seed kernel .env from template
+        run: cp core/kernel/.env.template core/kernel/.env
+
+      - name: Build the Node host and what it depends on
+        run: pnpm turbo run build --filter=@ecmaos/node...
+
+      - name: Test the built bundle (smoke, persistence, lifecycle, terminal on a pty)
+        run: pnpm --filter @ecmaos/node exec vitest run
+
+      - name: Run the kernel tests on Node, without a DOM
+        run: pnpm --filter @ecmaos/kernel test:node
+
+  browser:
+    name: the site in headless ${{ matrix.browser }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        # WebKit is Playwright's build, the engine of Safari and not Safari itself
+        browser: [chromium, firefox, webkit]
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: pnpm/action-setup@v6
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+
+      - run: pnpm install --frozen-lockfile
+
+      - name: Seed kernel .env from template
+        run: cp core/kernel/.env.template core/kernel/.env
+
+      - name: Build the site and what it depends on
+        run: pnpm turbo run build --filter=@ecmaos/kernel...
+
+      - name: ${{ matrix.browser }} for Playwright
+        run: pnpm --filter @ecmaos/kernel exec playwright install --with-deps ${{ matrix.browser }}
+
+      # Every browser boots the built site from an empty profile, types at the prompt, pipes, runs a WebAssembly program
+      # and keeps a file across a reload. Chromium alone also runs a WASI Preview 2 component and shows, clicks and closes
+      # an OpenGL ES window; those two checks have only been written for Chromium
+      - name: Test in the browser
+        run: pnpm --filter @ecmaos/kernel test:e2e
+        env:
+          E2E_BROWSER: ${{ matrix.browser }}
+
+      - name: Screenshots of the failed steps
+        if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: e2e-screenshots-${{ matrix.browser }}
+          path: core/kernel/test-results/
+          if-no-files-found: ignore

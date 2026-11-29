@@ -1,0 +1,37 @@
+{
+  "name": "@ecmaos-apps/tsc",
+  "version": "0.1.0",
+  "description": "ecmaOS: tsc, the TypeScript compiler, as tsrs (a Rust port of TypeScript 7) running as WebAssembly",
+  "license": "MIT OR Apache-2.0",
+  "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ecmaos/ecmaos.git",
+    "directory": "apps/tsc"
+  },
+  "homepage": "https://ecmaos.sh",
+  "author": {
+    "name": "Jay Mathis",
+    "email": "code@mathis.network",
+    "url": "https://github.com/mathiscode"
+  },
+  "bin": {
+    "tsc": "dist/tsc.mjs"
+  },
+  "files": [
+    "dist",
+    "share"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "build": "node build.mjs"
+  },
+  "dependencies": {
+    "@tsrs/wasm": "0.18.0-ts7.1.0-dev.20260929"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2"
+  }
+}

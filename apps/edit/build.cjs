@@ -1,5 +1,4 @@
 const esbuild = require('esbuild')
-const { nodeModulesPolyfillPlugin } = require('esbuild-plugins-node-modules-polyfill')
 
 esbuild.build({
   entryPoints: ['src/index.ts'],
@@ -8,15 +7,5 @@ esbuild.build({
   platform: 'neutral',
   format: 'esm',
   outfile: 'dist/index.js',
-  banner: {
-    js: '#!ecmaos:bin:app:edit'
-  },
-  external: ['@ecmaos/types'],
-  plugins: [
-    nodeModulesPolyfillPlugin({
-      modules: {
-        path: true
-      }
-    })
-  ]
+  external: ['node:*']
 }).catch(() => process.exit(1))

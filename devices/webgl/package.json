@@ -1,12 +1,16 @@
 {
   "name": "@ecmaos-devices/webgl",
   "version": "0.1.0",
+  "license": "MIT OR Apache-2.0",
   "publishConfig": {
     "access": "public"
   },
   "type": "module",
   "exports": {
-    ".": "./src/index.ts"
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
   },
   "scripts": {
     "build": "tsc"
@@ -15,11 +19,16 @@
     "@ecmaos/config-typescript": "workspace:^",
     "@ecmaos/types": "workspace:^",
     "@types/ansi-escape-sequences": "^4.0.4",
-    "@zenfs/core": "^2.4.4",
-    "typescript": "^5.6.3",
-    "vite-plugin-node-polyfills": "^0.22.0"
+    "@types/node": "22.20.2",
+    "@zenfs/core": "^2.8.3",
+    "@zenfs/linux": "0.6.1",
+    "typescript": "^7.0.2",
+    "vite-plugin-node-polyfills": "^0.28.0"
   },
   "dependencies": {
     "ansi-escape-sequences": "^6.2.4"
-  }
+  },
+  "files": [
+    "dist"
+  ]
 }

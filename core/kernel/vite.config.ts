@@ -1,17 +1,25 @@
+import '../../vitest.tmpdir.mts'
 
 import i18nextLoader from 'vite-plugin-i18next-loader'
 import path from 'path'
-import { defineConfig, ViteUserConfig } from 'vitest/config'
+import { configDefaults, defineConfig, ViteUserConfig } from 'vitest/config'
 import { nodePolyfills } from 'vite-plugin-node-polyfills'
 import dts from 'vite-plugin-dts'
+import { playwright } from '@vitest/browser-playwright'
 import type { ViteDevServer } from 'vite'
 
-import pkg from './package.json'
+import { devApps } from './vite-plugin-dev-apps.ts'
+import { buildId, buildInfo } from './vite-plugin-build-info.ts'
+import { binCommands, binKernelCommands, binPrograms, binNode, binNodeBuiltins, binPilotPwd, binPilotWindow, binWali } from './vite-plugin-bin-node.ts'
+
+import pkg from './package.json' with { type: 'json' }
 
 const xterm = pkg.dependencies['@xterm/xterm']
+const build = buildId()
 const xtermVersion = xterm.replace('^', '').replace('~', '')
 const zenfs = pkg.dependencies['@zenfs/core']
 const zenfsVersion = zenfs.replace('^', '').replace('~', '')
+const zenfsLinuxVersion = pkg.dependencies['@zenfs/linux'].replace('^', '').replace('~', '')
 
 const gzipFixPlugin = () => {
   const fixHeader = (server: ViteDevServer) => {
@@ -37,7 +45,6 @@ const gzipFixPlugin = () => {
   }
 }
 
-// TODO: Revisit this approach
 const jcoBrowserFixPlugin = () => {
   return {
     name: 'jco-browser-fix',
@@ -49,7 +56,7 @@ const jcoBrowserFixPlugin = () => {
         // Fix base64Compile to always use browser path (atob instead of Buffer)
         // The Buffer polyfill causes issues with WebAssembly.compile
         modified = modified.replace(
-          /const\s+base64Compile\s*=\s*str\s*=>\s*WebAssembly\.compile\(typeof\s+Buffer\s*!==\s*['"]undefined['"]\s*\?\s*Buffer\.from\(str,\s*['"]base64['"]\)\s*:\s*Uint8Array\.from\(atob\(str\),\s*b\s*=>\s*b\.charCodeAt\(0\)\)\);?/g,
+          /const\s+base64Compile\s*=\s*str\s*=>\s*WebAssembly\.compile\(\s*typeof\s+Buffer\s*!==\s*['"]undefined['"]\s*\?\s*Buffer\.from\(str,\s*['"]base64['"]\)\s*:\s*Uint8Array\.from\(atob\(str\),\s*b\s*=>\s*b\.charCodeAt\(0\)\)\s*\);?/g,
           `const base64Compile = str => WebAssembly.compile(Uint8Array.from(atob(str), b => b.charCodeAt(0)));`
         )
         
@@ -90,6 +97,11 @@ const instantiateCore = (source, imports) => {
           )
         }
 
+        // The runner waits on what the init generator yields only when it is `instanceof Promise`; zone.js (OpenTelemetry's
+        // context manager) replaces the global Promise, the browser's promises are not instances of it, and jco never
+        // loaded. Any thenable is waited on instead.
+        modified = modified.replace(/while \(!\(value instanceof Promise\) && !done\);/g, `while (!(value && typeof value.then === 'function') && !done);`)
+
         if (modified !== code) {
           return { code: modified, map: null }
         }
@@ -101,12 +113,28 @@ const instantiateCore = (source, imports) => {
 
 export default defineConfig({
   envPrefix: 'ECMAOS_',
+  // Tests boot against the kernel's built-in defaults, never the developer's (or CI's) `.env`:
+  // Vite 8's unbundled path exposes `.env` values to `import.meta.env` under vitest, which would
+  // make every boot fetch initfs from the network.
+  envDir: process.env['VITEST'] ? false : undefined,
   plugins: [
+    buildInfo(pkg.version, build),
+    binNode(),
+    binNodeBuiltins(),
+    binWali(),
+    binPilotPwd(),
+    binPilotWindow(),
+    binCommands(),
+    binKernelCommands(),
+    binPrograms(),
+    devApps(),
     gzipFixPlugin(),
     jcoBrowserFixPlugin(),
     nodePolyfills({
       protocolImports: true,
-      globals: { Buffer: true, global: true, process: true },
+      // Under vitest the code runs on real Node: injecting the browser `process` shim there would
+      // shadow Node's own (tests reach `process.getBuiltinModule` for real fs/http fixtures).
+      globals: { Buffer: true, global: true, process: !process.env['VITEST'] },
       include: [
         'assert', 'buffer', 'child_process', 'cluster', 'console', 'constants', 'crypto',
         'events', 'fs', 'http', 'http2', 'https', 'os', 'path', 'punycode', 'querystring',
@@ -114,29 +142,39 @@ export default defineConfig({
       ]
     }),
     i18nextLoader({ namespaceResolution: 'basename', paths: ['locales'] }),
-    dts({ rollupTypes: true, exclude: ['src/ui.ts'] })
+    dts({ exclude: ['src/ui.ts'] })
   ] as ViteUserConfig['plugins'],
   define: {
+    // a regular expression: the corpus suites run only the commands it matches (see `pnpm test:changed`)
+    __CORPUS_FILTER__: JSON.stringify(process.env['CORPUS_FILTER'] ?? ''),
     'import.meta.env.NAME': JSON.stringify(pkg.name),
     'import.meta.env.VERSION': JSON.stringify(pkg.version),
+    'import.meta.env.BUILD_ID': JSON.stringify(build),
     'import.meta.env.XTERM_VERSION': JSON.stringify(xtermVersion),
     'import.meta.env.ZENFS_VERSION': JSON.stringify(zenfsVersion),
+    'import.meta.env.ZENFS_LINUX_VERSION': JSON.stringify(zenfsLinuxVersion),
     'import.meta.env.DESCRIPTION': JSON.stringify(pkg.description),
     'import.meta.env.HOMEPAGE': JSON.stringify(pkg.homepage),
     'import.meta.env.REPOSITORY': JSON.stringify(pkg.repository),
     'import.meta.env.AUTHOR': JSON.stringify(pkg.author),
-    'import.meta.env.KNOWN_ISSUES': JSON.stringify(pkg.knownIssues),
-    'import.meta.env.TIPS': JSON.stringify(pkg.tips)
+    'import.meta.env.KNOWN_ISSUES': JSON.stringify(pkg.knownIssues)
   },
   resolve: {
     alias: {
-      '@zenfs/core-dev': path.resolve(process.env['HOME'] || process.env['USERPROFILE'] || __dirname, 'code/zenfs-core/dist'),
+      '@zenfs/core-dev': path.resolve(process.env['HOME'] || process.env['USERPROFILE'] || import.meta.dirname, 'code/zenfs-core/dist'),
       // Ensure buffer shim resolves correctly (both singular and plural for compatibility)
       'vite-plugin-node-polyfills/shim/buffer': 'vite-plugin-node-polyfills/shims/buffer',
       'vite-plugin-node-polyfills/shim/global': 'vite-plugin-node-polyfills/shims/global',
       'vite-plugin-node-polyfills/shim/process': 'vite-plugin-node-polyfills/shims/process',
       // Stub node:fs/promises for browser builds (jco library tries to import it)
-      'node:fs/promises': path.resolve(__dirname, 'src/stubs/node-fs-promises.ts')
+      'node:fs/promises': path.resolve(import.meta.dirname, 'src/stubs/node-fs-promises.ts'),
+      // preview2-shim's `node` build is WASI on the host's own filesystem and stdio; a kernel module (`*.ko.wasm`,
+      // `lib/wasm-module.ts`) is a guest of the kernel, so the tests on Node get the browser build the site has (the Node
+      // host aliases it the same way)
+      ...Object.fromEntries(['cli', 'clocks', 'filesystem', 'io', 'random', 'sockets'].map(name => [
+        `@bytecodealliance/preview2-shim/${name}`,
+        path.join(import.meta.dirname, `node_modules/@bytecodealliance/preview2-shim/dist/browser/${name}.js`)
+      ]))
     },
     dedupe: ['vite-plugin-node-polyfills']
   },
@@ -188,9 +226,23 @@ export default defineConfig({
     environment: 'jsdom',
     setupFiles: ['./tests/setup.ts'],
     include: ['tests/**/*.test.ts'],
+    // `*.slow.test.ts` (Vim, which each test starts anew) is a run of its own: `pnpm test:slow`. `*.corpus.test.ts` are the
+    // suites that run hundreds of commands against what the real tools printed; they are left out of a plain `pnpm test`
+    // and run by `pnpm test:full`, `pnpm test:corpus` and `pnpm test:changed`.
+    exclude: [
+      ...configDefaults.exclude,
+      ...(process.env['SLOW'] ? [] : ['**/*.slow.test.ts']),
+      ...(process.env['CORPUS'] ? [] : ['**/*.corpus.test.ts'])
+    ],
+    // Each test file boots a kernel and spawns a worker per program, so a run is CPU-bound. One fork per core made
+    // full runs fail on timing-sensitive tests; 4 forks is stable and no slower.
+    maxWorkers: 4,
+    // A file's beforeAll boots a kernel: a second or two alone, but past vitest's 10s default now and then in a full run
+    // (text-commands-batch2 and quota did); most files gave their own 30s or more already
+    hookTimeout: 60_000,
     deps: {
       optimizer: {
-        web: {
+        client: {
           include: ['vitest-canvas-mock', '@ecmaos/coreutils']
         }
       }
@@ -202,23 +254,14 @@ export default defineConfig({
     },
     browser: {
       enabled: false,
-      provider: 'playwright',
-      name: 'chromium',
-      providerOptions: {
-        launch: {
-          devtools: true
-        }
-      }
+      provider: playwright({ launchOptions: { devtools: true } }),
+      instances: [{ browser: 'chromium' }]
     },
     environmentOptions: {
       jsdom: {
         resources: 'usable'
       }
     },
-    poolOptions: {
-      forks: {
-        execArgv: ['--no-warnings=ExperimentalWarning']
-      }
-    }
+    execArgv: ['--no-warnings=ExperimentalWarning']
   }
 })

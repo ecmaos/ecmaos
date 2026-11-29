@@ -1,4 +1,4 @@
-import type { ParsedArgs, CommandContext, ProcessEntryParams } from '../types.js'
+import type { ParsedArgs, CommandContext, Host } from '../types.js'
 import { formatAddress, parseValue, formatError } from '../lib/utils.js'
 import { encodeFunctionData, decodeFunctionResult } from 'viem'
 import { parseAbi } from 'viem'
@@ -6,7 +6,7 @@ import { parseAbi } from 'viem'
 export async function handleContract(
   args: ParsedArgs,
   context: CommandContext,
-  params: ProcessEntryParams
+  params: Host
 ): Promise<number> {
   const { terminal } = params
   const { params: cmdParams } = args

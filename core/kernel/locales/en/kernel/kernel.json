@@ -3,6 +3,22 @@
   "madeBy": "Made with ❤️  by",
   "knownIssues": "Known Issues",
   "tips": "Tips",
+  "tipsList": [
+    "To disable tips, type `touch /etc/notips`",
+    "ecmaos.sh has no backend server; all data is stored and processed entirely in your browser",
+    "If it ever fails to boot, check your logs, try clearing all data, incognito mode, or another browser",
+    "You can switch between virtual consoles using CTRL+SHIFT+<0-9>",
+    "Type 'startx' to open the desktop, or 'news' to read the latest news about ecmaOS",
+    "Install Linux-style packages with 'apt update' and 'apt install jq', or any npm package with 'install jquery'",
+    "Type 'ls /bin /usr/bin /dev' to see the built-in commands, the installed commands and the devices",
+    "You can change the terminal theme with the `theme` command",
+    "You can run some devices that offer a CLI - e.g. '/dev/battery --help'",
+    "You can use the 'mount' command to view and mount filesystems (/etc/fstab supported)",
+    "You can set your environment variables in ~/.env (try setting PROMPT to a PS1-like format)",
+    "Change your password with 'passwd', or register a passkey: 'passkey register' and 'passkey list'",
+    "The 'man' command can be used to view the manual pages for packages: 'man @ecmaos/kernel'",
+    "Try 'fetch /xkcd-os.sixel'"
+  ],
   "defaultLogin": "Default Login",
   "panic": "Uh oh, kernel panic! Check the logs for more details.",
   "permissionNotificationDenied": "Notification permission denied",
@@ -11,10 +27,8 @@
   "passkeyError": "Passkey authentication error: {{error}}. Falling back to password...",
   "loginFailed": "Login failed",
   "userNotFound": "User not found",
-  "recommendedApps": "Recommended apps:",
-  "installRecommendedApps": "Do you want to install the recommended apps? (Y/n)",
   "connectionDataFailed": "Failed to get connection data",
-  "commandNotFound": "Command not found: {{command}}",
+  "commandNotFound": "{{command}}: command not found",
   "modules": {
     "blacklisted": "Skipping blacklisted module {{module}}"
   }

@@ -1,0 +1,16 @@
+{
+  "name": "ecmaos-hosting-cloudflare",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "stage": "cp ../_headers ../../core/kernel/dist/_headers",
+    "dev": "npm run stage && cf dev",
+    "deploy": "npm run stage && cf deploy",
+    "deploy:staging": "npm run stage && cf deploy --mode staging",
+    "dev:staging": "npm run stage && cf dev --mode staging"
+  },
+  "devDependencies": {
+    "cf": "^1.0.0-beta.26",
+    "wrangler": "^4.156.0"
+  }
+}

@@ -3,12 +3,13 @@
   "include": ["src/*.ts", "src/**/*.ts"],
   "exclude": ["**/node_modules/**", "dist", "vite.config.ts"],
   "compilerOptions": {
-    "baseUrl": "./",
     "rootDir": "./src",
     "outDir": "./dist",
     "types": [
       "./src/declarations/globalThis.d.ts",
+      "./src/declarations/bin-node.d.ts",
       "./src/declarations/figlet-fonts.d.ts",
+      "./src/declarations/hardware-info.d.ts",
       "./src/declarations/keyboard.d.ts",
       "./src/declarations/vite-env.d.ts"
     ],
