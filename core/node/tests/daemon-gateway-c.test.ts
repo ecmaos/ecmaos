@@ -7,7 +7,8 @@ import { afterEachClose, bringUp, host, install, sessions, unusedPort, useCleanu
 
 useCleanup()
 
-describe('the network gateway: exposing a port', () => {
+// macOS answers on 127.0.0.1 only; the other loopback addresses (127.0.0.2) need an alias
+describe.skipIf(process.platform === 'darwin')('the network gateway: exposing a port', () => {
   it('gateway expose lets something outside reach a server listening on the guest', async () => {
     const outside = await unusedPort()
     const { port, code, session } = await host(['--gateway', `--gateway-listen=${outside}`])

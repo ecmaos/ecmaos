@@ -8,7 +8,8 @@ import { afterEachClose, host, sessions, useCleanup } from './daemon-helpers.ts'
 
 useCleanup()
 
-describe('the network gateway: a program connects', () => {
+// macOS answers on 127.0.0.1 only; the other loopback addresses (127.0.0.2) need an alias
+describe.skipIf(process.platform === 'darwin')('the network gateway: a program connects', () => {
   it('a program that connect()s to a far address goes through the gateway once gateway up has made one', async () => {
     // 127.0.0.2 is not "this machine" to the guest (only 127.0.0.1 is), but it is a loopback address the host can reach
     const target = net.createServer(socket => socket.on('data', chunk => socket.write(chunk.toString().toUpperCase())))

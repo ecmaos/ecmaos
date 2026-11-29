@@ -86,13 +86,15 @@ describe.skipIf(browserName !== 'chromium')('the site in a real browser', () => 
     expect(await read('/tmp/typed.txt')).toBe('typed at the keyboard\n')
   })
 
-  // Before a release the graphics programs are not on npm: `ECMAOS_E2E_REGISTRY=http://localhost:4873` (a Verdaccio that
-  // `pnpm publish:local` filled) installs them from there
-  it.skipIf(!process.env.ECMAOS_E2E_REGISTRY)('installs the graphics programs from the local registry', async () => {
-    await type(`install --allow-unsigned --registry=${process.env.ECMAOS_E2E_REGISTRY} @ecmaos-apps/sdlgl @ecmaos-apps/sdlpaint > /tmp/install.out 2>&1; echo done >> /tmp/install.out`)
-    await until(async () => (await read('/tmp/install.out')).includes('done'), 120_000, 'the install')
+  // The graphics programs are npm packages, not part of any profile. `ECMAOS_E2E_REGISTRY=http://localhost:4873` (a Verdaccio
+  // that `pnpm publish:local` filled) installs the build about to be released instead of the published one
+  it('installs the graphics programs', async () => {
+    // a fresh profile has no signed index, which `apt update` would fetch
+    const registry = `--allow-unsigned ${process.env.ECMAOS_E2E_REGISTRY ? `--registry=${process.env.ECMAOS_E2E_REGISTRY} ` : ''}`
+    await type(`install ${registry}@ecmaos-apps/sdlgl @ecmaos-apps/sdlpaint > /tmp/install.out 2>&1; echo done >> /tmp/install.out`)
+    await until(async () => (await read('/tmp/install.out')).includes('done'), 180_000, 'the install')
     expect(await read('/tmp/install.out')).toContain('sdlgl')
-    expect(await read('/tmp/install.out')).not.toMatch(/error|failed|404|not found/i)
+    expect(await read('/tmp/install.out')).not.toMatch(/^install:|error|failed|404|not found/im)
   })
 
   it('runs a WASI Preview 2 component', async () => {

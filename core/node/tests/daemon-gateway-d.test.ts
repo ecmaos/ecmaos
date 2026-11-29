@@ -7,7 +7,8 @@ import { afterEachClose, bringUp, host, install, sessions, useCleanup } from './
 
 useCleanup()
 
-describe('the network gateway: names and UDP', () => {
+// macOS answers on 127.0.0.1 only; the other loopback addresses (127.0.0.2) need an alias
+describe.skipIf(process.platform === 'darwin')('the network gateway: names and UDP', () => {
   it('getaddrinfo answers from /etc/hosts, and a name from there connects through the gateway', async () => {
     const target = net.createServer(socket => socket.on('data', chunk => socket.write(chunk.toString().toUpperCase())))
     await new Promise<void>(resolve => target.listen(0, '127.0.0.2', resolve))
@@ -87,7 +88,8 @@ describe('the network gateway: names and UDP', () => {
   })
 })
 
-describe('the network gateway: ping', () => {
+// macOS answers on 127.0.0.1 only; the other loopback addresses (127.0.0.2) need an alias
+describe.skipIf(process.platform === 'darwin')('the network gateway: ping', () => {
   const own = Object.values(os.networkInterfaces()).flat().find(entry => entry && entry.family === 'IPv4' && !entry.internal)?.address
 
   it.skipIf(!own)('ping sends ICMP echoes through the gateway, and times a TCP connection when that gateway cannot', async () => {

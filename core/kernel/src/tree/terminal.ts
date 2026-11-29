@@ -967,7 +967,7 @@ export class Terminal extends XTerm implements ITerminal {
     
     mobileInput.addEventListener('blur', () => {
       setTimeout(() => {
-        if (mobileInput && document.body.contains(mobileInput) && this._keyListener !== undefined) {
+        if (mobileInput && typeof document !== 'undefined' && document.body.contains(mobileInput) && this._keyListener !== undefined) {
           mobileInput.focus()
         }
       }, 100)
