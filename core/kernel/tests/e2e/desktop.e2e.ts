@@ -1,4 +1,4 @@
-import { existsSync, mkdirSync, readFileSync } from 'node:fs'
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import path from 'node:path'
 import { afterAll, afterEach, beforeAll, describe, expect, it } from 'vitest'
 import { chromium, type Browser, type Page } from 'playwright'
@@ -63,6 +63,9 @@ describe.skipIf(browserName !== 'chromium')('the site in a real browser', () => 
     if (task.result?.state !== 'fail' || !page) return
     mkdirSync(shots, { recursive: true })
     await page.screenshot({ path: path.join(shots, `${task.name.replace(/\W+/g, '-')}.png`) })
+    // what the graphics programs printed, and the terminal, say why a window never came up
+    for (const file of ['wlcomp', 'sdlgl', 'sdlpaint']) writeFileSync(path.join(shots, `${file}.out.txt`), await read(`/tmp/${file}.out`).catch(() => ''))
+    writeFileSync(path.join(shots, 'terminal.txt'), await screen().catch(() => ''))
   })
 
   afterAll(async () => {

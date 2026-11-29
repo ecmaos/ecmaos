@@ -67,22 +67,22 @@ describe('defaultLauncher', () => {
   const none = () => ({ unavailable: 'not installed' })
 
   it('uses the webview when it loads', () => {
-    expect(defaultLauncher(ok, loaded).unavailable).toBeUndefined()
+    expect(defaultLauncher(ok, loaded, 'linux').unavailable).toBeUndefined()
     // told apart from the browser launcher by not needing a browser to exist
-    expect(defaultLauncher({ ...ok, PATH: '' }, loaded).unavailable).toBeUndefined()
+    expect(defaultLauncher({ ...ok, PATH: '' }, loaded, 'linux').unavailable).toBeUndefined()
   })
 
   it('falls back to the browser when it does not load', () => {
-    expect(defaultLauncher({ ...ok, PATH: '' }, none).unavailable).toMatch(/no Chromium-based browser/)
+    expect(defaultLauncher({ ...ok, PATH: '' }, none, 'linux').unavailable).toMatch(/no Chromium-based browser/)
   })
 
   it('keeps the browser when one is named or the webview is off', () => {
-    expect(defaultLauncher({ ...ok, PATH: '', ECMAOS_WEBVIEW: '0' }, loaded).unavailable).toMatch(/no Chromium-based browser/)
-    expect(defaultLauncher({ ...ok, ECMAOS_BROWSER: '/nope' }, loaded).unavailable).toMatch(/ECMAOS_BROWSER/)
+    expect(defaultLauncher({ ...ok, PATH: '', ECMAOS_WEBVIEW: '0' }, loaded, 'linux').unavailable).toMatch(/no Chromium-based browser/)
+    expect(defaultLauncher({ ...ok, ECMAOS_BROWSER: '/nope' }, loaded, 'linux').unavailable).toMatch(/ECMAOS_BROWSER/)
   })
 
   it('reports no display and the off switch, whatever the webview', () => {
-    expect(defaultLauncher({ PATH: '' } as NodeJS.ProcessEnv, loaded).unavailable).toMatch(/no display/)
-    expect(defaultLauncher({ ...ok, ECMAOS_DISPLAY: '0' }, loaded).unavailable).toMatch(/turned off/)
+    expect(defaultLauncher({ PATH: '' } as NodeJS.ProcessEnv, loaded, 'linux').unavailable).toMatch(/no display/)
+    expect(defaultLauncher({ ...ok, ECMAOS_DISPLAY: '0' }, loaded, 'linux').unavailable).toMatch(/turned off/)
   })
 })

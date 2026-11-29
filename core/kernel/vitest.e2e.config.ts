@@ -18,6 +18,8 @@ export default defineConfig({
     // a first boot installs the initfs and the programs into an empty profile, which takes a minute or more
     testTimeout: 240_000,
     hookTimeout: 120_000,
-    fileParallelism: false
+    fileParallelism: false,
+    // the graphics steps build on one another: after a few failures the rest only wait out their timeouts
+    bail: 3
   }
 })

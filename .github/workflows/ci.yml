@@ -16,6 +16,7 @@ env:
 jobs:
   verify:
     runs-on: ubuntu-latest
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v7
 
@@ -73,8 +74,9 @@ jobs:
       - name: Lint
         run: pnpm lint
 
+      # --log-order stream prints each package's results as they come; grouped output stays silent until a package ends
       - name: Test
-        run: pnpm test
+        run: pnpm exec turbo run test --log-order stream
 
   licenses:
     name: licenses
@@ -116,6 +118,7 @@ jobs:
   node:
     name: node ${{ matrix.node }} on ${{ matrix.os }}
     runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
     # Windows is best-effort: its failures are reported, and do not fail the run
     continue-on-error: ${{ matrix.os == 'windows-latest' }}
     strategy:
@@ -150,6 +153,7 @@ jobs:
   browser:
     name: the site in headless ${{ matrix.browser }}
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     strategy:
       fail-fast: false
       matrix:

@@ -52,8 +52,8 @@ interface Slot {
  * The webview when `@webviewjs/webview` is installed and loads, else the system's Chromium-based browser. Naming a browser
  * (`ECMAOS_BROWSER`) or `ECMAOS_WEBVIEW=0` keeps the browser; a missing display is reported by the browser launcher.
  */
-export function defaultLauncher(env: NodeJS.ProcessEnv = process.env, load: typeof loadWebview = loadWebview): Launcher {
-  const browser = browserLauncher(env)
+export function defaultLauncher(env: NodeJS.ProcessEnv = process.env, load: typeof loadWebview = loadWebview, platform: NodeJS.Platform = process.platform): Launcher {
+  const browser = browserLauncher(env, platform)
   const off = env['ECMAOS_WEBVIEW']
   if (browser.unavailable?.startsWith('host windows are turned off') || browser.unavailable?.includes('has no display')) return browser
   if (env['ECMAOS_BROWSER'] || off === '0' || off === 'off' || off === 'false') return browser
