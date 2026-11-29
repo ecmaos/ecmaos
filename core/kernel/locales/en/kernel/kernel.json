@@ -9,7 +9,7 @@
     "If it ever fails to boot, check your logs, try clearing all data, incognito mode, or another browser",
     "You can switch between virtual consoles using CTRL+SHIFT+<0-9>",
     "Type 'startx' to open the desktop, or 'news' to read the latest news about ecmaOS",
-    "Install Linux-style packages with 'apt update' and 'apt install jq', or any npm package with 'install jquery'",
+    "Install Linux-style packages with 'apt update' and 'apt install jq', or any npm package with 'install tldr'",
     "Type 'ls /bin /usr/bin /dev' to see the built-in commands, the installed commands and the devices",
     "You can change the terminal theme with the `theme` command",
     "You can run some devices that offer a CLI - e.g. '/dev/battery --help'",

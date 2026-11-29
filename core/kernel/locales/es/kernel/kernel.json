@@ -9,7 +9,7 @@
     "Si alguna vez falla al iniciar, revisa tus registros, intenta borrar todos los datos, prueba modo incógnito, o prueba otro navegador",
     "Puedes cambiar entre consolas virtuales con CTRL+SHIFT+<0-9>",
     "Escribe 'startx' para abrir el escritorio, o 'news' para ver las últimas noticias sobre ecmaOS",
-    "Instala paquetes al estilo Linux con 'apt update' y 'apt install jq', o cualquier paquete NPM con 'install jquery'",
+    "Instala paquetes al estilo Linux con 'apt update' y 'apt install jq', o cualquier paquete NPM con 'install tldr'",
     "Escribe 'ls /bin /usr/bin /dev' para ver los comandos integrados, los comandos instalados y los dispositivos",
     "Puedes cambiar el tema de la terminal con el comando `theme`",
     "Puedes ejecutar algunos dispositivos que ofrecen una CLI - ej. '/dev/battery --help'",

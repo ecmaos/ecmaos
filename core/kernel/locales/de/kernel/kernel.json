@@ -9,7 +9,7 @@
     "Falls der Start jemals fehlschlägt, prüfe deine Logs, lösche alle Daten, versuche den Inkognito-Modus oder einen anderen Browser",
     "Du kannst mit STRG+UMSCHALT+<0-9> zwischen virtuellen Konsolen wechseln",
     "Gib 'startx' ein, um den Desktop zu öffnen, oder 'news' für die neuesten Nachrichten zu ecmaOS",
-    "Installiere Pakete im Linux-Stil mit 'apt update' und 'apt install jq', oder beliebige npm-Pakete mit 'install jquery'",
+    "Installiere Pakete im Linux-Stil mit 'apt update' und 'apt install jq', oder beliebige npm-Pakete mit 'install tldr'",
     "Gib 'ls /bin /usr/bin /dev' ein, um die integrierten Befehle, die installierten Befehle und die Geräte zu sehen",
     "Du kannst das Terminal-Theme mit dem Befehl `theme` ändern",
     "Du kannst einige Geräte mit CLI ausführen - z. B. '/dev/battery --help'",
