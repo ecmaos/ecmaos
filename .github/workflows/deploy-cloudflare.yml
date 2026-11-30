@@ -1,11 +1,15 @@
 name: Deploy to Cloudflare
 
 # Builds the kernel site and publishes it as Workers static assets (hosting/cloudflare).
-# Needs two repository secrets: CLOUDFLARE_API_TOKEN (Workers Scripts: Edit) and CLOUDFLARE_ACCOUNT_ID.
+# Needs two secrets in the "production" environment: CLOUDFLARE_API_TOKEN (Workers Scripts: Edit, this Worker only) and CLOUDFLARE_ACCOUNT_ID.
 on:
   push:
     tags: ['v*']
   workflow_dispatch:
+
+# Nothing here writes to the repository
+permissions:
+  contents: read
 
 concurrency:
   group: deploy-cloudflare
@@ -17,12 +21,14 @@ env:
 jobs:
   deploy:
     runs-on: ubuntu-latest
+    # The environment holds the Cloudflare secrets and its protection rules (required reviewers, tags only) gate this job
+    environment: production
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
 
-      - uses: pnpm/action-setup@v6
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6
 
-      - uses: actions/setup-node@v7
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
         with:
           node-version-file: .nvmrc
           cache: pnpm
@@ -33,7 +39,7 @@ jobs:
       # which would turn tracing on in every visitor's browser. Production keeps the template's other settings.
       # The copyleft build downloads every pinned upstream tarball (sha256-checked), and GNU's mirror is sometimes unreachable
       - name: Upstream source cache
-        uses: actions/cache@v6
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6
         with:
           path: core/utils-copyleft/sources
           key: copyleft-sources-${{ hashFiles('core/utils-copyleft/programs/manifest.json') }}
