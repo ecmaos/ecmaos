@@ -46,3 +46,8 @@ jobs:
 
       - name: Kernel tests, corpus included
         run: pnpm --filter @ecmaos/kernel test:full
+
+      # The same suite on real Node with no DOM, which is what @ecmaos/node runs on. It overlaps the jsdom run above almost
+      # entirely and takes as long, so it is here and not in every CI run
+      - name: Kernel tests on Node, without a DOM
+        run: pnpm --filter @ecmaos/kernel test:node

@@ -8,7 +8,7 @@
 # replaces part of libc (flockfile-list brings its own malloc), or whose main ends without a return (which is 0 only
 # for a function called main), is a program of its own, <dir>.<name>.wasm, beside it (so is raise-race, which forks in a signal
 # handler and is built to unwind at every import for that, see utils/wali/asyncify.sh). The source is a git checkout of the commit
-# below, which git verifies. `../libc-test.test.ts` runs the result; `expected-failures.txt` lists what fails today.
+# below, which git verifies. `../libc-test.corpus.test.ts` runs the result; `expected-failures.txt` lists what fails today.
 set -euo pipefail
 source "$(dirname "$0")/../../../../../../utils/check-wali.sh"
 

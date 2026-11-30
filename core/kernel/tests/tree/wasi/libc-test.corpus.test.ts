@@ -9,6 +9,7 @@ import { TestDomOptions, TestLogOptions } from '../fixtures/kernel.fixtures'
  * musl's libc-test, its functional and regression tests, built on WALI's musl into one program (`libc-test/build.sh`,
  * `libc-test/runner.c`) that runs each test as a child with a time limit. What fails today is listed with why in
  * `libc-test/expected-failures.txt`; a failure not on the list fails this test, and so does a test on it that passes.
+ * It takes over three minutes, longer than any other file, so it is a corpus suite: `pnpm test:full` and the monthly run.
  */
 describe('libc-test on WALI', () => {
   let kernel: Kernel

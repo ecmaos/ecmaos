@@ -158,9 +158,6 @@ jobs:
       - name: Test the built bundle (smoke, persistence, lifecycle, terminal on a pty)
         run: pnpm --filter @ecmaos/node exec vitest run
 
-      - name: Run the kernel tests on Node, without a DOM
-        run: pnpm --filter @ecmaos/kernel test:node
-
   browser:
     name: the site in headless ${{ matrix.browser }}
     runs-on: ubuntu-latest

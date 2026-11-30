@@ -112,7 +112,7 @@ bash -c 'source ../../../../../utils/wasm/lib/ecmaos.sh && build_ecmaos "$(mktem
 
 musl's libc-test, its functional and regression tests built on WALI's musl into one program, is in `../libc-test/`
 (`build.sh` rebuilds it from a pinned commit; `expected-failures.txt` lists what fails today and why), and
-`../libc-test.test.ts` runs it.
+`../libc-test.corpus.test.ts` runs it.
 
 ## Real-toolchain fixtures
 

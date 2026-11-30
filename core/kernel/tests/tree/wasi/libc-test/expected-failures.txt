@@ -1,4 +1,4 @@
-# The libc-test tests (libc-test.wasm, build.sh) that fail on ecmaOS today, one per line with why. ../libc-test.test.ts
+# The libc-test tests (libc-test.wasm, build.sh) that fail on ecmaOS today, one per line with why. ../libc-test.corpus.test.ts
 # fails when a test not listed here fails, and when one listed here passes: take it off the list then.
 #
 # None fail today.
