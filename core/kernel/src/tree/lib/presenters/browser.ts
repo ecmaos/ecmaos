@@ -168,7 +168,7 @@ export function presentBrowser(kernel: Kernel, _proc: unknown, params: Record<st
         historyIndex = history.length - 1
       }
 
-      iframe.src = normalizedUrl
+      iframe.src = new URL(normalizedUrl).href
       if (!hideNavbar) {
         urlInput.value = normalizedUrl
       }
@@ -237,7 +237,8 @@ export function presentBrowser(kernel: Kernel, _proc: unknown, params: Record<st
     urlInput.addEventListener('blur', handleUrlSubmit)
 
     refreshButton.addEventListener('click', () => {
-      iframe.setAttribute('src', iframe.src)
+      // Load the page again: its own reload when the frame lets us, otherwise the address it was last sent to
+      try { iframe.contentWindow?.location.reload() } catch { navigateTo(history[historyIndex] ?? url, false) }
     })
 
     // Update URL bar when iframe navigates (for same-origin or when possible)
