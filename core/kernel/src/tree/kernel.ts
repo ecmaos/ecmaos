@@ -991,7 +991,8 @@ export class Kernel implements IKernel {
 
         let logoFiglet: string | undefined
         // A test run boots hundreds of kernels, and each one printed the logo to the console: the logs were mostly logo
-        const underTest = import.meta.env['VITEST'] || globalThis.process?.env?.['VITEST']
+        // (`VITEST` is not in `import.meta.env` or the `process` shim here, which the build replaces; the worker global is)
+        const underTest = '__vitest_worker__' in globalThis
         if (!underTest) try {
           // Poison is the default Figlet font
           const loadedFont = await import('figlet/importable-fonts/Poison.js')
