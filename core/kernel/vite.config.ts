@@ -244,6 +244,9 @@ export default defineConfig({
     // (key generation and signing) and for lsusb; a timeout inside install-engine left the registry's keys behind and failed
     // the five tests after it, so one slow test reported as six failures
     testTimeout: process.env['CI'] ? 30_000 : 5_000,
+    // A runner with 4 cores shared by 4 workers now and then starves one test (a program that starts in 3 s alone takes 30 s);
+    // a second try tells that from a test that is wrong, and a test that fails twice still fails the run
+    retry: process.env['CI'] ? 1 : 0,
     deps: {
       optimizer: {
         client: {

@@ -102,6 +102,9 @@ export default defineConfig({
     testTimeout: process.env['CI'] ? 60_000 : 30_000,
     hookTimeout: process.env['CI'] ? 60_000 : 30_000,
     // every test starts machines of its own, each a few busy processes: more files at once than this only slows them all
-    maxWorkers: process.env['CI'] ? 2 : 3
+    maxWorkers: process.env['CI'] ? 2 : 3,
+    // Every test here starts machines that talk to each other over sockets, and on a shared runner one of them is now and then
+    // too slow or its peer never answers (the shares, the pty, a browser); a second try tells that from a test that is wrong
+    retry: process.env['CI'] ? 1 : 0
   }
 })

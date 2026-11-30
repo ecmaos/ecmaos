@@ -25,10 +25,12 @@ describe('sharing a directory with another machine', () => {
     return lines.join('\n').replace(/root:\/tmp# $/, '').trim()
   }
 
+  // the host mounts a moment after the machine reports the share, and drops the mount a moment after the machine is gone;
+  // on a busy runner that is longer than a developer machine's few seconds
   const eventually = async (check: () => Promise<boolean>, what: string) => {
     const started = Date.now()
     while (!(await check())) {
-      if (Date.now() - started > 20_000) throw new Error(`timed out waiting for ${what}`)
+      if (Date.now() - started > (process.env['CI'] ? 40_000 : 20_000)) throw new Error(`timed out waiting for ${what}`)
       await new Promise(resolve => setTimeout(resolve, 200))
     }
   }
