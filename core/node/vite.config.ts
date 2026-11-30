@@ -98,9 +98,10 @@ export default defineConfig({
     include: ['tests/**/*.test.ts'],
     globalSetup: ['tests/global-setup.ts'],
     // no test may run longer than this: a test that needs more is doing too much
-    testTimeout: 30_000,
-    hookTimeout: 30_000,
+    // (a hosted runner has 4 cores and is shared, so on CI the same work takes longer and gets fewer files at once)
+    testTimeout: process.env['CI'] ? 60_000 : 30_000,
+    hookTimeout: process.env['CI'] ? 60_000 : 30_000,
     // every test starts machines of its own, each a few busy processes: more files at once than this only slows them all
-    maxWorkers: 3
+    maxWorkers: process.env['CI'] ? 2 : 3
   }
 })
