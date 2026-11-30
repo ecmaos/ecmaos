@@ -5,6 +5,13 @@ on:
     branches: ['feat/1.0.0', 'feat/1.0.0-**', 'main']
   pull_request:
     branches: ['feat/1.0.0', 'main']
+  # macOS and Windows cost many more CI minutes than Linux, so they run only when started by hand
+  workflow_dispatch:
+    inputs:
+      all-platforms:
+        description: Also run the Node jobs on macOS and Windows
+        type: boolean
+        default: true
 
 concurrency:
   group: ci-${{ github.ref }}
@@ -124,7 +131,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest, macos-latest, windows-latest]
+        os: ${{ fromJSON(github.event_name == 'workflow_dispatch' && inputs.all-platforms && '["ubuntu-latest","macos-latest","windows-latest"]' || '["ubuntu-latest"]') }}
         node: [24, 26]
     steps:
       - uses: actions/checkout@v7
