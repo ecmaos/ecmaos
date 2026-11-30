@@ -13,11 +13,13 @@ import { dial, generateKeyPair, login, openShell } from './peer-client.ts'
 import type { Shell } from './peer-client.ts'
 
 const supported = Number(process.versions.node.split('.')[0]) >= 24
+// A real Chromium beside the other test files slowed them past their timeouts (`modules.test.ts` failed with it running), and a hosted runner has not started one in time; this runs on a developer machine only
+const onRunner = Boolean(process.env['CI'])
 const browser = findBrowser({ ...process.env, DISPLAY: process.env['DISPLAY'] ?? ':0' })
 // The editor is a built artifact (`pnpm build` in apps/code: about 13 MB, with Monaco and its workers inlined), and this runs a real Chromium without a screen
 const code = path.resolve(import.meta.dirname, '../../../apps/code/dist/code.js')
 
-describe.skipIf(!supported || 'unavailable' in browser || !existsSync(code))('the code editor in a host window sandbox', () => {
+describe.skipIf(!supported || onRunner || 'unavailable' in browser || !existsSync(code))('the code editor in a host window sandbox', () => {
   let folder: string
   let session: Session
   let connection: Connection
