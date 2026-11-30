@@ -117,7 +117,20 @@ describe.skipIf(!available)('the programs in apps/', () => {
     const done = kernel.shell.execute('node /tmp/apps/edit.mjs /tmp/note.txt > /tmp/edit.out')
     await foregroundReady()
     await new Promise(resolve => setTimeout(resolve, 300))
-    for (const keys of ['i', 'X', '\x1b', ':', 'wq\r']) {
+    // each key waits for the editor to show what the one before did: on a loaded machine a fixed pause lets the next key in first
+    const shown = async (check: (screen: string) => boolean) => {
+      for (let waited = 0; waited < 15_000; waited += 50) {
+        if (check(await kernel.filesystem.fs.readFile('/tmp/edit.out', 'utf8'))) return
+        await new Promise(resolve => setTimeout(resolve, 50))
+      }
+    }
+    type('i')
+    await shown(screen => screen.includes('-- INSERT MODE'))
+    type('X')
+    await shown(screen => screen.includes('[Modified]'))
+    type('\x1b')
+    await shown(screen => screen.lastIndexOf('-- NORMAL MODE') > screen.lastIndexOf('-- INSERT MODE'))
+    for (const keys of [':', 'wq\r']) {
       type(keys)
       await new Promise(resolve => setTimeout(resolve, 100))
     }
@@ -126,7 +139,7 @@ describe.skipIf(!available)('the programs in apps/', () => {
     expect([outcome, JSON.stringify(drawn.slice(-300))]).toEqual([0, expect.anything()])
     expect(await kernel.filesystem.fs.readFile('/tmp/note.txt', 'utf8')).toBe('Xone\n')
     expect(kernel.terminal.ttyInputAttached).toBe(false)
-  }, 30000)
+  }, 60000)
 
   it('edit without a file says how it is used', async () => {
     const { code, err } = await run('node /tmp/apps/edit.mjs')

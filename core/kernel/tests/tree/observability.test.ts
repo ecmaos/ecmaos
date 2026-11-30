@@ -28,6 +28,9 @@ describe('observability commands', () => {
     const container = document.createElement('div')
     document.body.appendChild(container)
     kernel.terminal.mount(container)
+    // mounting logs that the page has no WebGL, and the log file writes after a delay: a line that lands after a test has
+    // written its own kernel.log ends up in what `dmesg` prints
+    await (kernel as unknown as { _logFile?: { flush(): Promise<void> } })._logFile?.flush()
   })
 
   afterAll(async () => { await kernel.filesystem.fs.rm('/run/utmp.bak', { force: true }) })
