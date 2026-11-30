@@ -5,6 +5,7 @@ import type { Kernel } from '@ecmaos/kernel/kernel'
 
 import { TerminalDriver } from './driver.ts'
 import type { DrivenTerminal } from './driver.ts'
+import { writeAll } from './write-all.ts'
 
 /**
  * Gives the kernel's terminal its `@zenfs/linux` TTY, as `Terminal.mount()` does in a browser. Boot needs it: a program that
@@ -27,7 +28,7 @@ export function attachStdio(kernel: Kernel, io: { stdin: NodeJS.ReadStream; stdo
   const interactive = !!io.stdin.isTTY
   const xtermWrite = term.write.bind(term)
   term.write = (data, callback) => {
-    writeSync(1, Buffer.from(data))
+    writeAll(1, typeof data === 'string' ? Buffer.from(data) : data)
     return xtermWrite(data, callback)
   }
 
