@@ -64,6 +64,8 @@ export async function buildModules({ out = path.join(root, 'public/modules'), ke
     const info = JSON.parse(readFileSync(path.join(dir, 'module.json'), 'utf8'))
     const result = await build({
       entryPoints: [path.join(dir, 'index.ts')],
+      // the bundle's `// path` comments are relative to this, so the bytes (and the catalog's hash of them) do not depend on where the script is run from; @ecmaos/node builds the modules from its own directory
+      absWorkingDir: root,
       bundle: true,
       format: 'iife',
       globalName: '__m',

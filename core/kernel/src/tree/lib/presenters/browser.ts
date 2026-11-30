@@ -157,8 +157,8 @@ export function presentBrowser(kernel: Kernel, _proc: unknown, params: Record<st
   const navigateTo = (targetUrl: string, addToHistory = true) => {
     try {
       const normalizedUrl = normalizeUrl(targetUrl)
-      // Validate the URL, and never let the address bar run script in the page's origin
-      if (/^(javascript|vbscript):$/i.test(new URL(normalizedUrl).protocol)) throw new Error('Unsupported URL scheme')
+      // Validate the URL, and never let the address bar run script (javascript:, vbscript:) or load a document (data:) in the page's origin
+      if (/^(javascript|vbscript|data):$/i.test(new URL(normalizedUrl).protocol)) throw new Error('Unsupported URL scheme')
 
       if (addToHistory) {
         // Remove forward history if we're navigating to a new URL
