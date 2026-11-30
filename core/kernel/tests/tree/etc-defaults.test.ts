@@ -2,7 +2,7 @@ import { beforeAll, describe, expect, it } from 'vitest'
 
 import { Kernel } from '#kernel.ts'
 import { DefaultFilesystemOptions } from '#filesystem.ts'
-import { FIRST_BOOT_ISSUE } from '#lib/etc-defaults.ts'
+import { FIRST_BOOT_ISSUE, defaultIssue } from '#lib/etc-defaults.ts'
 
 import { TestDomOptions, TestLogOptions } from './fixtures/kernel.fixtures'
 
@@ -30,12 +30,16 @@ describe('/etc defaults', () => {
   it('names the kernel\'s own version in the login banner, and the account a first boot made', async () => {
     const issue = await fs().readFile('/etc/issue', 'utf-8')
     expect(issue).toContain(`ecmaOS ${kernel.version} (\\l)`)
+    // the host name is the line below the version
+    expect(issue.split('\n')[1]).toBe('🌐  \\n')
     expect(issue).not.toContain('\\r')
     expect(issue).toContain('log in as root, password root')
   })
 
   it('takes the first-boot line out of the login banner when root\'s password changes, and leaves an edited one alone', async () => {
-    const banner = (await fs().readFile('/etc/issue', 'utf-8')).split('\n')[0]
+    // the banner is the whole default (the version and the host), and the first boot added its line after it
+    const banner = defaultIssue(kernel.version).replace(/\n$/, '')
+    expect(await fs().readFile('/etc/issue', 'utf-8')).toBe(`${defaultIssue(kernel.version)}${FIRST_BOOT_ISSUE}`)
     const edited = `${banner}\nFirst boot: log in as root, password root (my own words)\n`
     await fs().writeFile('/etc/issue', edited)
     expect((await run('passwd root newpassword1')).code, 'passwd OLD NEW').toBe(0)

@@ -23,7 +23,7 @@ export const DEFAULT_ENVIRONMENT = [
  * `\n` host name, `\l` terminal, `\r` release, `\s` system, `\m` machine; getty expands them, as agetty does. The banner names
  * the kernel's own version, not `\r`, which is the release of the Linux layer underneath it.
  */
-export const defaultIssue = (version: string) => `💻  ecmaOS ${version} (\\l)\n`
+export const defaultIssue = (version: string) => `💻  ecmaOS ${version} (\\l)\n🌐  \\n\n`
 
 /** What the first boot adds to `/etc/issue` when it creates root: a visitor to a fresh machine has no other way to know the password it was given */
 export const FIRST_BOOT_ISSUE = '💡  First boot: log in as root, password root. Change it with `passwd`. Remove this in /etc/issue.\n'
