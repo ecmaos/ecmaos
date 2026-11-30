@@ -211,7 +211,12 @@ function readWholeFile(path) {
 }
 
 /** Base64-encode into a `data:` URL, which (unlike `blob:`) a bare Node worker_threads Worker can import too. */
-function toDataUrl(bytes) {
+function toDataUrl(program) {
+  // named, so that a stack trace does not print the program in base64 for every frame
+  const tag = new TextEncoder().encode('\n//# sourceURL=ecmaos-program.mjs\n')
+  const bytes = new Uint8Array(program.byteLength + tag.byteLength)
+  bytes.set(program)
+  bytes.set(tag, program.byteLength)
   // not `bytes.toBase64()`: ZenFS's polyfill of it overflows the stack on bytes the size of a module
   if (globalThis.Buffer) return 'data:text/javascript;base64,' + globalThis.Buffer.from(bytes.buffer, bytes.byteOffset, bytes.byteLength).toString('base64')
   // A character at a time took 40ms for ecmash's 365KB

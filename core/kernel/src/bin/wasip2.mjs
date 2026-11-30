@@ -411,7 +411,7 @@ export async function runComponent({ js, modules, exports: exportNames = [] }) {
     return 1
   }
   // a data: URL loads in a browser's worker and in Node's alike (a blob: URL does not in Node)
-  const module = await import(/* @vite-ignore */ `data:text/javascript;base64,${base64(js)}`)
+  const module = await import(/* @vite-ignore */ `data:text/javascript;base64,${base64(`${js}\n//# sourceURL=ecmaos-component.mjs\n`)}`)
   const component = await module.instantiate(name => {
     const compiled = modules[name]
     if (!compiled) throw new Error(`the component has no ${name}`)

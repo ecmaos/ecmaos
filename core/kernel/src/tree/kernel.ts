@@ -441,7 +441,7 @@ export class Kernel implements IKernel {
     this.kmodules = new ModuleManager({
       log: { info: message => this.log.info(message), warn: message => this.log.warn(message), error: message => this.log.error(message) },
       dmesg: line => this.log.info(line),
-      evaluate: source => import(/* @vite-ignore */ `data:text/javascript;base64,${base64(source)}`),
+      evaluate: source => import(/* @vite-ignore */ `data:text/javascript;base64,${base64(`${source}\n//# sourceURL=ecmaos-module.mjs\n`)}`),
       fstypes: () => this.fstypes,
       syscalls: {
         define: (name, handler) => {

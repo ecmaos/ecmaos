@@ -217,7 +217,7 @@ export function wasmModule(bytes: Uint8Array, parameters: string[] = []): Kernel
       if (!js) throw new WasmModuleError('ENOEXEC', `${ctx.name}: jco produced no component.js`)
       const source = new TextDecoder().decode(js)
       let binary = ''
-      const encoded = new TextEncoder().encode(source)
+      const encoded = new TextEncoder().encode(`${source}\n//# sourceURL=ecmaos-component.mjs\n`)
       for (let index = 0; index < encoded.length; index += 0x8000) binary += String.fromCharCode(...encoded.subarray(index, index + 0x8000))
       const generated = await import(/* @vite-ignore */ `data:text/javascript;base64,${btoa(binary)}`) as {
         instantiate: (getCoreModule: (name: string) => Promise<WebAssembly.Module>, imports: Record<string, unknown>) => Promise<Record<string, unknown>>

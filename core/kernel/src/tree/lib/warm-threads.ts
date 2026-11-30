@@ -86,10 +86,19 @@ function base64(bytes: Uint8Array): string {
   return btoa(text)
 }
 
+/**
+ * Names the module in stack traces. A `data:` URL is the whole program in base64, and an error that names it in each frame
+ * prints hundreds of kilobytes on one line, which a CI log cuts off along with everything after it.
+ */
+const SOURCE_NAME = new TextEncoder().encode('\n//# sourceURL=ecmaos-program.mjs\n')
+
 function urlFor(bytes: Uint8Array): URL {
   // Node won't take a blob URL for a worker, but it does read a module out of a `data:` URL
   if (WebWorker) return new URL(URL.createObjectURL(new Blob([bytes as BlobPart], { type: 'text/javascript' })))
-  return new URL('data:text/javascript;base64,' + base64(bytes))
+  const named = new Uint8Array(bytes.byteLength + SOURCE_NAME.byteLength)
+  named.set(bytes)
+  named.set(SOURCE_NAME, bytes.byteLength)
+  return new URL('data:text/javascript;base64,' + base64(named))
 }
 
 /** Event lists that keep what arrives before the first listener and hand it over when one comes. */
