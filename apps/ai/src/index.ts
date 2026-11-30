@@ -1,7 +1,6 @@
-#!ecmaos:bin:app:ai
-
 import OpenAI from 'openai'
-import type { ProcessEntryParams, Shell } from '@ecmaos/types'
+import { access, mkdir, readFile, writeFile } from 'node:fs/promises'
+import process from 'node:process'
 
 const help = `
 Usage: ai [options] [prompt]
@@ -68,17 +67,18 @@ function parser(args: string[]): ParsedArgs {
   return { options, params }
 }
 
-async function loadSession(session: string, { shell }: { shell: Shell }) {
-  const sessionExists = await shell.context.fs.promises.exists(`${shell.envObject.HOME}/.cache/ai/sessions/${session}`)
-  if (!sessionExists) await shell.context.fs.promises.mkdir(`${shell.envObject.HOME}/.cache/ai/sessions/${session}`, { recursive: true })
-  const sessionFileExists = await shell.context.fs.promises.exists(`${shell.envObject.HOME}/.cache/ai/sessions/${session}/session.json`)
-  if (!sessionFileExists) await shell.context.fs.promises.writeFile(`${shell.envObject.HOME}/.cache/ai/sessions/${session}/session.json`, JSON.stringify(DefaultSessionData))
-  const sessionData = await shell.context.fs.promises.readFile(`${shell.envObject.HOME}/.cache/ai/sessions/${session}/session.json`, 'utf-8')
-  return JSON.parse(sessionData)
+const exists = (path: string) => access(path).then(() => true, () => false)
+const sessionDirectory = (session: string) => `${process.env['HOME']}/.cache/ai/sessions/${session}`
+
+async function loadSession(session: string) {
+  const directory = sessionDirectory(session)
+  if (!(await exists(directory))) await mkdir(directory, { recursive: true })
+  if (!(await exists(`${directory}/session.json`))) await writeFile(`${directory}/session.json`, JSON.stringify(DefaultSessionData))
+  return JSON.parse(await readFile(`${directory}/session.json`, 'utf-8'))
 }
 
-async function saveSession(session: string, data: any, { shell }: { shell: Shell }) {
-  await shell.context.fs.promises.writeFile(`${shell.envObject.HOME}/.cache/ai/sessions/${session}/session.json`, JSON.stringify(data))
+async function saveSession(session: string, data: unknown) {
+  await writeFile(`${sessionDirectory(session)}/session.json`, JSON.stringify(data))
 }
 
 async function compressMessages(messages: Array<{ role: string, content: string }>, openai: OpenAI, model: string): Promise<string> {
@@ -130,58 +130,20 @@ async function pruneMessages(session: { messages: Array<{ role: string, content:
   }
 }
 
-async function readStdin(stdin: ReadableStream<Uint8Array> | undefined, timeoutMs: number = 100): Promise<string> {
-  if (!stdin) return ''
-  
-  const reader = stdin.getReader()
-  const decoder = new TextDecoder()
-  const chunks: string[] = []
-  
-  try {
-    // First read with timeout to detect if stdin has data (pipe) or is interactive (terminal)
-    const firstRead = reader.read()
-    const timeout = new Promise<{ done: true, value: undefined }>((resolve) => 
-      setTimeout(() => resolve({ done: true, value: undefined }), timeoutMs)
-    )
-    
-    const first = await Promise.race([firstRead, timeout])
-    if (first.done && !first.value) {
-      // Timeout or empty stream - no piped input
-      return ''
-    }
-    if (first.value) {
-      chunks.push(decoder.decode(first.value, { stream: true }))
-    }
-    if (first.done) {
-      chunks.push(decoder.decode())
-      return chunks.join('').trim()
-    }
-    
-    // Continue reading the rest of the stream
-    while (true) {
-      const { done, value } = await reader.read()
-      if (done) break
-      chunks.push(decoder.decode(value, { stream: true }))
-    }
-    // Flush any remaining bytes
-    chunks.push(decoder.decode())
-  } finally {
-    reader.releaseLock()
-  }
-  
-  return chunks.join('').trim()
+/** What is piped in, or nothing when stdin is the terminal */
+async function readStdin(): Promise<string> {
+  if (process.stdin.isTTY) return ''
+  const chunks: Buffer[] = []
+  for await (const chunk of process.stdin) chunks.push(Buffer.from(chunk))
+  return Buffer.concat(chunks).toString('utf-8').trim()
 }
 
-async function main(processEntryParams: ProcessEntryParams) {
-  const { args, shell, stdin, stdout, stderr, terminal } = processEntryParams
+async function main(args: string[]) {
   const { options, params } = parser(args)
-
-  const stdoutWriter = stdout?.getWriter()
-  const stderrWriter = stderr?.getWriter()
+  const env = process.env
 
   const print = async (text: string, type: 'stdout' | 'stderr' = 'stdout') => {
-    if (type === 'stdout' && stdoutWriter) await stdoutWriter.write(new TextEncoder().encode(text))
-    if (type === 'stderr' && stderrWriter) await stderrWriter.write(new TextEncoder().encode(text))
+    process[type].write(text)
   }
 
   if (options.help) {
@@ -189,15 +151,15 @@ async function main(processEntryParams: ProcessEntryParams) {
     return 0
   }
 
-  const OPENAI_BASE_URL = options.url as string || shell.envObject.OPENAI_BASE_URL || 'https://api.openai.com/v1'
-  const OPENAI_API_KEY = options.key || shell.envObject.OPENAI_API_KEY
+  const OPENAI_BASE_URL = options.url as string || env['OPENAI_BASE_URL'] || 'https://api.openai.com/v1'
+  const OPENAI_API_KEY = options.key || env['OPENAI_API_KEY']
   if (!OPENAI_API_KEY) {
     await print('Error: OPENAI_API_KEY is not set\n', 'stderr')
     await print('Please set the OPENAI_API_KEY environment variable or use the --key option\n', 'stderr')
     return 1
   }
 
-  const model = options.model as string || shell.envObject.OPENAI_MODEL || 'gpt-4o'
+  const model = options.model as string || env['OPENAI_MODEL'] || 'gpt-4o'
   const maxMessages = options.max ? parseInt(options.max as string, 10) : 10
   const useStreaming = !options['no-stream']
   const openai = new OpenAI({
@@ -209,7 +171,7 @@ async function main(processEntryParams: ProcessEntryParams) {
   try {
     // Get prompt from args or stdin
     let prompt = params[0]
-    if (!prompt) prompt = await readStdin(stdin)
+    if (!prompt) prompt = await readStdin()
     
     if (!prompt) {
       await print(help)
@@ -217,7 +179,7 @@ async function main(processEntryParams: ProcessEntryParams) {
     }
 
     const sessionID = options.session ? options.session as string : Math.random().toString(36).slice(2)
-    const session = await loadSession(sessionID, { shell })
+    const session = await loadSession(sessionID)
 
     await pruneMessages(session, maxMessages, openai, model, 1)
     session.messages.push({ role: 'user', content: prompt })
@@ -254,47 +216,12 @@ async function main(processEntryParams: ProcessEntryParams) {
     
     await pruneMessages(session, maxMessages, openai, model, 0)
     
-    await saveSession(sessionID, session, { shell })
+    await saveSession(sessionID, session)
     return 0
   } catch (error) {
     await print(`Error: ${error instanceof Error ? error.message : String(error)}\n`, 'stderr')
     return 1
-  } finally {
-    try {
-      if (stdoutWriter) {
-        if (stdout && terminal && stdout !== terminal.stdout) {
-          try {
-            await stdoutWriter.close()
-          } catch {
-            try {
-              stdoutWriter.releaseLock()
-            } catch {
-            }
-          }
-        } else {
-          stdoutWriter.releaseLock()
-        }
-      }
-    } catch {
-    }
-    try {
-      if (stderrWriter) {
-        if (stderr && terminal && stderr !== terminal.stderr) {
-          try {
-            await stderrWriter.close()
-          } catch {
-            try {
-              stderrWriter.releaseLock()
-            } catch {
-            }
-          }
-        } else {
-          stderrWriter.releaseLock()
-        }
-      }
-    } catch {
-    }
   }
 }
 
-export default main
+process.exit(await main(process.argv.slice(2)))

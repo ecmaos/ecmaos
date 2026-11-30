@@ -1,0 +1,1519 @@
+{
+  "schema": 2,
+  "common": {
+    "cowsay": {
+      "provided": "cowsay is part of ecmaOS"
+    },
+    "tldr": {
+      "package": "tldr",
+      "description": "simplified and community-driven man pages"
+    },
+    "prettier": {
+      "package": "prettier",
+      "description": "opinionated code formatter"
+    },
+    "eslint": {
+      "package": "eslint",
+      "description": "pluggable JavaScript linter"
+    },
+    "typescript": {
+      "package": "typescript",
+      "description": "TypeScript compiler (tsc)"
+    },
+    "less": {
+      "provided": "less is part of ecmaOS"
+    },
+    "lessc": {
+      "package": "less",
+      "description": "LESS stylesheet compiler"
+    },
+    "sass": {
+      "package": "sass",
+      "description": "Sass stylesheet compiler"
+    },
+    "semver": {
+      "package": "semver",
+      "description": "semantic version parser and comparator"
+    },
+    "marked": {
+      "package": "marked",
+      "description": "Markdown parser and compiler"
+    },
+    "uglify-js": {
+      "package": "uglify-js",
+      "description": "JavaScript minifier"
+    },
+    "terser": {
+      "package": "terser",
+      "description": "JavaScript minifier for ES modules"
+    },
+    "http-server": {
+      "package": "http-server",
+      "description": "simple static HTTP server"
+    },
+    "serve": {
+      "package": "serve",
+      "description": "static file serving and directory listing"
+    },
+    "yaml": {
+      "package": "yaml",
+      "description": "YAML parser and stringifier"
+    },
+    "json5": {
+      "package": "json5",
+      "description": "JSON for humans"
+    },
+    "rimraf": {
+      "package": "rimraf",
+      "description": "the UNIX command rm -rf for node"
+    },
+    "nodemon": {
+      "package": "nodemon",
+      "description": "restart a node program when its files change"
+    },
+    "figlet": {
+      "package": "@ecmaos-apps/figlet",
+      "description": "FIGlet, large letters out of ordinary text, with its fonts in /usr/share/figlet"
+    },
+    "fx": {
+      "package": "fx",
+      "description": "terminal JSON viewer and processor"
+    },
+    "jsonlint": {
+      "package": "jsonlint",
+      "description": "JSON validator"
+    },
+    "cronstrue": {
+      "package": "cronstrue",
+      "description": "cron expressions in plain English"
+    },
+    "nodejs": {
+      "provided": "node is part of ecmaOS (/bin/node)"
+    },
+    "node": {
+      "provided": "node is part of ecmaOS (/bin/node)"
+    },
+    "npm": {
+      "provided": "npm is part of ecmaOS (/bin/npm), on top of install"
+    },
+    "coreutils": {
+      "provided": "the core utilities are part of ecmaOS"
+    },
+    "curl": {
+      "provided": "curl is part of ecmaOS"
+    },
+    "wget": {
+      "provided": "wget is part of ecmaOS"
+    },
+    "tar": {
+      "provided": "tar is part of ecmaOS"
+    },
+    "gzip": {
+      "provided": "gzip is part of ecmaOS"
+    },
+    "zip": {
+      "provided": "zip is part of ecmaOS"
+    },
+    "unzip": {
+      "provided": "unzip is part of ecmaOS"
+    },
+    "git": {
+      "provided": "git is part of ecmaOS"
+    },
+    "grep": {
+      "provided": "grep is part of ecmaOS"
+    },
+    "sed": {
+      "provided": "sed is part of ecmaOS"
+    },
+    "gawk": {
+      "provided": "awk is part of ecmaOS"
+    },
+    "sudo": {
+      "provided": "sudo is part of ecmaOS"
+    },
+    "man-db": {
+      "provided": "man is part of ecmaOS"
+    },
+    "compression": {
+      "package": "@ecmaos-apps/group-compression",
+      "description": "bzip2, xz, zstd and lz4",
+      "meta": true
+    },
+    "sysutils": {
+      "package": "@ecmaos-apps/group-sysutils",
+      "description": "Process, kernel and hardware inspection: ps, lsof, vmstat, sysctl, lsmod, pidof, netstat, hwclock, microcom, lspci, lsusb",
+      "meta": true
+    },
+    "network": {
+      "package": "@ecmaos-apps/group-network",
+      "description": "dropbear: an SSH client and server",
+      "meta": true
+    },
+    "text": {
+      "package": "@ecmaos-apps/group-text",
+      "description": "Text and build tools: patch, make, bc, ed, tree, nano, lua",
+      "meta": true
+    },
+    "data": {
+      "package": "@ecmaos-apps/group-data",
+      "description": "sqlite3 and jq",
+      "meta": true
+    },
+    "terminal": {
+      "package": "@ecmaos-apps/group-terminal",
+      "description": "tmux and screen",
+      "meta": true
+    },
+    "shells": {
+      "package": "@ecmaos-apps/group-shells",
+      "description": "bash and dash",
+      "meta": true
+    },
+    "editors": {
+      "package": "@ecmaos-apps/group-editors",
+      "description": "vim",
+      "meta": true
+    },
+    "monitor": {
+      "package": "@ecmaos-apps/group-monitor",
+      "description": "htop and ncdu",
+      "meta": true
+    },
+    "hardware": {
+      "package": "@ecmaos-apps/group-hardware",
+      "description": "Input and camera tools: evtest, hidinfo, v4l2grab",
+      "meta": true
+    },
+    "docs": {
+      "package": "@ecmaos-apps/group-docs",
+      "description": "mandoc, the manual page formatter",
+      "meta": true
+    },
+    "dev": {
+      "package": "@ecmaos-apps/group-dev",
+      "description": "Developer tools: python3, pip, perl, rg, fd, bat, qjs, micropython, rsync, brotli, mg",
+      "meta": true
+    },
+    "fun": {
+      "package": "@ecmaos-apps/group-fun",
+      "description": "figlet, lolcat, fortune, sl, cmatrix",
+      "meta": true
+    },
+    "audio": {
+      "package": "@ecmaos-apps/group-audio",
+      "description": "ALSA tools: aplay, arecord, amixer, speaker-test",
+      "meta": true
+    },
+    "graphics": {
+      "package": "@ecmaos-apps/group-graphics",
+      "description": "doom and the SDL demos",
+      "meta": true
+    },
+    "ecmaos-minimal": {
+      "package": "@ecmaos-apps/profile-minimal",
+      "description": "The kernel's own commands, bash, compression and system utilities",
+      "meta": true
+    },
+    "ecmaos-standard": {
+      "package": "@ecmaos-apps/profile-standard",
+      "description": "Minimal plus an SSH client, editors, text and data tools, a terminal multiplexer, monitors, hardware tools, manual pages and the desktop",
+      "meta": true
+    },
+    "ecmaos-developer": {
+      "package": "@ecmaos-apps/profile-developer",
+      "description": "Standard plus the developer tools",
+      "meta": true
+    },
+    "ecmaos-everything": {
+      "package": "@ecmaos-apps/profile-everything",
+      "description": "Every program ecmaOS ships",
+      "meta": true
+    },
+    "brotli": {
+      "package": "@ecmaos-apps/brotli",
+      "description": "brotli, the compressor and decompressor"
+    },
+    "qjs": {
+      "package": "@ecmaos-apps/qjs",
+      "description": "QuickJS-ng: a small JavaScript interpreter and REPL (qjs)"
+    },
+    "mg": {
+      "package": "@ecmaos-apps/mg",
+      "description": "mg, a small Emacs-style editor, with ncurses"
+    },
+    "micropython": {
+      "package": "@ecmaos-apps/micropython",
+      "description": "MicroPython: a lean Python 3 interpreter and REPL"
+    },
+    "sdlsnake": {
+      "package": "@ecmaos-apps/sdlsnake",
+      "description": "sdlsnake, Snake with sound on SDL 3 through its Wayland driver: a resizable window, arrows or WASD to steer, M mutes (needs wlcomp running)"
+    },
+    "sdlpaint": {
+      "package": "@ecmaos-apps/sdlpaint",
+      "description": "sdlpaint, a paint program on SDL 3 through its Wayland driver: draw with the mouse, pick colors, a brush-sized ring pointer over the picture (needs wlcomp running)"
+    },
+    "sdlclip": {
+      "package": "@ecmaos-apps/sdlclip",
+      "description": "sdlclip, shows the clipboard and what is dropped on its window, on SDL 3 through its Wayland driver: C copies a line, V reads the clipboard (needs wlcomp running)"
+    },
+    "sdlpad": {
+      "package": "@ecmaos-apps/sdlpad",
+      "description": "sdlpad, shows a gamepad (buttons and sticks) on SDL 3 through its Wayland driver and its joystick driver, which reads the browser's pads from /dev/input/event<N> (needs wlcomp running)"
+    },
+    "sdlgl": {
+      "package": "@ecmaos-apps/sdlgl",
+      "description": "sdlgl, an OpenGL ES window on SDL 3 through its Wayland driver, drawn by the browser's WebGL2 through /dev/gl<N> (needs wlcomp running)"
+    },
+    "sdlgears": {
+      "package": "@ecmaos-apps/sdlgears",
+      "description": "sdlgears, three meshing gears in OpenGL ES on SDL 3, drawn by the browser's WebGL2 through /dev/gl<N> (needs wlcomp running)"
+    },
+    "python3": {
+      "package": "@ecmaos-apps/python3",
+      "description": "CPython, with os.fork, subprocess and the standard library; it forks, so it is built with Asyncify"
+    },
+    "rg": {
+      "package": "@ecmaos-apps/rg",
+      "description": "ripgrep, the fast recursive grep, in Rust (its crates' licenses are in licenses/rg); it forks, so it is built with Asyncify"
+    },
+    "fd": {
+      "package": "@ecmaos-apps/fd",
+      "description": "fd, the friendly alternative to find, in Rust (its crates' licenses are in licenses/fd); it forks, so it is built with Asyncify"
+    },
+    "bat": {
+      "package": "@ecmaos-apps/bat",
+      "description": "bat, cat with syntax highlighting and paging, in Rust, without git markers (its crates' licenses are in licenses/bat); it forks, so it is built with Asyncify"
+    },
+    "fortune": {
+      "package": "@ecmaos-apps/fortune",
+      "description": "fortune, a random epigram, with fortune-mod's cookies (not the offensive ones) in /usr/share/games/fortunes"
+    },
+    "lolcat": {
+      "package": "@ecmaos-apps/lolcat",
+      "description": "lolcat, cat in a rainbow"
+    },
+    "sl": {
+      "package": "@ecmaos-apps/sl",
+      "description": "sl, a steam locomotive for those who type sl for ls, with ncurses"
+    },
+    "pip": {
+      "package": "@ecmaos-apps/pip",
+      "description": "pip, Python's package installer, on PyPI's wheels (pure-Python ones; it installs into python3's site-packages)"
+    },
+    "sqlite3": {
+      "package": "@ecmaos-apps/sqlite3",
+      "description": "The SQLite command-line shell, with linenoise for line editing"
+    },
+    "tmux": {
+      "package": "@ecmaos-apps/tmux",
+      "description": "tmux, the terminal multiplexer, with libevent and ncurses; it forks, so it is built with Asyncify"
+    },
+    "dropbear": {
+      "package": "@ecmaos-apps/dropbear",
+      "description": "Dropbear: the ssh server, and ssh (also dbclient), scp and dropbearkey (links to it); it forks, so it is built with Asyncify"
+    },
+    "tree": {
+      "package": "@ecmaos-apps/tree",
+      "description": "tree, the directory lister"
+    },
+    "evtest": {
+      "package": "@ecmaos-apps/evtest",
+      "description": "evtest, which lists the input devices and prints what one reports"
+    },
+    "doom": {
+      "package": "@ecmaos-apps/doom",
+      "description": "doom, id Software's Doom (doomgeneric) in a window on SDL 3, with the Freedoom game data (needs wlcomp running)"
+    },
+    "aplay": {
+      "package": "@ecmaos-apps/aplay",
+      "description": "aplay, ALSA's command line player: plays WAV and raw sound to the card behind /dev/snd/pcmC0D0p (aplay -l lists it; -D hw:0,0 is the card as it is, the default converts format, rate and channels), with alsa-lib"
+    },
+    "arecord": {
+      "package": "@ecmaos-apps/arecord",
+      "description": "arecord, ALSA's command line recorder: records the microphone behind /dev/snd/pcmC0D0c to a WAV file (aplay's program, run as arecord), with alsa-lib"
+    },
+    "amixer": {
+      "package": "@ecmaos-apps/amixer",
+      "description": "amixer, ALSA's command line mixer: shows and sets the card's Master and Capture volumes and switches (amixer sset Master 50%), with alsa-lib"
+    },
+    "speaker-test": {
+      "package": "@ecmaos-apps/speaker-test",
+      "description": "speaker-test, ALSA's test tone and noise generator for the speakers (speaker-test -t sine -c 2), with alsa-lib"
+    },
+    "perl": {
+      "package": "@ecmaos-apps/perl",
+      "description": "Perl, with fork, system and pipe opens, and the core modules; it forks, so it is built with Asyncify"
+    },
+    "rsync": {
+      "package": "@ecmaos-apps/rsync",
+      "description": "rsync, the fast incremental file copier, locally and over ssh; it forks, so it is built with Asyncify"
+    },
+    "cmatrix": {
+      "package": "@ecmaos-apps/cmatrix",
+      "description": "cmatrix, the falling characters of The Matrix, with ncurses"
+    },
+    "dash": {
+      "package": "@ecmaos-apps/dash",
+      "description": "dash, the Debian Almquist shell (a POSIX sh); it forks, so it is built with Asyncify"
+    },
+    "bzip2": {
+      "package": "@ecmaos-apps/bzip2",
+      "description": "bzip2, and bunzip2 and bzcat (links to it)"
+    },
+    "xz": {
+      "package": "@ecmaos-apps/xz",
+      "description": "xz, and unxz, xzcat, lzma, unlzma and lzcat (links to it)"
+    },
+    "zstd": {
+      "package": "@ecmaos-apps/zstd",
+      "description": "zstd, and unzstd and zstdcat (links to it)"
+    },
+    "patch": {
+      "package": "@ecmaos-apps/patch",
+      "description": "patch, from toybox: applies unified, context and normal diffs"
+    },
+    "microcom": {
+      "package": "@ecmaos-apps/microcom",
+      "description": "microcom, from toybox: a serial console (microcom -s 115200 /dev/ttyACM0)"
+    },
+    "hwclock": {
+      "package": "@ecmaos-apps/hwclock",
+      "description": "hwclock, from toybox: reads the real-time clock (/dev/rtc0)"
+    },
+    "lsof": {
+      "package": "@ecmaos-apps/lsof",
+      "description": "lsof, from toybox: lists the files, sockets and pipes processes have open"
+    },
+    "vmstat": {
+      "package": "@ecmaos-apps/vmstat",
+      "description": "vmstat, from toybox: reports memory, processes and CPU time from /proc"
+    },
+    "netstat": {
+      "package": "@ecmaos-apps/netstat",
+      "description": "netstat, from toybox: lists listening and open sockets from /proc/net"
+    },
+    "sysctl": {
+      "package": "@ecmaos-apps/sysctl",
+      "description": "sysctl, from toybox: reads and sets kernel parameters in /proc/sys"
+    },
+    "lsmod": {
+      "package": "@ecmaos-apps/lsmod",
+      "description": "lsmod, from toybox: lists the loaded kernel modules"
+    },
+    "pidof": {
+      "package": "@ecmaos-apps/pidof",
+      "description": "pidof, from toybox: finds the process ids of a program by name"
+    },
+    "hidinfo": {
+      "package": "@ecmaos-apps/hidinfo",
+      "description": "hidinfo, lists the HID devices of /dev/hidraw* with their names, ids and report descriptors, through the hidraw ioctls"
+    },
+    "v4l2grab": {
+      "package": "@ecmaos-apps/v4l2grab",
+      "description": "v4l2grab, takes a picture from a /dev/video camera with the V4L2 read I/O method and writes it as a PPM or a JPEG"
+    },
+    "lsusb": {
+      "package": "@ecmaos-apps/lsusb",
+      "description": "lsusb, from toybox: lists the USB devices in /sys/bus/usb/devices"
+    },
+    "lspci": {
+      "package": "@ecmaos-apps/lspci",
+      "description": "lspci, from toybox: lists the PCI devices in /sys/bus/pci/devices"
+    },
+    "make": {
+      "package": "@ecmaos-apps/make",
+      "description": "GNU make, with parallel jobs (-j)"
+    },
+    "ed": {
+      "package": "@ecmaos-apps/ed",
+      "description": "GNU ed, the line editor"
+    },
+    "desktop": {
+      "package": "@ecmaos-apps/group-desktop",
+      "description": "The desktop (startx) and the Wayland compositor and demo client it runs windows on: desktop, wlcomp, wldemo",
+      "meta": true
+    }
+  },
+  "apt": {
+    "node-typescript": "typescript",
+    "node-semver": "semver",
+    "node-marked": "marked",
+    "node-prettier": "prettier",
+    "node-eslint": "eslint",
+    "node-less": "lessc",
+    "node-uglify": "uglify-js",
+    "node-terser": "terser",
+    "node-yaml": "yaml",
+    "node-json5": "json5",
+    "node-rimraf": "rimraf",
+    "node-sass": "sass",
+    "netcat": {
+      "provided": "nc is part of ecmaOS"
+    },
+    "netcat-openbsd": {
+      "provided": "nc is part of ecmaOS"
+    },
+    "less": "less",
+    "figlet": "figlet",
+    "man": "man-db",
+    "python3-pip": "pip",
+    "vim-tiny": "vim",
+    "vim-nox": "vim",
+    "vim-common": "vim",
+    "vim-runtime": "vim",
+    "python-is-python3": "python3",
+    "python3-minimal": "python3",
+    "python3-full": "python3",
+    "xz-utils": "xz",
+    "liblz4-tool": "lz4",
+    "ripgrep": "rg",
+    "fd-find": "fd",
+    "lua5.4": "lua",
+    "lua5.3": "lua",
+    "quickjs": "qjs",
+    "perl-base": "perl",
+    "mawk": "gawk",
+    "pciutils": "lspci",
+    "usbutils": "lsusb",
+    "alsa-utils": "audio",
+    "openssh-client": "dropbear",
+    "openssh-server": "dropbear",
+    "dropbear-bin": "dropbear",
+    "fortune-mod": "fortune",
+    "fortunes-min": "fortune",
+    "file": {
+      "provided": "file is part of ecmaOS"
+    },
+    "findutils": {
+      "provided": "find, xargs and locate are part of ecmaOS"
+    },
+    "diffutils": {
+      "provided": "diff, cmp and diff3 are part of ecmaOS"
+    },
+    "util-linux": {
+      "provided": "the commands of util-linux that ecmaOS has (mount, lsblk, findmnt, lscpu, script, su and more) are part of ecmaOS"
+    },
+    "bsdutils": {
+      "provided": "script, logger and the rest of bsdutils are part of ecmaOS"
+    },
+    "bsdextrautils": {
+      "provided": "column, hexdump and the rest of bsdextrautils are part of ecmaOS"
+    },
+    "bsdmainutils": {
+      "provided": "cal, ncal, column, hexdump and look are part of ecmaOS"
+    },
+    "login": {
+      "provided": "login is part of ecmaOS"
+    },
+    "passwd": {
+      "provided": "passwd, chsh and chage are part of ecmaOS"
+    },
+    "adduser": {
+      "provided": "useradd, usermod and userdel are part of ecmaOS"
+    },
+    "mount": {
+      "provided": "mount and umount are part of ecmaOS"
+    },
+    "procps": {
+      "provided": "ps, top, free, pgrep, pkill, kill, uptime, w and watch are part of ecmaOS"
+    },
+    "psmisc": {
+      "provided": "killall, pstree and fuser are part of ecmaOS"
+    },
+    "iputils-ping": {
+      "provided": "ping is part of ecmaOS"
+    },
+    "iproute2": {
+      "provided": "ip and ss are part of ecmaOS"
+    },
+    "net-tools": {
+      "provided": "ifconfig, route, arp and netstat are part of ecmaOS"
+    },
+    "dnsutils": {
+      "provided": "dig, nslookup and host are part of ecmaOS"
+    },
+    "bind9-dnsutils": {
+      "provided": "dig, nslookup and host are part of ecmaOS"
+    },
+    "bind9-host": {
+      "provided": "host is part of ecmaOS"
+    },
+    "gnupg": {
+      "provided": "gpg is part of ecmaOS"
+    },
+    "gnupg2": {
+      "provided": "gpg is part of ecmaOS"
+    },
+    "gpg": {
+      "provided": "gpg is part of ecmaOS"
+    },
+    "cron": {
+      "provided": "cron and crontab are part of ecmaOS"
+    },
+    "at": {
+      "provided": "at is part of ecmaOS"
+    },
+    "locate": {
+      "provided": "locate and updatedb are part of ecmaOS"
+    },
+    "plocate": {
+      "provided": "locate and updatedb are part of ecmaOS"
+    },
+    "mlocate": {
+      "provided": "locate and updatedb are part of ecmaOS"
+    },
+    "strace": {
+      "provided": "strace is part of ecmaOS"
+    },
+    "dos2unix": {
+      "provided": "dos2unix is part of ecmaOS"
+    },
+    "xxd": {
+      "provided": "xxd is part of ecmaOS"
+    },
+    "ncurses-bin": {
+      "provided": "tput, reset and clear are part of ecmaOS"
+    },
+    "kmod": {
+      "provided": "insmod, rmmod, modprobe, lsmod and modinfo are part of ecmaOS"
+    },
+    "systemd": {
+      "provided": "systemctl, journalctl and timedatectl are part of ecmaOS"
+    },
+    "lsb-release": {
+      "provided": "lsb_release is part of ecmaOS"
+    },
+    "debianutils": {
+      "provided": "which, run-parts and the rest of debianutils are part of ecmaOS"
+    },
+    "hostname": {
+      "provided": "hostname is part of ecmaOS"
+    },
+    "sysvinit-utils": {
+      "provided": "init, runlevel and telinit are part of ecmaOS"
+    },
+    "inotify-tools": {
+      "provided": "inotifywait is part of ecmaOS"
+    },
+    "acl": {
+      "provided": "getfacl and setfacl are part of ecmaOS"
+    },
+    "attr": {
+      "provided": "getfattr and setfattr are part of ecmaOS"
+    },
+    "quota": {
+      "provided": "quota is part of ecmaOS"
+    },
+    "xclip": {
+      "provided": "xclip is part of ecmaOS"
+    },
+    "zenity": {
+      "provided": "zenity is part of ecmaOS"
+    },
+    "wmctrl": {
+      "provided": "wmctrl is part of ecmaOS"
+    },
+    "libnotify-bin": {
+      "provided": "notify-send is part of ecmaOS"
+    },
+    "yarnpkg": {
+      "provided": "yarn is part of ecmaOS (/bin/yarn), on top of install"
+    },
+    "yarn": {
+      "provided": "yarn is part of ecmaOS (/bin/yarn), on top of install"
+    },
+    "pnpm": {
+      "provided": "pnpm is part of ecmaOS (/bin/pnpm), on top of install"
+    },
+    "ca-certificates": {
+      "provided": "the certificate authorities are the browser's"
+    },
+    "tzdata": {
+      "provided": "the time zones are the browser's; timedatectl and /etc/timezone choose one"
+    },
+    "locales": {
+      "provided": "locale and localectl are part of ecmaOS, with the languages it has translations for"
+    }
+  },
+  "pacman": {
+    "less": "less",
+    "gawk": "gawk",
+    "openbsd-netcat": {
+      "provided": "nc is part of ecmaOS"
+    },
+    "man-db": "man-db",
+    "nodejs": "nodejs",
+    "yarn": {
+      "provided": "yarn is part of ecmaOS (/bin/yarn), on top of install"
+    },
+    "pnpm": {
+      "provided": "pnpm is part of ecmaOS (/bin/pnpm), on top of install"
+    },
+    "python-pip": "pip"
+  },
+  "commands": {
+    "bc": "bc",
+    "dc": "bc",
+    "brotli": "brotli",
+    "dash": "dash",
+    "jq": "jq",
+    "lua": "lua",
+    "sqlite3": "sqlite3",
+    "bzip2": "bzip2",
+    "bunzip2": "bzip2",
+    "bzcat": "bzip2",
+    "xz": "xz",
+    "unxz": "xz",
+    "xzcat": "xz",
+    "lzma": "xz",
+    "unlzma": "xz",
+    "lzcat": "xz",
+    "zstd": "zstd",
+    "unzstd": "zstd",
+    "zstdcat": "zstd",
+    "qjs": "qjs",
+    "patch": "patch",
+    "microcom": "microcom",
+    "hwclock": "hwclock",
+    "ps": "ps",
+    "lsof": "lsof",
+    "vmstat": "vmstat",
+    "netstat": "netstat",
+    "sysctl": "sysctl",
+    "lsmod": "lsmod",
+    "pidof": "pidof",
+    "ncdu": "ncdu",
+    "mg": "mg",
+    "micropython": "micropython",
+    "mandoc": "mandoc",
+    "wlcomp": "wlcomp",
+    "hidinfo": "hidinfo",
+    "v4l2grab": "v4l2grab",
+    "wldemo": "wldemo",
+    "sdlsnake": "sdlsnake",
+    "sdlpaint": "sdlpaint",
+    "sdlclip": "sdlclip",
+    "sdlpad": "sdlpad",
+    "sdlgl": "sdlgl",
+    "sdlgears": "sdlgears",
+    "tmux": "tmux",
+    "dropbear": "dropbear",
+    "ssh": "dropbear",
+    "dbclient": "dropbear",
+    "scp": "dropbear",
+    "dropbearkey": "dropbear",
+    "python3": "python3",
+    "python": "python3",
+    "lsusb": "lsusb",
+    "lspci": "lspci",
+    "rg": "rg",
+    "fd": "fd",
+    "bat": "bat",
+    "figlet": "figlet",
+    "fortune": "fortune",
+    "lolcat": "lolcat",
+    "sl": "sl",
+    "bash": "bash",
+    "make": "make",
+    "nano": "nano",
+    "tree": "tree",
+    "evtest": "evtest",
+    "vim": "vim",
+    "vi": "vim",
+    "ed": "ed",
+    "lz4": "lz4",
+    "unlz4": "lz4",
+    "lz4cat": "lz4",
+    "doom": "doom",
+    "screen": "screen",
+    "aplay": "aplay",
+    "arecord": "arecord",
+    "amixer": "amixer",
+    "speaker-test": "speaker-test",
+    "htop": "htop",
+    "perl": "perl",
+    "rsync": "rsync",
+    "cmatrix": "cmatrix",
+    "pip": "pip",
+    "pip3": "pip"
+  },
+  "groups": {
+    "compression": {
+      "description": "bzip2, xz, zstd and lz4",
+      "category": "System",
+      "members": [
+        "bzip2",
+        "xz",
+        "zstd",
+        "lz4"
+      ]
+    },
+    "sysutils": {
+      "description": "Process, kernel and hardware inspection: ps, lsof, vmstat, sysctl, lsmod, pidof, netstat, hwclock, microcom, lspci, lsusb",
+      "category": "System",
+      "members": [
+        "ps",
+        "lsof",
+        "vmstat",
+        "sysctl",
+        "lsmod",
+        "pidof",
+        "netstat",
+        "hwclock",
+        "microcom",
+        "lspci",
+        "lsusb"
+      ]
+    },
+    "network": {
+      "description": "dropbear: an SSH client and server",
+      "category": "Network",
+      "members": [
+        "dropbear"
+      ]
+    },
+    "text": {
+      "description": "Text and build tools: patch, make, bc, ed, tree, nano, lua",
+      "category": "Utilities",
+      "members": [
+        "patch",
+        "make",
+        "bc",
+        "ed",
+        "tree",
+        "nano",
+        "lua"
+      ]
+    },
+    "data": {
+      "description": "sqlite3 and jq",
+      "category": "Utilities",
+      "members": [
+        "sqlite3",
+        "jq"
+      ]
+    },
+    "terminal": {
+      "description": "tmux and screen",
+      "category": "System",
+      "members": [
+        "tmux",
+        "screen"
+      ]
+    },
+    "shells": {
+      "description": "bash and dash",
+      "category": "System",
+      "members": [
+        "bash",
+        "dash"
+      ]
+    },
+    "editors": {
+      "description": "vim",
+      "category": "Utilities",
+      "members": [
+        "vim"
+      ]
+    },
+    "monitor": {
+      "description": "htop and ncdu",
+      "category": "System",
+      "members": [
+        "htop",
+        "ncdu"
+      ]
+    },
+    "hardware": {
+      "description": "Input and camera tools: evtest, hidinfo, v4l2grab",
+      "category": "System",
+      "members": [
+        "evtest",
+        "hidinfo",
+        "v4l2grab"
+      ]
+    },
+    "docs": {
+      "description": "mandoc, the manual page formatter",
+      "category": "Utilities",
+      "members": [
+        "mandoc"
+      ]
+    },
+    "dev": {
+      "description": "Developer tools: python3, pip, perl, rg, fd, bat, qjs, micropython, rsync, brotli, mg",
+      "category": "Development",
+      "members": [
+        "python3",
+        "pip",
+        "perl",
+        "rg",
+        "fd",
+        "bat",
+        "qjs",
+        "micropython",
+        "rsync",
+        "brotli",
+        "mg"
+      ]
+    },
+    "fun": {
+      "description": "figlet, lolcat, fortune, sl, cmatrix",
+      "category": "Games",
+      "members": [
+        "figlet",
+        "lolcat",
+        "fortune",
+        "sl",
+        "cmatrix"
+      ]
+    },
+    "audio": {
+      "description": "ALSA tools: aplay, arecord, amixer, speaker-test",
+      "category": "Multimedia",
+      "members": [
+        "aplay",
+        "arecord",
+        "amixer",
+        "speaker-test"
+      ]
+    },
+    "graphics": {
+      "description": "doom and the SDL demos",
+      "category": "Games",
+      "members": [
+        "doom",
+        "sdlsnake",
+        "sdlpaint",
+        "sdlclip",
+        "sdlpad",
+        "sdlgl",
+        "sdlgears"
+      ]
+    },
+    "desktop": {
+      "description": "The desktop (startx) and the Wayland compositor and demo client it runs windows on: desktop, wlcomp, wldemo",
+      "category": "System",
+      "members": [
+        "desktop",
+        "wlcomp",
+        "wldemo"
+      ]
+    }
+  },
+  "profiles": {
+    "minimal": {
+      "description": "The kernel's own commands, bash, compression and system utilities",
+      "groups": [
+        "compression",
+        "sysutils"
+      ],
+      "packages": [
+        "bash"
+      ]
+    },
+    "standard": {
+      "description": "Minimal plus an SSH client, editors, text and data tools, a terminal multiplexer, monitors, hardware tools, manual pages and the desktop",
+      "groups": [
+        "compression",
+        "sysutils",
+        "network",
+        "shells",
+        "text",
+        "data",
+        "terminal",
+        "editors",
+        "monitor",
+        "hardware",
+        "docs",
+        "desktop"
+      ]
+    },
+    "developer": {
+      "description": "Standard plus the developer tools",
+      "groups": [
+        "compression",
+        "sysutils",
+        "network",
+        "shells",
+        "text",
+        "data",
+        "terminal",
+        "editors",
+        "monitor",
+        "hardware",
+        "docs",
+        "desktop",
+        "dev"
+      ]
+    },
+    "everything": {
+      "description": "Every program ecmaOS ships",
+      "groups": [
+        "compression",
+        "sysutils",
+        "network",
+        "shells",
+        "text",
+        "data",
+        "terminal",
+        "editors",
+        "monitor",
+        "hardware",
+        "docs",
+        "desktop",
+        "dev",
+        "fun",
+        "audio",
+        "graphics"
+      ]
+    }
+  },
+  "programs": {
+    "amixer": {
+      "package": "@ecmaos-apps/amixer",
+      "description": "amixer, ALSA's command line mixer: shows and sets the card's Master and Capture volumes and switches (amixer sset Master 50%), with alsa-lib",
+      "license": "GPL-2.0-or-later AND LGPL-2.1-or-later",
+      "homepage": "https://www.alsa-project.org/",
+      "size": 224318,
+      "kind": "wasm",
+      "source": "@ecmaos-apps/amixer-src"
+    },
+    "aplay": {
+      "package": "@ecmaos-apps/aplay",
+      "description": "aplay, ALSA's command line player: plays WAV and raw sound to the card behind /dev/snd/pcmC0D0p (aplay -l lists it; -D hw:0,0 is the card as it is, the default converts format, rate and channels), with alsa-lib",
+      "license": "GPL-2.0-or-later AND LGPL-2.1-or-later",
+      "homepage": "https://www.alsa-project.org/",
+      "size": 436884,
+      "kind": "wasm",
+      "source": "@ecmaos-apps/aplay-src"
+    },
+    "arecord": {
+      "package": "@ecmaos-apps/arecord",
+      "description": "arecord, ALSA's command line recorder: records the microphone behind /dev/snd/pcmC0D0c to a WAV file (aplay's program, run as arecord), with alsa-lib",
+      "license": "GPL-2.0-or-later AND LGPL-2.1-or-later",
+      "homepage": "https://www.alsa-project.org/",
+      "size": 436884,
+      "kind": "wasm",
+      "source": "@ecmaos-apps/arecord-src"
+    },
+    "bash": {
+      "package": "@ecmaos-apps/bash",
+      "description": "GNU Bash; it forks, so it is built with Asyncify",
+      "license": "GPL-3.0-or-later",
+      "homepage": "https://www.gnu.org/software/bash/",
+      "size": 1566913,
+      "kind": "wasm",
+      "source": "@ecmaos-apps/bash-src"
+    },
+    "bat": {
+      "package": "@ecmaos-apps/bat",
+      "description": "bat, cat with syntax highlighting and paging, in Rust, without git markers (its crates' licenses are in licenses/bat); it forks, so it is built with Asyncify",
+      "license": "MIT OR Apache-2.0",
+      "homepage": "https://github.com/sharkdp/bat",
+      "size": 5753207,
+      "kind": "wasm"
+    },
+    "bc": {
+      "package": "@ecmaos-apps/bc",
+      "description": "bc, and dc (the same binary under another name)",
+      "license": "BSD-2-Clause",
+      "homepage": "https://git.gavinhoward.com/gavin/bc",
+      "size": 281041,
+      "kind": "wasm"
+    },
+    "brotli": {
+      "package": "@ecmaos-apps/brotli",
+      "description": "brotli, the compressor and decompressor",
+      "license": "MIT",
+      "homepage": "https://github.com/google/brotli",
+      "size": 838590,
+      "kind": "wasm"
+    },
+    "bzip2": {
+      "package": "@ecmaos-apps/bzip2",
+      "description": "bzip2, and bunzip2 and bzcat (links to it)",
+      "license": "bzip2-1.0.8",
+      "homepage": "https://sourceware.org/bzip2/",
+      "size": 142464,
+      "kind": "wasm"
+    },
+    "cmatrix": {
+      "package": "@ecmaos-apps/cmatrix",
+      "description": "cmatrix, the falling characters of The Matrix, with ncurses",
+      "license": "GPL-3.0-or-later AND X11",
+      "homepage": "https://github.com/abishekvashok/cmatrix",
+      "size": 226953,
+      "kind": "wasm",
+      "source": "@ecmaos-apps/cmatrix-src"
+    },
+    "dash": {
+      "package": "@ecmaos-apps/dash",
+      "description": "dash, the Debian Almquist shell (a POSIX sh); it forks, so it is built with Asyncify",
+      "license": "BSD-3-Clause",
+      "homepage": "http://gondor.apana.org.au/~herbert/dash/",
+      "size": 199788,
+      "kind": "wasm"
+    },
+    "doom": {
+      "package": "@ecmaos-apps/doom",
+      "description": "doom, id Software's Doom (doomgeneric) in a window on SDL 3, with the Freedoom game data (needs wlcomp running)",
+      "license": "GPL-2.0-or-later AND Zlib AND MIT AND BSD-3-Clause",
+      "homepage": "https://github.com/ozkl/doomgeneric",
+      "size": 2596819,
+      "kind": "wasm",
+      "source": "@ecmaos-apps/doom-src",
+      "system": true
+    },
+    "dropbear": {
+      "package": "@ecmaos-apps/dropbear",
+      "description": "Dropbear: the ssh server, and ssh (also dbclient), scp and dropbearkey (links to it); it forks, so it is built with Asyncify",
+      "license": "MIT AND BSD-2-Clause AND Zlib AND LicenseRef-Public-Domain",
+      "homepage": "https://matt.ucc.asn.au/dropbear/dropbear.html",
+      "size": 829517,
+      "kind": "wasm"
+    },
+    "ed": {
+      "package": "@ecmaos-apps/ed",
+      "description": "GNU ed, the line editor",
+      "license": "GPL-2.0-or-later",
+      "homepage": "https://www.gnu.org/software/ed/",
+      "size": 155443,
+      "kind": "wasm",
+      "source": "@ecmaos-apps/ed-src"
+    },
+    "evtest": {
+      "package": "@ecmaos-apps/evtest",
+      "description": "evtest, which lists the input devices and prints what one reports",
+      "license": "GPL-2.0-or-later",
+      "homepage": "https://gitlab.freedesktop.org/libevdev/evtest",
+      "size": 96477,
+      "kind": "wasm",
+      "source": "@ecmaos-apps/evtest-src"
+    },
+    "fd": {
+      "package": "@ecmaos-apps/fd",
+      "description": "fd, the friendly alternative to find, in Rust (its crates' licenses are in licenses/fd); it forks, so it is built with Asyncify",
+      "license": "MIT OR Apache-2.0",
+      "homepage": "https://github.com/sharkdp/fd",
+      "size": 4258056,
+      "kind": "wasm"
+    },
+    "figlet": {
+      "package": "@ecmaos-apps/figlet",
+      "description": "FIGlet, large letters out of ordinary text, with its fonts in /usr/share/figlet",
+      "license": "BSD-3-Clause AND MIT",
+      "homepage": "http://www.figlet.org/",
+      "size": 126874,
+      "kind": "wasm",
+      "system": true
+    },
+    "fortune": {
+      "package": "@ecmaos-apps/fortune",
+      "description": "fortune, a random epigram, with fortune-mod's cookies (not the offensive ones) in /usr/share/games/fortunes",
+      "license": "BSD-4-Clause-UC",
+      "homepage": "https://www.shlomifish.org/open-source/projects/fortune-mod/",
+      "size": 66759,
+      "kind": "wasm",
+      "system": true
+    },
+    "hidinfo": {
+      "package": "@ecmaos-apps/hidinfo",
+      "description": "hidinfo, lists the HID devices of /dev/hidraw* with their names, ids and report descriptors, through the hidraw ioctls",
+      "license": "MIT OR Apache-2.0",
+      "homepage": "https://github.com/ecmaos/ecmaos",
+      "size": 47983,
+      "kind": "wasm"
+    },
+    "htop": {
+      "package": "@ecmaos-apps/htop",
+      "description": "htop, with ncurses: interactive process viewer",
+      "license": "GPL-2.0-or-later AND X11",
+      "homepage": "https://htop.dev/",
+      "size": 714604,
+      "kind": "wasm",
+      "source": "@ecmaos-apps/htop-src"
+    },
+    "hwclock": {
+      "package": "@ecmaos-apps/hwclock",
+      "description": "hwclock, from toybox: reads the real-time clock (/dev/rtc0)",
+      "license": "0BSD",
+      "homepage": "https://landley.net/toybox/",
+      "size": 84626,
+      "kind": "wasm"
+    },
+    "jq": {
+      "package": "@ecmaos-apps/jq",
+      "description": "jq, the JSON processor, with oniguruma, decNumber and David Gay's dtoa",
+      "license": "MIT AND BSD-2-Clause AND ICU",
+      "homepage": "https://jqlang.org",
+      "size": 1000971,
+      "kind": "wasm"
+    },
+    "lolcat": {
+      "package": "@ecmaos-apps/lolcat",
+      "description": "lolcat, cat in a rainbow",
+      "license": "WTFPL",
+      "homepage": "https://github.com/jaseg/lolcat",
+      "size": 91866,
+      "kind": "wasm"
+    },
+    "lsmod": {
+      "package": "@ecmaos-apps/lsmod",
+      "description": "lsmod, from toybox: lists the loaded kernel modules",
+      "license": "0BSD",
+      "homepage": "https://landley.net/toybox/",
+      "size": 56171,
+      "kind": "wasm"
+    },
+    "lsof": {
+      "package": "@ecmaos-apps/lsof",
+      "description": "lsof, from toybox: lists the files, sockets and pipes processes have open",
+      "license": "0BSD",
+      "homepage": "https://landley.net/toybox/",
+      "size": 104465,
+      "kind": "wasm"
+    },
+    "lspci": {
+      "package": "@ecmaos-apps/lspci",
+      "description": "lspci, from toybox: lists the PCI devices in /sys/bus/pci/devices",
+      "license": "0BSD",
+      "homepage": "https://landley.net/toybox/",
+      "size": 139980,
+      "kind": "wasm"
+    },
+    "lsusb": {
+      "package": "@ecmaos-apps/lsusb",
+      "description": "lsusb, from toybox: lists the USB devices in /sys/bus/usb/devices",
+      "license": "0BSD",
+      "homepage": "https://landley.net/toybox/",
+      "size": 135294,
+      "kind": "wasm"
+    },
+    "lua": {
+      "package": "@ecmaos-apps/lua",
+      "description": "The Lua 5.4 interpreter",
+      "license": "MIT",
+      "homepage": "https://www.lua.org",
+      "size": 314293,
+      "kind": "wasm"
+    },
+    "lz4": {
+      "package": "@ecmaos-apps/lz4",
+      "description": "lz4, and unlz4 and lz4cat (links to it)",
+      "license": "GPL-2.0-or-later AND BSD-2-Clause",
+      "homepage": "https://lz4.org",
+      "size": 226492,
+      "kind": "wasm",
+      "source": "@ecmaos-apps/lz4-src"
+    },
+    "make": {
+      "package": "@ecmaos-apps/make",
+      "description": "GNU make, with parallel jobs (-j)",
+      "license": "GPL-3.0-or-later",
+      "homepage": "https://www.gnu.org/software/make/",
+      "size": 283285,
+      "kind": "wasm",
+      "source": "@ecmaos-apps/make-src"
+    },
+    "mandoc": {
+      "package": "@ecmaos-apps/mandoc",
+      "description": "mandoc, the man(7) and mdoc(7) formatter (terminal, HTML, Markdown and lint output; no page database)",
+      "license": "ISC AND Zlib",
+      "homepage": "https://mandoc.bsd.lv",
+      "size": 628001,
+      "kind": "wasm"
+    },
+    "mg": {
+      "package": "@ecmaos-apps/mg",
+      "description": "mg, a small Emacs-style editor, with ncurses",
+      "license": "LicenseRef-PublicDomain AND ISC AND BSD-3-Clause AND BSD-2-Clause AND X11",
+      "homepage": "https://github.com/hboetes/mg",
+      "size": 357978,
+      "kind": "wasm"
+    },
+    "microcom": {
+      "package": "@ecmaos-apps/microcom",
+      "description": "microcom, from toybox: a serial console (microcom -s 115200 /dev/ttyACM0)",
+      "license": "0BSD",
+      "homepage": "https://landley.net/toybox/",
+      "size": 74622,
+      "kind": "wasm"
+    },
+    "micropython": {
+      "package": "@ecmaos-apps/micropython",
+      "description": "MicroPython: a lean Python 3 interpreter and REPL",
+      "license": "MIT",
+      "homepage": "https://micropython.org/",
+      "size": 783429,
+      "kind": "wasm"
+    },
+    "nano": {
+      "package": "@ecmaos-apps/nano",
+      "description": "GNU nano, with ncurses",
+      "license": "GPL-3.0-or-later AND X11",
+      "homepage": "https://www.nano-editor.org",
+      "size": 689817,
+      "kind": "wasm",
+      "source": "@ecmaos-apps/nano-src"
+    },
+    "ncdu": {
+      "package": "@ecmaos-apps/ncdu",
+      "description": "ncdu, the disk usage browser, with ncurses",
+      "license": "MIT AND X11",
+      "homepage": "https://dev.yorhel.nl/ncdu",
+      "size": 316985,
+      "kind": "wasm"
+    },
+    "netstat": {
+      "package": "@ecmaos-apps/netstat",
+      "description": "netstat, from toybox: lists listening and open sockets from /proc/net",
+      "license": "0BSD",
+      "homepage": "https://landley.net/toybox/",
+      "size": 127838,
+      "kind": "wasm"
+    },
+    "patch": {
+      "package": "@ecmaos-apps/patch",
+      "description": "patch, from toybox: applies unified, context and normal diffs",
+      "license": "0BSD",
+      "homepage": "https://landley.net/toybox/",
+      "size": 122098,
+      "kind": "wasm"
+    },
+    "perl": {
+      "package": "@ecmaos-apps/perl",
+      "description": "Perl, with fork, system and pipe opens, and the core modules; it forks, so it is built with Asyncify",
+      "license": "Artistic-1.0-Perl OR GPL-1.0-or-later",
+      "homepage": "https://www.perl.org/",
+      "size": 6919943,
+      "kind": "wasm",
+      "source": "@ecmaos-apps/perl-src",
+      "system": true
+    },
+    "pidof": {
+      "package": "@ecmaos-apps/pidof",
+      "description": "pidof, from toybox: finds the process ids of a program by name",
+      "license": "0BSD",
+      "homepage": "https://landley.net/toybox/",
+      "size": 73921,
+      "kind": "wasm"
+    },
+    "pip": {
+      "package": "@ecmaos-apps/pip",
+      "description": "pip, Python's package installer, on PyPI's wheels (pure-Python ones; it installs into python3's site-packages)",
+      "license": "MIT OR Apache-2.0",
+      "homepage": "https://ecmaos.sh",
+      "kind": "script"
+    },
+    "ps": {
+      "package": "@ecmaos-apps/ps",
+      "description": "ps, from toybox: lists processes (ps -ef, ps aux, -o columns), read from /proc",
+      "license": "0BSD",
+      "homepage": "https://landley.net/toybox/",
+      "size": 137675,
+      "kind": "wasm"
+    },
+    "python3": {
+      "package": "@ecmaos-apps/python3",
+      "description": "CPython, with os.fork, subprocess and the standard library; it forks, so it is built with Asyncify",
+      "license": "PSF-2.0",
+      "homepage": "https://www.python.org/",
+      "size": 17426726,
+      "kind": "wasm",
+      "system": true
+    },
+    "qjs": {
+      "package": "@ecmaos-apps/qjs",
+      "description": "QuickJS-ng: a small JavaScript interpreter and REPL (qjs)",
+      "license": "MIT",
+      "homepage": "https://quickjs-ng.github.io/quickjs/",
+      "size": 1166757,
+      "kind": "wasm"
+    },
+    "rg": {
+      "package": "@ecmaos-apps/rg",
+      "description": "ripgrep, the fast recursive grep, in Rust (its crates' licenses are in licenses/rg); it forks, so it is built with Asyncify",
+      "license": "Unlicense OR MIT",
+      "homepage": "https://github.com/BurntSushi/ripgrep",
+      "size": 5408935,
+      "kind": "wasm"
+    },
+    "rsync": {
+      "package": "@ecmaos-apps/rsync",
+      "description": "rsync, the fast incremental file copier, locally and over ssh; it forks, so it is built with Asyncify",
+      "license": "GPL-3.0-or-later",
+      "homepage": "https://rsync.samba.org/",
+      "size": 1013178,
+      "kind": "wasm",
+      "source": "@ecmaos-apps/rsync-src"
+    },
+    "screen": {
+      "package": "@ecmaos-apps/screen",
+      "description": "GNU screen, with ncurses: terminal multiplexer, and a serial console (screen /dev/ttyACM0 115200)",
+      "license": "GPL-3.0-or-later AND X11",
+      "homepage": "https://www.gnu.org/software/screen/",
+      "size": 862574,
+      "kind": "wasm",
+      "source": "@ecmaos-apps/screen-src"
+    },
+    "sdlclip": {
+      "package": "@ecmaos-apps/sdlclip",
+      "description": "sdlclip, shows the clipboard and what is dropped on its window, on SDL 3 through its Wayland driver: C copies a line, V reads the clipboard (needs wlcomp running)",
+      "license": "MIT OR Apache-2.0",
+      "homepage": "https://github.com/ecmaos/ecmaos",
+      "size": 1918973,
+      "kind": "wasm"
+    },
+    "sdlgears": {
+      "package": "@ecmaos-apps/sdlgears",
+      "description": "sdlgears, three meshing gears in OpenGL ES on SDL 3, drawn by the browser's WebGL2 through /dev/gl<N> (needs wlcomp running)",
+      "license": "MIT OR Apache-2.0",
+      "homepage": "https://github.com/ecmaos/ecmaos",
+      "size": 1925129,
+      "kind": "wasm"
+    },
+    "sdlgl": {
+      "package": "@ecmaos-apps/sdlgl",
+      "description": "sdlgl, an OpenGL ES window on SDL 3 through its Wayland driver, drawn by the browser's WebGL2 through /dev/gl<N> (needs wlcomp running)",
+      "license": "MIT OR Apache-2.0",
+      "homepage": "https://github.com/ecmaos/ecmaos",
+      "size": 1919346,
+      "kind": "wasm"
+    },
+    "sdlpad": {
+      "package": "@ecmaos-apps/sdlpad",
+      "description": "sdlpad, shows a gamepad (buttons and sticks) on SDL 3 through its Wayland driver and its joystick driver, which reads the browser's pads from /dev/input/event<N> (needs wlcomp running)",
+      "license": "MIT OR Apache-2.0",
+      "homepage": "https://github.com/ecmaos/ecmaos",
+      "size": 1919638,
+      "kind": "wasm"
+    },
+    "sdlpaint": {
+      "package": "@ecmaos-apps/sdlpaint",
+      "description": "sdlpaint, a paint program on SDL 3 through its Wayland driver: draw with the mouse, pick colors, a brush-sized ring pointer over the picture (needs wlcomp running)",
+      "license": "MIT OR Apache-2.0",
+      "homepage": "https://github.com/ecmaos/ecmaos",
+      "size": 1919968,
+      "kind": "wasm"
+    },
+    "sdlsnake": {
+      "package": "@ecmaos-apps/sdlsnake",
+      "description": "sdlsnake, Snake with sound on SDL 3 through its Wayland driver: a resizable window, arrows or WASD to steer, M mutes (needs wlcomp running)",
+      "license": "MIT OR Apache-2.0",
+      "homepage": "https://github.com/ecmaos/ecmaos",
+      "size": 1920814,
+      "kind": "wasm"
+    },
+    "sl": {
+      "package": "@ecmaos-apps/sl",
+      "description": "sl, a steam locomotive for those who type sl for ls, with ncurses",
+      "license": "LicenseRef-sl AND X11",
+      "homepage": "https://github.com/mtoyoda/sl",
+      "size": 221277,
+      "kind": "wasm"
+    },
+    "speaker-test": {
+      "package": "@ecmaos-apps/speaker-test",
+      "description": "speaker-test, ALSA's test tone and noise generator for the speakers (speaker-test -t sine -c 2), with alsa-lib",
+      "license": "GPL-2.0-or-later AND LGPL-2.1-or-later",
+      "homepage": "https://www.alsa-project.org/",
+      "size": 387637,
+      "kind": "wasm",
+      "source": "@ecmaos-apps/speaker-test-src"
+    },
+    "sqlite3": {
+      "package": "@ecmaos-apps/sqlite3",
+      "description": "The SQLite command-line shell, with linenoise for line editing",
+      "license": "blessing AND BSD-2-Clause",
+      "homepage": "https://sqlite.org",
+      "size": 1712573,
+      "kind": "wasm"
+    },
+    "sysctl": {
+      "package": "@ecmaos-apps/sysctl",
+      "description": "sysctl, from toybox: reads and sets kernel parameters in /proc/sys",
+      "license": "0BSD",
+      "homepage": "https://landley.net/toybox/",
+      "size": 78778,
+      "kind": "wasm"
+    },
+    "tmux": {
+      "package": "@ecmaos-apps/tmux",
+      "description": "tmux, the terminal multiplexer, with libevent and ncurses; it forks, so it is built with Asyncify",
+      "license": "ISC AND BSD-3-Clause AND X11",
+      "homepage": "https://github.com/tmux/tmux",
+      "size": 1660330,
+      "kind": "wasm"
+    },
+    "tree": {
+      "package": "@ecmaos-apps/tree",
+      "description": "tree, the directory lister",
+      "license": "GPL-2.0-or-later",
+      "homepage": "https://oldmanprogrammer.net/source.php?dir=projects/tree",
+      "size": 131039,
+      "kind": "wasm",
+      "source": "@ecmaos-apps/tree-src"
+    },
+    "v4l2grab": {
+      "package": "@ecmaos-apps/v4l2grab",
+      "description": "v4l2grab, takes a picture from a /dev/video camera with the V4L2 read I/O method and writes it as a PPM or a JPEG",
+      "license": "MIT OR Apache-2.0",
+      "homepage": "https://github.com/ecmaos/ecmaos",
+      "size": 74418,
+      "kind": "wasm"
+    },
+    "vim": {
+      "package": "@ecmaos-apps/vim",
+      "description": "Vim, the modal text editor (the `normal` feature set)",
+      "license": "Vim",
+      "homepage": "https://www.vim.org",
+      "size": 3139596,
+      "kind": "wasm",
+      "source": "@ecmaos-apps/vim-src",
+      "system": true
+    },
+    "vmstat": {
+      "package": "@ecmaos-apps/vmstat",
+      "description": "vmstat, from toybox: reports memory, processes and CPU time from /proc",
+      "license": "0BSD",
+      "homepage": "https://landley.net/toybox/",
+      "size": 93116,
+      "kind": "wasm"
+    },
+    "wlcomp": {
+      "package": "@ecmaos-apps/wlcomp",
+      "description": "wlcomp, a Wayland compositor: wl_compositor, wl_shm, xdg-shell toplevels, wl_output and wl_seat (pointer and keyboard, with a built-in US keymap), each toplevel in a framebuffer window; listens on $XDG_RUNTIME_DIR/$WAYLAND_DISPLAY",
+      "license": "MIT OR Apache-2.0",
+      "homepage": "https://github.com/ecmaos/ecmaos",
+      "size": 192643,
+      "kind": "wasm"
+    },
+    "wldemo": {
+      "package": "@ecmaos-apps/wldemo",
+      "description": "wldemo, a demo Wayland client: a resizable window with a bouncing ball, a pointer follower and the last key typed (needs wlcomp running)",
+      "license": "MIT OR Apache-2.0",
+      "homepage": "https://github.com/ecmaos/ecmaos",
+      "size": 375377,
+      "kind": "wasm"
+    },
+    "xz": {
+      "package": "@ecmaos-apps/xz",
+      "description": "xz, and unxz, xzcat, lzma, unlzma and lzcat (links to it)",
+      "license": "0BSD",
+      "homepage": "https://tukaani.org/xz/",
+      "size": 270001,
+      "kind": "wasm"
+    },
+    "zstd": {
+      "package": "@ecmaos-apps/zstd",
+      "description": "zstd, and unzstd and zstdcat (links to it)",
+      "license": "BSD-3-Clause",
+      "homepage": "https://facebook.github.io/zstd/",
+      "size": 773629,
+      "kind": "wasm"
+    }
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "name": "@ecmaos/package-index",
+  "description": "ecmaOS: the names apt, pacman and the other front-ends of `install` know packages by, mapped to npm packages",
+  "version": "0.1.6",
+  "license": "MIT OR Apache-2.0",
+  "homepage": "https://ecmaos.sh",
+  "repository": "https://github.com/ecmaos/ecmaos",
+  "author": {
+    "name": "Jay Mathis",
+    "email": "code@mathis.network",
+    "url": "https://github.com/mathiscode"
+  },
+  "bugs": {
+    "url": "https://github.com/ecmaos/ecmaos/issues",
+    "email": "code@mathis.network"
+  },
+  "type": "module",
+  "files": [
+    "index.json",
+    "trust.json",
+    "trust.sig.json",
+    "README.md"
+  ],
+  "exports": {
+    ".": "./index.json",
+    "./index.json": "./index.json",
+    "./package.json": "./package.json"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}

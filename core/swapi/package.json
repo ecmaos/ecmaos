@@ -1,24 +1,34 @@
 {
   "name": "@ecmaos/swapi",
-  "version": "0.3.2",
+  "version": "1.0.0",
+  "license": "MIT OR Apache-2.0",
   "description": "EcmaOS Service Worker API",
   "author": "Jay Mathis <code@mathis.network>",
   "type": "module",
+  "main": "./dist/swapi.js",
+  "exports": {
+    ".": "./dist/swapi.js",
+    "./swapi.js": "./dist/swapi.js"
+  },
+  "files": [
+    "dist"
+  ],
   "scripts": {
     "dev": "vite dev",
     "build": "vite build",
-    "install:kernel": "npm run build && cp dist/swapi.js ../kernel/public/"
+    "install:kernel": "npm run build && cp dist/swapi.js ../kernel/public/",
+    "typecheck": "tsc --noEmit"
   },
   "devDependencies": {
     "@ecmaos/config-typescript": "workspace:^",
-    "vite": "^7.3.1"
+    "vite": "^8.3.5"
   },
   "peerDependencies": {
-    "typescript": "^5.4.0"
+    "typescript": "^7.0.2"
   },
   "dependencies": {
-    "@faker-js/faker": "^9.1.0",
-    "hono": "^4.6.7"
+    "@faker-js/faker": "^10.6.0",
+    "hono": "^4.13.14"
   },
   "publishConfig": {
     "access": "public"

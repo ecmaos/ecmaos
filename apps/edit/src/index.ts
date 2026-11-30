@@ -1,18 +1,12 @@
-import type { ProcessEntryParams } from '@ecmaos/types'
-import { Editor } from './editor.js'
+import process from 'node:process'
 
-const main = async (params: ProcessEntryParams) => {
-  const { args, shell, terminal } = params
-  
-  if (!args || args.length === 0 || !args[0]) {
-    terminal.writeln('Usage: edit <file>')
-    return 1
-  }
-  
-  const filePath = args[0]
-  const editor = new Editor(terminal, shell, filePath)
-  
-  return await editor.start()
+import { Editor } from './editor.js'
+import { createShell, createTerminal } from './host.js'
+
+const filePath = process.argv[2]
+if (!filePath) {
+  process.stderr.write('Usage: edit <file>\n')
+  process.exit(1)
 }
 
-export default main
+process.exit(await new Editor(createTerminal(), createShell(), filePath).start())

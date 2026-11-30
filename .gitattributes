@@ -1,1 +1,3 @@
 core/kernel/public/** linguist-vendored
+# the copyleft package's generated license notes are compared byte for byte
+core/utils-copyleft/licenses/** text eol=lf

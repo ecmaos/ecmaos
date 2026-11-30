@@ -1,0 +1,1322 @@
+{
+  "quoting/single-double": {
+    "stdout": "a b $x a b\n",
+    "status": 0
+  },
+  "quoting/escapes": {
+    "stdout": "a$b it's q\"q\n",
+    "status": 0
+  },
+  "quoting/word-splitting": {
+    "stdout": "3\n1\n",
+    "status": 0
+  },
+  "expansion/defaults": {
+    "stdout": "hello d alt 5\n",
+    "status": 0
+  },
+  "expansion/assign-default": {
+    "stdout": "set\nset\n",
+    "status": 0
+  },
+  "expansion/substring": {
+    "stdout": "bcd cdef def abc def abc\n",
+    "status": 0
+  },
+  "expansion/replace": {
+    "stdout": "bXnana bXnXnX Banana bananA\n",
+    "status": 0
+  },
+  "expansion/case-modify": {
+    "stdout": "HELLO hello Hello\n",
+    "status": 0
+  },
+  "expansion/arithmetic": {
+    "stdout": "14 3 1 8 16 9\n",
+    "status": 0
+  },
+  "expansion/arithmetic-vars": {
+    "stdout": "15 1 0 5 6\n",
+    "status": 0
+  },
+  "expansion/command-subst": {
+    "stdout": "a b\na\nb\n",
+    "status": 0
+  },
+  "expansion/command-subst-nested": {
+    "stdout": "deep\none two\n",
+    "status": 0
+  },
+  "expansion/command-subst-status": {
+    "stdout": "1\n4\n",
+    "status": 0
+  },
+  "expansion/brace": {
+    "stdout": "a b c 1 2 3 4 x1y x2y a1 a2 b1 b2 c1 c2\n",
+    "status": 0
+  },
+  "expansion/brace-nested": {
+    "stdout": "a b1 b2 01 02 03\n",
+    "status": 0
+  },
+  "expansion/tilde": {
+    "stdout": "/h /h/x\n",
+    "status": 0
+  },
+  "expansion/glob": {
+    "stdout": "a.txt b.txt\na.txt b.txt c.md\n*\nc.md\na.txt b.txt\n",
+    "status": 0
+  },
+  "expansion/glob-nomatch": {
+    "stdout": "*.zzz\n",
+    "status": 0
+  },
+  "expansion/glob-dot": {
+    "stdout": "vis\n",
+    "status": 0
+  },
+  "expansion/positional": {
+    "stdout": "3 a c a b c\n2 b c\n0\n",
+    "status": 0
+  },
+  "expansion/special-params": {
+    "stdout": "0\n1\n",
+    "status": 0
+  },
+  "expansion/lineno": {
+    "stdout": "1\n2\n",
+    "status": 0
+  },
+  "assign/array-literal": {
+    "stdout": "y z 3 x y z w\n",
+    "status": 0
+  },
+  "assign/array-append": {
+    "stdout": "1 2 3 6 4\n",
+    "status": 0
+  },
+  "assign/array-indices": {
+    "stdout": "0 1 2\n0 2 2\n",
+    "status": 0
+  },
+  "assign/array-subst": {
+    "stdout": "2 p-q\n",
+    "status": 0
+  },
+  "assign/array-loop": {
+    "stdout": "<a b>\n<c>\n[a]\n[b]\n[c]\n",
+    "status": 0
+  },
+  "assign/prefix-function": {
+    "stdout": "[1]\n[]\n",
+    "status": 0
+  },
+  "assign/prefix-builtin": {
+    "stdout": "[]\n",
+    "status": 0
+  },
+  "assign/export-visibility": {
+    "stdout": "Y=2\n",
+    "status": 0
+  },
+  "assign/export-later": {
+    "stdout": "X=1\n",
+    "status": 0
+  },
+  "assign/unset": {
+    "stdout": "[unset]\n",
+    "status": 0
+  },
+  "assign/readonly": {
+    "stdout": "",
+    "status": 1
+  },
+  "assign/local-array": {
+    "stdout": "1 2\n9\n",
+    "status": 0
+  },
+  "assign/append-string": {
+    "stdout": "abc\n",
+    "status": 0
+  },
+  "assign/in-list": {
+    "stdout": "one\n5\n",
+    "status": 0
+  },
+  "functions/local": {
+    "stdout": "1\n0\n",
+    "status": 0
+  },
+  "functions/recursion": {
+    "stdout": "120\n",
+    "status": 0
+  },
+  "functions/return": {
+    "stdout": "3\n",
+    "status": 0
+  },
+  "functions/args": {
+    "stdout": "3 a b\nb c\n",
+    "status": 0
+  },
+  "functions/at-vs-star": {
+    "stdout": "<a b>\n<c>\n[a b c]\n",
+    "status": 0
+  },
+  "functions/keyword-form": {
+    "stdout": "in-g x\n",
+    "status": 0
+  },
+  "functions/one-line-after-semicolon": {
+    "stdout": "a\n",
+    "status": 0
+  },
+  "functions/redefine": {
+    "stdout": "one\ntwo\n",
+    "status": 0
+  },
+  "functions/unset": {
+    "stdout": "1\n",
+    "status": 0
+  },
+  "functions/stdin": {
+    "stdout": "piped\n",
+    "status": 0
+  },
+  "functions/redirect": {
+    "stdout": "a\nb\n",
+    "status": 0
+  },
+  "functions/nested-call": {
+    "stdout": "a\nb\n",
+    "status": 0
+  },
+  "control/if-elif": {
+    "stdout": "two\n",
+    "status": 0
+  },
+  "control/test-operators": {
+    "stdout": "f\nd\nnoent\nz\nn\neq\nlt\n",
+    "status": 0
+  },
+  "control/double-bracket": {
+    "stdout": "glob\nre\nand\nor\n",
+    "status": 0
+  },
+  "control/while-read": {
+    "stdout": "got a\ngot b\n",
+    "status": 0
+  },
+  "control/while-counter": {
+    "stdout": "0\n1\n2\n",
+    "status": 0
+  },
+  "control/until": {
+    "stdout": "0\n1\n2\n",
+    "status": 0
+  },
+  "control/for-list": {
+    "stdout": "a\nb\nc\n",
+    "status": 0
+  },
+  "control/for-glob": {
+    "stdout": "x1\nx2\n",
+    "status": 0
+  },
+  "control/for-seq": {
+    "stdout": "1\n2\n3\n",
+    "status": 0
+  },
+  "control/for-c-style": {
+    "stdout": "0\n1\n2\n",
+    "status": 0
+  },
+  "control/break-continue": {
+    "stdout": "1\n3\n",
+    "status": 0
+  },
+  "control/break-levels": {
+    "stdout": "1a\n",
+    "status": 0
+  },
+  "control/case": {
+    "stdout": "ab\nc-star\nother\n",
+    "status": 0
+  },
+  "control/case-quoted": {
+    "stdout": "yes\n",
+    "status": 0
+  },
+  "control/and-or": {
+    "stdout": "a\nb\nc\nd\n",
+    "status": 0
+  },
+  "control/negation": {
+    "stdout": "1\n0\n",
+    "status": 0
+  },
+  "control/group": {
+    "stdout": "A\nB\n",
+    "status": 0
+  },
+  "control/group-redirect": {
+    "stdout": "a\nb\n",
+    "status": 0
+  },
+  "control/subshell-vars": {
+    "stdout": "in 2\nout 1\n",
+    "status": 0
+  },
+  "control/subshell-cd": {
+    "stdout": "/tmp/pc/d\n/tmp/pc\n",
+    "status": 0
+  },
+  "control/subshell-exit": {
+    "stdout": "in\nafter 3\n",
+    "status": 0
+  },
+  "control/subshell-nested": {
+    "stdout": "3\n2\n1\n",
+    "status": 0
+  },
+  "control/subshell-func": {
+    "stdout": "inner\nouter\n",
+    "status": 0
+  },
+  "control/subshell-redirect": {
+    "stdout": "a\nb\n",
+    "status": 0
+  },
+  "control/exit-status": {
+    "stdout": "1\n3\n0\n",
+    "status": 0
+  },
+  "control/pipeline": {
+    "stdout": "A\n",
+    "status": 0
+  },
+  "control/pipestatus": {
+    "stdout": "1 0\n0 1 0\n",
+    "status": 0
+  },
+  "control/pipefail": {
+    "stdout": "1\n0\n",
+    "status": 0
+  },
+  "control/pipe-into-loop": {
+    "stdout": "y x\n",
+    "status": 0
+  },
+  "options/errexit": {
+    "stdout": "a\n",
+    "status": 1
+  },
+  "options/errexit-tested": {
+    "stdout": "yes\n",
+    "status": 0
+  },
+  "options/errexit-subshell": {
+    "stdout": "",
+    "status": 1
+  },
+  "options/nounset": {
+    "stdout": "before\n",
+    "status": 1
+  },
+  "options/noglob": {
+    "stdout": "*\na b\n",
+    "status": 0
+  },
+  "options/noclobber": {
+    "stdout": "1\na\nc\n",
+    "status": 0
+  },
+  "options/dollar-dash": {
+    "stdout": "has-e\nno-e\n",
+    "status": 0
+  },
+  "traps/exit": {
+    "stdout": "hi\nbye\n",
+    "status": 0
+  },
+  "traps/exit-subshell": {
+    "stdout": "sub\nhi\nbye\n",
+    "status": 0
+  },
+  "traps/err": {
+    "stdout": "err\nafter\n",
+    "status": 0
+  },
+  "traps/err-not-tested": {
+    "stdout": "done\n",
+    "status": 0
+  },
+  "traps/reset": {
+    "stdout": "done\n",
+    "status": 0
+  },
+  "traps/exit-status": {
+    "stdout": "st=5\n",
+    "status": 5
+  },
+  "traps/signal": {
+    "stdout": "got-usr1\nafter\n",
+    "status": 0
+  },
+  "redirect/out-append": {
+    "stdout": "a\nb\n",
+    "status": 0
+  },
+  "redirect/in": {
+    "stdout": "x\ny\n2\n",
+    "status": 0
+  },
+  "redirect/heredoc": {
+    "stdout": "line v\n3\n",
+    "status": 0
+  },
+  "redirect/heredoc-quoted": {
+    "stdout": "line $x\n",
+    "status": 0
+  },
+  "redirect/heredoc-tabs": {
+    "stdout": "indented\n",
+    "status": 0
+  },
+  "redirect/here-string": {
+    "stdout": "hi there\nx=1\n",
+    "status": 0
+  },
+  "redirect/dup": {
+    "stdout": "out\nerr\n",
+    "status": 0
+  },
+  "redirect/stderr-file": {
+    "stdout": "out\nerr\n",
+    "status": 0
+  },
+  "redirect/devnull": {
+    "stdout": "0\n0\n",
+    "status": 0
+  },
+  "redirect/compound": {
+    "stdout": "1\n2\n",
+    "status": 0
+  },
+  "redirect/while-input": {
+    "stdout": "[a]\n[b]\n",
+    "status": 0
+  },
+  "redirect/clobber-order": {
+    "stdout": "b\n",
+    "status": 0
+  },
+  "read/ifs-split": {
+    "stdout": "x|y:z\n",
+    "status": 0
+  },
+  "read/ifs-empty": {
+    "stdout": "[  a b  ]\n",
+    "status": 0
+  },
+  "read/raw": {
+    "stdout": "a\\b\nab\n",
+    "status": 0
+  },
+  "read/eof-status": {
+    "stdout": "1\n",
+    "status": 0
+  },
+  "read/ifs-star": {
+    "stdout": "a,b,c\na b c\n",
+    "status": 0
+  },
+  "read/ifs-fields": {
+    "stdout": "3\n",
+    "status": 0
+  },
+  "read/array": {
+    "stdout": "3 r\n",
+    "status": 0
+  },
+  "getopts/basic": {
+    "stdout": "a=\nb=val\ni=4\n",
+    "status": 0
+  },
+  "getopts/error": {
+    "stdout": "[?]\n",
+    "status": 0
+  },
+  "builtins/echo-flags": {
+    "stdout": "ab\nx\ty\na\nb\n",
+    "status": 0
+  },
+  "builtins/printf": {
+    "stdout": "a-1\nb-2\n   ab|cd   |\nff 10\n",
+    "status": 0
+  },
+  "builtins/eval": {
+    "stdout": "5\n2\nhi\n",
+    "status": 0
+  },
+  "builtins/source": {
+    "stdout": "in-source arg\nsourced\n",
+    "status": 0
+  },
+  "builtins/type": {
+    "stdout": "echo is a shell builtin\n1\n",
+    "status": 0
+  },
+  "builtins/command-v": {
+    "stdout": "0\n1\n",
+    "status": 0
+  },
+  "builtins/test-bracket": {
+    "stdout": "0\n1\n1\n",
+    "status": 0
+  },
+  "builtins/shift": {
+    "stdout": "c d\nd\n",
+    "status": 0
+  },
+  "builtins/colon": {
+    "stdout": "0\n",
+    "status": 0
+  },
+  "builtins/exit-code": {
+    "stdout": "before\n",
+    "status": 7
+  },
+  "builtins/cd-pwd": {
+    "stdout": "/tmp/pc/a/b\n/tmp/pc/a\n/tmp/pc/a/b\n",
+    "status": 0
+  },
+  "builtins/declare": {
+    "stdout": "1\n1\n",
+    "status": 0
+  },
+  "builtins/wait": {
+    "stdout": "done\n",
+    "status": 0
+  },
+  "builtins/background-status": {
+    "stdout": "3\n",
+    "status": 0
+  },
+  "builtins/test-negations": {
+    "stdout": "yes\nno2\n",
+    "status": 0
+  },
+  "builtins/printf-flags": {
+    "stdout": "[   ab][cd   ][00042][+7][ 7][he][  3.1][ff][0xff][1.234500e+03]\n",
+    "status": 0
+  },
+  "builtins/printf-star": {
+    "stdout": "[   42][42   ]\n",
+    "status": 0
+  },
+  "expansion/positional-slice": {
+    "stdout": "two three one three\n",
+    "status": 0
+  },
+  "expansion/arithmetic-ops": {
+    "stdout": "25 10 2 1 13 4 -6 1 7 7 7 6\n",
+    "status": 0
+  },
+  "expansion/indirect": {
+    "stdout": "val\n",
+    "status": 0
+  },
+  "expansion/array-slice": {
+    "stdout": "q r 4 r s\n",
+    "status": 0
+  },
+  "expansion/trim-array": {
+    "stdout": "a b\n",
+    "status": 0
+  },
+  "control/one-line-function-chain": {
+    "stdout": "9\n16\n",
+    "status": 0
+  },
+  "control/one-line-nested-compound": {
+    "stdout": "other\ntwo\n",
+    "status": 0
+  },
+  "control/one-line-case-in-function": {
+    "stdout": "A\nB\n?\n",
+    "status": 0
+  },
+  "control/until-loop": {
+    "stdout": "0\n1\n2\n",
+    "status": 0
+  },
+  "control/for-c-continue": {
+    "stdout": "0\n2\n3\nend=4\n",
+    "status": 0
+  },
+  "control/for-c-multiline": {
+    "stdout": "1 10\n2 9\n",
+    "status": 0
+  },
+  "builtins/declare-integer": {
+    "stdout": "7\n14\n15\n0\n1+1\n",
+    "status": 0
+  },
+  "builtins/read-delimiter-count": {
+    "stdout": "[ab] 0\n[ab,cd] 0\n[ab,] 0\n[ab,cd;ef] 1\n",
+    "status": 0
+  },
+  "arrays/associative": {
+    "stdout": "1 2 3 7 4\n2\n3 gone\n12\n4\n1\n[]\n",
+    "status": 0
+  },
+  "control/pipeline-compounds": {
+    "stdout": "got a\ngot b\nhi\nend\n2\n3\n2\n1\np\nq\n",
+    "status": 0
+  },
+  "control/pipeline-scope": {
+    "stdout": "n=0\nin=x\nout=unset\n",
+    "status": 0
+  },
+  "control/pipeline-two-compounds": {
+    "stdout": "a\nb\nend\nGOT ONE\nGOT TWO\n3000\n",
+    "status": 0
+  },
+  "control/pipeline-function-stage": {
+    "stdout": "HI\nfrom-g\n",
+    "status": 0
+  },
+  "control/pipeline-status": {
+    "stdout": "st=0\nst=0\n",
+    "status": 0
+  },
+  "control/andor-for": {
+    "stdout": "1\n2\nst=0\n",
+    "status": 0
+  },
+  "control/andor-while-false": {
+    "stdout": "st=0\n",
+    "status": 0
+  },
+  "control/andor-subshell": {
+    "stdout": "sub\nafter\n",
+    "status": 0
+  },
+  "control/andor-group": {
+    "stdout": "grp\ntwo\n",
+    "status": 0
+  },
+  "control/andor-if-tail": {
+    "stdout": "a\nb\n",
+    "status": 0
+  },
+  "control/andor-chain": {
+    "stdout": "fallback\n",
+    "status": 0
+  },
+  "control/andor-done-tail": {
+    "stdout": "1\n2\nok\n",
+    "status": 0
+  },
+  "control/andor-errexit": {
+    "stdout": "handled\nafter\n",
+    "status": 0
+  },
+  "control/andor-multiline": {
+    "stdout": "yes\nand\n",
+    "status": 0
+  },
+  "control/andor-pipe-before": {
+    "stdout": "1\n2\n3\nok\n",
+    "status": 0
+  },
+  "control/andor-pipe-chain": {
+    "stdout": "found\n",
+    "status": 0
+  },
+  "control/andor-pipe-while": {
+    "stdout": "a\nb\nsorted\n",
+    "status": 0
+  },
+  "control/andor-into-pipe-while": {
+    "stdout": "got a\ngot b\n",
+    "status": 0
+  },
+  "control/andor-into-pipe-or": {
+    "stdout": "or x\n",
+    "status": 0
+  },
+  "control/andor-into-pipe-skipped": {
+    "stdout": "st=1\n",
+    "status": 0
+  },
+  "control/andor-into-pipe-chain": {
+    "stdout": "chain y\n",
+    "status": 0
+  },
+  "control/andor-into-pipe-then": {
+    "stdout": "z\ninner\nafter\n",
+    "status": 0
+  },
+  "control/andor-into-pipe-tail-fails": {
+    "stdout": "fell st=1\n",
+    "status": 0
+  },
+  "control/andor-into-pipe-body-if": {
+    "stdout": "if p\n",
+    "status": 0
+  },
+  "control/andor-into-pipe-group": {
+    "stdout": "grp hi\n",
+    "status": 0
+  },
+  "control/andor-into-pipe-for": {
+    "stdout": "2\n1\n",
+    "status": 0
+  },
+  "control/andor-into-pipe-multiline": {
+    "stdout": "multi m\n",
+    "status": 0
+  },
+  "control/pipe-while-then-and": {
+    "stdout": "w\nnext\n",
+    "status": 0
+  },
+  "syntax/closing-word-alone": {
+    "stdout": "",
+    "status": 2
+  },
+  "syntax/closing-word-after-list": {
+    "stdout": "",
+    "status": 2
+  },
+  "syntax/word-after-subshell": {
+    "stdout": "",
+    "status": 2
+  },
+  "syntax/word-after-group": {
+    "stdout": "",
+    "status": 2
+  },
+  "syntax/word-after-done": {
+    "stdout": "",
+    "status": 2
+  },
+  "syntax/reserved-word-as-argument": {
+    "stdout": "fi done }\n1\n",
+    "status": 0
+  },
+  "syntax/fi-after-subshell": {
+    "stdout": "a\nnext\n",
+    "status": 0
+  },
+  "syntax/done-after-subshell": {
+    "stdout": "1\n2\n",
+    "status": 0
+  },
+  "syntax/brace-after-subshell": {
+    "stdout": "a\nnext\n",
+    "status": 0
+  },
+  "syntax/fi-after-group": {
+    "stdout": "a\n",
+    "status": 0
+  },
+  "syntax/function-redirect": {
+    "stdout": "inside\n",
+    "status": 0
+  },
+  "syntax/function-redirect-stderr": {
+    "stdout": "out\n",
+    "status": 0
+  },
+  "syntax/function-keyword-redirect": {
+    "stdout": "kw\nkw\n",
+    "status": 0
+  },
+  "syntax/function-redirect-multiline": {
+    "stdout": "a\nb\n",
+    "status": 0
+  },
+  "syntax/source-runs-lines-before-error": {
+    "stdout": "one\ntwo\nstatus 2\n",
+    "status": 0
+  },
+  "syntax/source-error-on-first-line": {
+    "stdout": "status 2\n",
+    "status": 0
+  },
+  "syntax/source-incomplete": {
+    "stdout": "one\nstatus 2\n",
+    "status": 0
+  },
+  "syntax/eval-runs-lines-before-error": {
+    "stdout": "one\nstatus 2\n",
+    "status": 0
+  },
+  "gaps/read-timeout-expires": {
+    "stdout": "st=142\n",
+    "status": 0
+  },
+  "gaps/read-timeout-data": {
+    "stdout": "hi st=0\n",
+    "status": 0
+  },
+  "gaps/bg-subshell": {
+    "stdout": "bg\ndone\n",
+    "status": 0
+  },
+  "gaps/bg-subshell-sleep": {
+    "stdout": "sub\ndone\n",
+    "status": 0
+  },
+  "gaps/bg-group": {
+    "stdout": "grp\ndone\n",
+    "status": 0
+  },
+  "gaps/andor-group": {
+    "stdout": "a\nb\nc\n",
+    "status": 0
+  },
+  "gaps/andor-if": {
+    "stdout": "y\ne\n",
+    "status": 0
+  },
+  "gaps/andor-for": {
+    "stdout": "1\n2\nend\n",
+    "status": 0
+  },
+  "gaps/andor-while": {
+    "stdout": "w1\nw2\n",
+    "status": 0
+  },
+  "gaps/andor-subshell": {
+    "stdout": "sub\nsub2\n",
+    "status": 0
+  },
+  "gaps/andor-case": {
+    "stdout": "isa\n",
+    "status": 0
+  },
+  "gaps/subshell-in-pipeline": {
+    "stdout": "a\nb\nx\ngot y\n",
+    "status": 0
+  },
+  "gaps/subshell-status": {
+    "stdout": "3\nfailed\n",
+    "status": 0
+  },
+  "gaps/trap-usr1": {
+    "stdout": "usr1\nafter\n",
+    "status": 0
+  },
+  "gaps/trap-term": {
+    "stdout": "term\nafter\n",
+    "status": 0
+  },
+  "gaps/trap-hup": {
+    "stdout": "hup\nafter\n",
+    "status": 0
+  },
+  "gaps/trap-ignore": {
+    "stdout": "survived\n",
+    "status": 0
+  },
+  "gaps/trap-reset": {
+    "stdout": "none\n",
+    "status": 0
+  },
+  "gaps/trap-debug": {
+    "stdout": "dbg\none\ndbg\ntwo\n",
+    "status": 0
+  },
+  "gaps/trap-return": {
+    "stdout": "in\nret\nout\n",
+    "status": 0
+  },
+  "gaps/arith-command": {
+    "stdout": "7\nbig\n1\n8\n",
+    "status": 0
+  },
+  "gaps/arith-for-cmd": {
+    "stdout": "0\n1\n2\n13\n",
+    "status": 0
+  },
+  "gaps/let": {
+    "stdout": "5 10\n1\n",
+    "status": 0
+  },
+  "gaps/local-array": {
+    "stdout": "1 2\n9\n",
+    "status": 0
+  },
+  "gaps/local-assoc": {
+    "stdout": "v\nunset\n",
+    "status": 0
+  },
+  "gaps/mapfile": {
+    "stdout": "3 b\n",
+    "status": 0
+  },
+  "gaps/readarray": {
+    "stdout": "2\n",
+    "status": 0
+  },
+  "gaps/indirect": {
+    "stdout": "val\n0\n",
+    "status": 0
+  },
+  "gaps/printf-v": {
+    "stdout": "00042-ab\n",
+    "status": 0
+  },
+  "gaps/printf-q": {
+    "stdout": "a\\ b\nit\\'s\n",
+    "status": 0
+  },
+  "gaps/case-fallthrough": {
+    "stdout": "1\n2\n",
+    "status": 0
+  },
+  "gaps/case-continue": {
+    "stdout": "1\n2\n",
+    "status": 0
+  },
+  "gaps/test-v": {
+    "stdout": "set\nunset\n",
+    "status": 0
+  },
+  "gaps/rematch": {
+    "stdout": "abc123 abc 123\n",
+    "status": 0
+  },
+  "gaps/declare-p": {
+    "stdout": "declare -- x=\"5\"\ndeclare -a a=([0]=\"1\" [1]=\"2\")\n",
+    "status": 0
+  },
+  "gaps/funcname": {
+    "stdout": "f\ng f\n",
+    "status": 0
+  },
+  "gaps/last-arg": {
+    "stdout": "a b c\nc\n",
+    "status": 0
+  },
+  "gaps/heredoc-dash": {
+    "stdout": "tabbed\n",
+    "status": 0
+  },
+  "gaps/herestring": {
+    "stdout": "y x\n",
+    "status": 0
+  },
+  "gaps/wait-n": {
+    "stdout": "first\n",
+    "status": 0
+  },
+  "gaps/nameref": {
+    "stdout": "2\n",
+    "status": 0
+  },
+  "gaps/exec-redirect-bg": {
+    "stdout": "",
+    "status": 0
+  },
+  "gaps/cmd-subst-trailing": {
+    "stdout": "[a]\n",
+    "status": 0
+  },
+  "gaps/errexit-subshell": {
+    "stdout": "no\ndone\n",
+    "status": 0
+  },
+  "gaps/time-keyword": {
+    "stdout": "0\n",
+    "status": 0
+  },
+  "gaps/shopt": {
+    "stdout": "\ndone\n",
+    "status": 0
+  },
+  "gaps/brace-seq-step": {
+    "stdout": "1 4 7 10 a c e 05 06 07 08\n",
+    "status": 0
+  },
+  "gaps/pipestatus-subshell": {
+    "stdout": "2\n",
+    "status": 0
+  },
+  "gaps/arith-ternary-comma": {
+    "stdout": "2 3\n",
+    "status": 0
+  },
+  "gaps/string-ops-more": {
+    "stdout": "HELLO 'hello' hlo\n",
+    "status": 0
+  },
+  "gaps/dollar-quote": {
+    "stdout": "a\tb A\n",
+    "status": 0
+  },
+  "gaps/glob-classes": {
+    "stdout": "g1 g2\ng2 gx\n",
+    "status": 0
+  },
+  "gaps/shopt-nullglob-for": {
+    "stdout": "done\n",
+    "status": 0
+  },
+  "gaps/shopt-failglob": {
+    "stdout": "after 1\n",
+    "status": 0
+  },
+  "gaps/shopt-extglob-case": {
+    "stdout": "ok\nnotmd\nmd\ngrouped\n",
+    "status": 0
+  },
+  "gaps/shopt-nocasematch": {
+    "stdout": "ci\nsame\n",
+    "status": 0
+  },
+  "gaps/shopt-query": {
+    "stdout": "on\nnullglob            \toff\nst=1\nshopt -u nullglob\n",
+    "status": 1
+  },
+  "gaps/shopt-invalid": {
+    "stdout": "1\n",
+    "status": 0
+  },
+  "gaps/shopt-dotglob": {
+    "stdout": ".h v\nv\n",
+    "status": 0
+  },
+  "gaps/shopt-nocaseglob": {
+    "stdout": "Aa\nbb\n",
+    "status": 0
+  },
+  "gaps/shopt-extglob-files": {
+    "stdout": "a.txt b.txt\na.txt c.md\n",
+    "status": 0
+  },
+  "gaps/globstar": {
+    "stdout": "d/e/y.txt d/x.txt top.txt\n",
+    "status": 0
+  },
+  "gaps/glob-multi-segment": {
+    "stdout": "d/e/y.txt d/x.txt d/e\n",
+    "status": 0
+  },
+  "gaps/glob-brackets": {
+    "stdout": "f1 f2 fa fa f2 fa\n",
+    "status": 0
+  },
+  "gaps/mapfile-options": {
+    "stdout": "b c 2\n",
+    "status": 0
+  },
+  "gaps/mapfile-keeps-newline": {
+    "stdout": "[a\n][b\n]\n",
+    "status": 0
+  },
+  "gaps/mapfile-default-name": {
+    "stdout": "y\n",
+    "status": 0
+  },
+  "gaps/let-status": {
+    "stdout": "1\n0 5\n0\n",
+    "status": 0
+  },
+  "gaps/arith-in-if": {
+    "stdout": "gt\n3\n2\n1\n",
+    "status": 0
+  },
+  "gaps/arith-chain": {
+    "stdout": "a\nd\n",
+    "status": 0
+  },
+  "gaps/arith-assign-cmd": {
+    "stdout": "2 6\n3\n",
+    "status": 0
+  },
+  "gaps/last-arg-builtin": {
+    "stdout": "two\n/\n",
+    "status": 0
+  },
+  "gaps/funcname-nested": {
+    "stdout": "c b a main\n4\nnone\n",
+    "status": 0
+  },
+  "gaps/case-fall-chain": {
+    "stdout": "1\n2\n3\n",
+    "status": 0
+  },
+  "gaps/case-test-all": {
+    "stdout": "A\nB\nC\n",
+    "status": 0
+  },
+  "gaps/nameref-local": {
+    "stdout": "changed\n",
+    "status": 0
+  },
+  "gaps/nameref-array": {
+    "stdout": "2 3\n1 X 3\n",
+    "status": 0
+  },
+  "gaps/nameref-unset": {
+    "stdout": "gone 1\n",
+    "status": 0
+  },
+  "gaps/printf-v-multi": {
+    "stdout": "1-2 [ 7]\n",
+    "status": 0
+  },
+  "gaps/printf-q-control": {
+    "stdout": "''\na\\$b\n$'tab\\tx'\n",
+    "status": 0
+  },
+  "gaps/transform-ops": {
+    "stdout": "HELLO WORLD hello world Hello world 'hello world'\na b\n",
+    "status": 0
+  },
+  "gaps/ansi-c-escapes": {
+    "stdout": "one\ntwo ABC q's tab\there\n",
+    "status": 0
+  },
+  "gaps/trap-return-nested": {
+    "stdout": "in-f\nret-f\nin-g\nret-f\n",
+    "status": 0
+  },
+  "gaps/debug-trap-line": {
+    "stdout": "D\na\nD\nD\nb\n",
+    "status": 0
+  },
+  "gaps/exec-redirect-twice": {
+    "stdout": "",
+    "status": 0
+  },
+  "gaps/function-global-assign": {
+    "stdout": "1 2\n[1] [] [3]\n",
+    "status": 0
+  },
+  "gaps/function-modify-global": {
+    "stdout": "7\n",
+    "status": 0
+  },
+  "gaps/function-array-global": {
+    "stdout": "1 2 3\n",
+    "status": 0
+  },
+  "gaps/background-pipeline-compound-stage": {
+    "stdout": "bg\ndone\n",
+    "status": 0
+  },
+  "gaps/background-pipeline-compound-last": {
+    "stdout": "got x\ndone\n",
+    "status": 0
+  },
+  "gaps/background-pipeline-subshell-scope": {
+    "stdout": "in2\nout1\n",
+    "status": 0
+  },
+  "signals/trap-winch": {
+    "stdout": "winch\nafter\n",
+    "status": 0
+  },
+  "signals/trap-cont": {
+    "stdout": "cont\nafter\n",
+    "status": 0
+  },
+  "signals/trap-tstp": {
+    "stdout": "tstp\nafter\n",
+    "status": 0
+  },
+  "signals/trap-by-number": {
+    "stdout": "n\nafter\n",
+    "status": 0
+  },
+  "signals/trap-sig-prefix": {
+    "stdout": "p\nafter\n",
+    "status": 0
+  },
+  "signals/trap-ignore-winch": {
+    "stdout": "survived\n",
+    "status": 0
+  },
+  "signals/trap-invalid": {
+    "stdout": "st=1\n",
+    "status": 0
+  },
+  "signals/trap-invalid-number": {
+    "stdout": "st=1\n",
+    "status": 0
+  },
+  "bashvars/identity": {
+    "stdout": "5 5 3 linux-gnu x86_64 x86_64-pc-linux-gnu\n",
+    "status": 0
+  },
+  "bashvars/identity-assignable": {
+    "stdout": "custom\n[gone]\n",
+    "status": 0
+  },
+  "bashvars/not-exported": {
+    "stdout": "0\n0\n",
+    "status": 1
+  },
+  "bashvars/groups": {
+    "stdout": "yes\n",
+    "status": 0
+  },
+  "bashvars/funcname-sources": {
+    "stdout": "2 f main\n",
+    "status": 0
+  },
+  "bashvars/caller": {
+    "stdout": "0\n0 NULL\n0\n",
+    "status": 0
+  },
+  "bashvars/source-frames": {
+    "stdout": "in inc.sh 2\nafter 1\n",
+    "status": 0
+  },
+  "bashvars/main-guard": {
+    "stdout": "sourced\nmain\n",
+    "status": 0
+  },
+  "bashvars/function-defined-in-sourced": {
+    "stdout": "def.sh g\n",
+    "status": 0
+  },
+  "bashvars/trim-longest": {
+    "stdout": "a.b a b.c c\n",
+    "status": 0
+  },
+  "dirstack/basic": {
+    "stdout": "b\na\npc\na\npc\nst=1\n",
+    "status": 0
+  },
+  "dirstack/dirs-forms": {
+    "stdout": " 0  /b\n 1  /a\n 2  /pc\na\npc\nst=1\n",
+    "status": 0
+  },
+  "dirstack/rotate": {
+    "stdout": "pc\nb\n3\n",
+    "status": 0
+  },
+  "dirstack/no-cd": {
+    "stdout": "pc\n2\n1\n",
+    "status": 0
+  },
+  "dirstack/clear": {
+    "stdout": "1\nst=1\n",
+    "status": 0
+  },
+  "dirstack/failure": {
+    "stdout": "st=1\n1\n",
+    "status": 0
+  },
+  "dirstack/subshell": {
+    "stdout": "2\n1\n",
+    "status": 0
+  },
+  "builtin/hash-empty": {
+    "stdout": "hash: hash table empty\nst=0\n",
+    "status": 0
+  },
+  "builtin/hash-found": {
+    "stdout": "st=0\nst=1\nst=0\n",
+    "status": 0
+  },
+  "builtin/hash-type": {
+    "stdout": "ls\nst=1\n",
+    "status": 0
+  },
+  "select/basic": {
+    "stdout": "got b 2\nst=0\n",
+    "status": 0
+  },
+  "select/invalid-and-eof": {
+    "stdout": "[][9]\n[][foo]\n[c][3]\n\nst=1\n",
+    "status": 0
+  },
+  "select/empty-redraws": {
+    "stdout": "5\n",
+    "status": 0
+  },
+  "select/menu-columns": {
+    "stdout": "1) alpha      3) gamma~   5) epsilon   7) eta~     9) iota\n2) beta~      4) delta~   6) zeta      8) theta    10) kappa\n#? ",
+    "status": 0
+  },
+  "select/menu-single": {
+    "stdout": "1) a\n2) b\n3) c\n#? ",
+    "status": 0
+  },
+  "select/ps3": {
+    "stdout": "pick: ",
+    "status": 0
+  },
+  "select/positional": {
+    "stdout": "r\n",
+    "status": 0
+  },
+  "select/body-status": {
+    "stdout": "st=0\n",
+    "status": 0
+  },
+  "select/columns-var": {
+    "stdout": "1) aaaaaaaa    4) dddddddd\n2) bbbbbbbbb   5) eeeeee\n3) cccccccccc\n",
+    "status": 0
+  },
+  "compgen/wordlist": {
+    "stdout": "apple\navocado\nst=0\nst=1\n",
+    "status": 0
+  },
+  "compgen/affixes": {
+    "stdout": "<apple>\n",
+    "status": 0
+  },
+  "compgen/filter": {
+    "stdout": "y\nz\n---\nx\n",
+    "status": 0
+  },
+  "compgen/wordlist-expands": {
+    "stdout": "two\nthree\n",
+    "status": 0
+  },
+  "compgen/functions-aliases-vars": {
+    "stdout": "fa\nfb\naa\nZZ_ONE\nZZ_TWO\n",
+    "status": 0
+  },
+  "compgen/keyword-builtin": {
+    "stdout": "while\necho\ncd\n",
+    "status": 0
+  },
+  "compgen/files": {
+    "stdout": "f1\nf2\nd1\nd2\n",
+    "status": 1
+  },
+  "compgen/signals-shopt": {
+    "stdout": "SIGHUP\nnullglob\nnoglob\n",
+    "status": 0
+  },
+  "compgen/invalid": {
+    "stdout": "st=2\nst=2\n",
+    "status": 0
+  },
+  "complete/print": {
+    "stdout": "complete -o nospace -W 'a b' foo\ncomplete -F _x -D\nst=1\n",
+    "status": 0
+  },
+  "complete/actions-order": {
+    "stdout": "complete -o default -o filenames -d -u -v bar\n",
+    "status": 0
+  },
+  "complete/usage": {
+    "stdout": "st=2\n",
+    "status": 0
+  },
+  "complete/compopt-outside": {
+    "stdout": "st=1\n",
+    "status": 0
+  }
+}

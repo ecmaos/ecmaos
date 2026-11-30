@@ -1,0 +1,66 @@
+name: Deploy to Cloudflare
+
+# Builds the kernel site and publishes it as Workers static assets (hosting/cloudflare).
+# Needs two secrets in the "production" environment: CLOUDFLARE_API_TOKEN (Workers Scripts: Edit, this Worker only) and CLOUDFLARE_ACCOUNT_ID.
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+
+# Nothing here writes to the repository
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-cloudflare
+  cancel-in-progress: false
+
+env:
+  TURBO_TELEMETRY_DISABLED: '1'
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    # The environment holds the Cloudflare secrets and its protection rules (required reviewers, tags only) gate this job
+    environment: production
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6
+
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+
+      - run: pnpm install --frozen-lockfile
+
+      # The template is a development setup: it auto-logs in as root and points OpenTelemetry at localhost:4318,
+      # which would turn tracing on in every visitor's browser. Production keeps the template's other settings.
+      # The copyleft build downloads every pinned upstream tarball (sha256-checked), and GNU's mirror is sometimes unreachable
+      - name: Upstream source cache
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6
+        with:
+          path: core/utils-copyleft/sources
+          key: copyleft-sources-${{ hashFiles('core/utils-copyleft/programs/manifest.json') }}
+          restore-keys: copyleft-sources-
+
+      - name: Seed kernel .env from template (without auto-login or telemetry)
+        run: grep -vE '^(ECMAOS_AUTOLOGIN_(USERNAME|PASSWORD)|ECMAOS_OPENTELEMETRY_ENDPOINT)=' core/kernel/.env.template > core/kernel/.env
+
+      - name: Build
+        run: pnpm build --filter @ecmaos/kernel
+
+      - name: Hosting configs
+        run: node hosting/check.mjs
+
+      - name: Install cf
+        working-directory: hosting/cloudflare
+        run: npm ci
+
+      - name: Deploy
+        working-directory: hosting/cloudflare
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: npm run deploy

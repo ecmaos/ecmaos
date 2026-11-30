@@ -2,7 +2,9 @@
  * User management types and interfaces
  */
 
-import type { Kernel } from './kernel.ts'
+import type { Credentials } from '@zenfs/core'
+import type { KernelContext } from './kernel.ts'
+import type { Filesystem } from './filesystem.ts'
 
 /** User ID type */
 export type UID = number
@@ -14,8 +16,35 @@ export type GID = number
  * Options for configuring user management
  */
 export interface UsersOptions {
-  /** Reference to kernel instance */
-  kernel: Kernel
+  /** The cross-cutting kernel primitives (log and i18n are what Users uses) */
+  context: KernelContext
+  /** The filesystem, for reading/writing /etc/passwd, /etc/shadow, and passkey files */
+  filesystem: Filesystem
+  /**
+   * A thunk for the currently active shell's credentials, used only by `password()`. A thunk
+   * rather than a direct reference because `Shell` may not exist yet when `Users` is constructed
+   * - resolved lazily, at call time, well after boot.
+   */
+  getShellCredentials: () => Credentials
+}
+
+/**
+ * Password aging fields of a user's `/etc/shadow` line. The two dates are days since 1970-01-01; a field that is not
+ * set is left out.
+ */
+export interface Aging {
+  /** Day the password was last changed */
+  lastChange?: number
+  /** Fewest days between password changes */
+  min?: number
+  /** Most days a password stays valid (99999 is never) */
+  max?: number
+  /** Days of warning before it expires */
+  warn?: number
+  /** Days after a password expires before the account is disabled */
+  inactive?: number
+  /** Day the account expires */
+  expire?: number
 }
 
 /**
@@ -32,17 +61,12 @@ export interface User {
   username: string
   /** Shell path */
   shell: string
-  /** Password hash */
+  /** The password field of `/etc/shadow`: a hash, `!` before one when locked, `*` when no password can log in */
   password: string
   /** User ID */
   uid: number
-  /** Optional keypair for authentication */
-  keypair?: {
-    /** Private key (may be encrypted) */
-    privateKey?: JsonWebKey | string
-    /** Public key */
-    publicKey: JsonWebKey
-  }
+  /** Password aging, as `/etc/shadow` keeps it (`chage` sets it) */
+  aging?: Aging
 }
 
 /**

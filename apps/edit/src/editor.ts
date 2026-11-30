@@ -1,12 +1,11 @@
 import ansi from 'ansi-escape-sequences'
-import type { Shell, Terminal } from '@ecmaos/types'
 import { loadFile } from './file-ops.js'
 import { renderScreen, resetRenderer } from './renderer.js'
 import { handleNormalMode } from './modes/normal.js'
 import { handleInsertMode } from './modes/insert.js'
 import { handleReplaceMode } from './modes/replace.js'
 import { handleCommandMode } from './modes/command.js'
-import type { EditorState } from './types.js'
+import type { EditorState, KeyEvent, Shell, Terminal } from './types.js'
 
 export class Editor {
   private state: EditorState
@@ -61,7 +60,7 @@ export class Editor {
             this.state.mode = 'normal'
           }
         } else {
-          const { domEvent } = await new Promise<{ domEvent: globalThis.KeyboardEvent }>(resolve => this.terminal.onKey(resolve))
+          const { domEvent } = await new Promise<{ domEvent: KeyEvent }>(resolve => this.terminal.onKey(resolve))
           
           if (this.state.mode === 'normal') {
             const shouldEnterCommandMode = await handleNormalMode(domEvent, this.state, this.terminal)

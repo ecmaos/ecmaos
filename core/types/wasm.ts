@@ -2,7 +2,7 @@
  * WebAssembly management types and interfaces
  */
 
-import type { Kernel, Shell } from './index.ts'
+import type { Kernel } from './index.ts'
 
 /**
  * Options for configuring WebAssembly management
@@ -13,25 +13,18 @@ export interface WasmOptions {
 }
 
 /**
- * Stream options for WASI component loading
+ * What the kernel prepares for the worker that will run a program (sent ahead of its `init`): a core module compiled
+ * and the limits of the memory it imports, or a Preview 2 component transpiled by jco.
  */
-export interface WasiStreamOptions {
-  /** Standard input stream */
-  stdin: ReadableStream<Uint8Array>
-  /** Standard output stream */
-  stdout: WritableStream<Uint8Array>
-  /** Standard error stream */
-  stderr: WritableStream<Uint8Array>
-}
-
-/**
- * Result of loading a WASI component
- */
-export interface WasiComponentResult {
-  /** WebAssembly instance */
-  instance: WebAssembly.Instance
-  /** Promise that resolves to the exit code */
-  exitCode: Promise<number>
+export interface WasmProgram {
+  /** A core module, compiled */
+  module?: WebAssembly.Module
+  /** A component as jco generated it: the JavaScript that joins its core modules, and those modules by name */
+  component?: { js: string, modules: Record<string, WebAssembly.Module>, exports: string[], imports: string[] }
+  /** The limits of the memory a WALI module imports, in pages */
+  limits?: { initial: number, maximum: number }
+  /** The file it was prepared from (inode, size, mtime): a worker whose program is another file reads that one */
+  id?: string
 }
 
 /**
@@ -39,32 +32,20 @@ export interface WasiComponentResult {
  */
 export interface Wasm {
   /**
-   * Load an emscripten JS file compiled using -sSINGLE_FILE
-   * @param path - Path to the emscripten JS file
+   * Whether a program runs as a worker-hosted Process under `/bin/wali`: any core module (WALI, wasip1, emcc, or one with
+   * no WASI imports at all) and any Preview 2 component.
    */
-  loadEmscripten(path: string): Promise<void>
+  canRunInWorker(wasmBytes: Uint8Array): Promise<boolean>
 
   /**
-   * Load a WebAssembly module
-   * @param path - Path to the WebAssembly module
+   * `canRunInWorker`, and what the worker would otherwise work out for itself: a core module compiled with the limits of
+   * the memory it imports (WALI), or a component transpiled.
    */
-  loadWasm(path: string): Promise<{ module: WebAssembly.Module; instance: WebAssembly.Instance }>
+  inspectForWorker(wasmBytes: Uint8Array): Promise<{ inWorker: boolean, wali?: WasmProgram }>
 
   /**
-   * Detect if a WASM module requires WASI bindings
-   * @param wasmBytes - The WASM module bytes
-   * @returns True if WASI is required, false otherwise
+   * Transpiles a Preview 2 component with jco, which is too large for the worker's bundle: the worker is sent the
+   * generated JavaScript and the compiled core modules.
    */
-  detectWasiRequirements(wasmBytes: Uint8Array): Promise<boolean>
-
-  /**
-   * Load a WASI component with stream integration
-   * @param path - Path to the WASM file
-   * @param streams - Stream options for stdin/stdout/stderr
-   * @param args - Command line arguments
-   * @param shell - Optional shell instance to use for environment variables
-   * @param pid - Optional process ID for the WASM execution context
-   * @returns The WASM instance and exit code promise
-   */
-  loadWasiComponent(path: string, streams: WasiStreamOptions, args?: string[], shell?: Shell, pid?: number): Promise<WasiComponentResult>
+  prepareComponent(wasmBytes: Uint8Array): Promise<WasmProgram>
 }

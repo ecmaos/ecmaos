@@ -1,0 +1,6 @@
+{
+  "budget": 0,
+  "recorded": "2026-09-11",
+  "measuredAfter": "pnpm build",
+  "note": "The typecheck budget is 0: the dual @zenfs/core copies are gone (single workspace lockfile, aligned core/utils) and third-party vim-wasm sources are excluded from the typecheck program. Ratchet: this number may fall, never rise. See CONTRIBUTING.md."
+}

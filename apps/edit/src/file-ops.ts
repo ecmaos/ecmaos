@@ -1,5 +1,5 @@
-import path from 'path'
-import type { Shell } from '@ecmaos/types'
+import path from 'node:path'
+import type { Shell } from './types.js'
 
 export async function loadFile(shell: Shell, filePath: string): Promise<string[]> {
   const fullPath = path.resolve(shell.cwd, filePath)

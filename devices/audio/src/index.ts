@@ -1,13 +1,19 @@
-import type { DeviceDriver, Device } from '@zenfs/core'
-import type { Kernel, KernelDeviceCLIOptions, KernelDeviceData, Shell } from '@ecmaos/types'
+import { Class } from '@zenfs/linux'
+import { withErrno } from 'kerium'
+import { sessionOperations } from '@ecmaos-devices/session'
+import type { DeviceSession } from '@ecmaos-devices/session'
+import type { Kernel, KernelCharDevice, KernelContext, KernelDeviceCLIOptions, Shell } from '@ecmaos/types'
 
-interface AudioDeviceData extends KernelDeviceData {
-  context?: AudioContext
-  sourceNode?: AudioBufferSourceNode
-  stream?: MediaStream
-  recorder?: MediaRecorder
-  latestAudioData?: Uint8Array
-}
+import { ControlStream, controlRequest } from './alsa/control.js'
+import { PcmStream, pcmRequest } from './alsa/pcm.js'
+import { openMicrophoneSession, openPlayerSession, openSpeakerSession } from './session.js'
+import type { AudioEnvironment } from './session.js'
+
+export { openMicrophoneSession, openPlayerSession, openSpeakerSession, toPcm16, fromPcm16 } from './session.js'
+export type { AudioEnvironment, AudioSessionOptions, PlayerOptions } from './session.js'
+export { ControlStream, PcmStream, PcmState, controlRequest, pcmRequest, frameBytesRequest, pcmInfoBytes, toFloats, fromFloats } from './alsa/index.js'
+export { mixer } from './alsa/mixer.js'
+export * as hw from './alsa/hw.js'
 
 export const pkg = {
   name: 'audio',
@@ -147,95 +153,59 @@ async function test(kernel: Kernel, shell: Shell) {
   return 0
 }
 
-export async function getDrivers(kernel: Kernel): Promise<DeviceDriver<AudioDeviceData>[]> {
-  const drivers: DeviceDriver<AudioDeviceData>[] = []
+/** `/sys/class/audio` */
+const audio_class = new Class('audio')
 
-  drivers.push({
-    name: 'audio',
-    init: () => ({
-      major: 14,
-      minor: 4,
-      data: { 
-        version: pkg.version,
-        kernel: kernel.id,
-        context: new AudioContext()
-      } 
-    }),
-    read: (file: Device<AudioDeviceData>, buffer: ArrayBufferView, offset: number, length: number) => {
-      const deviceData = file.data
-      if (!deviceData.context) return 0
+const O_NONBLOCK = 0o4000
 
-      try {
-        if (!navigator.mediaDevices?.getUserMedia) {
-          return 0
-        }
+/** `/sys/class/sound` */
+const sound_class = new Class('sound')
 
-        if (!deviceData.stream || !deviceData.recorder) {
-          navigator.mediaDevices.getUserMedia({ 
-            audio: {
-              echoCancellation: false,
-              noiseSuppression: false,
-              autoGainControl: false
-            }
-          }).then(stream => {
-            deviceData.stream = stream
-            deviceData.recorder = new MediaRecorder(stream)
-            
-            deviceData.recorder.ondataavailable = (event) => {
-              event.data.arrayBuffer().then(buffer => {
-                deviceData.latestAudioData = new Uint8Array(buffer)
-              })
-            }
-            
-            deviceData.recorder.start(100)
-          }).catch(err => {
-            console.error('Failed to initialize audio input:', err)
-          })
-          return 0
-        }
-
-        if (!deviceData.latestAudioData) return 0
-
-        const view = new Uint8Array(buffer.buffer)
-        const bytesToCopy = Math.min(length, deviceData.latestAudioData.length)
-        view.set(deviceData.latestAudioData.subarray(0, bytesToCopy), offset)
-
-        return bytesToCopy
-      } catch (error) {
-        console.error('Audio input error:', error)
-        return 0
-      }
-    },
-    write: (file: Device<AudioDeviceData>, buffer: Uint8Array, offset: number) => {
-      const deviceData = file.data
-      if (!deviceData.context) return 0
-
-      try {
-        const tempBuffer = buffer.slice(offset)
-        const audioData = new ArrayBuffer(tempBuffer.length)
-        new Uint8Array(audioData).set(tempBuffer)
-        
-        deviceData.context.decodeAudioData(audioData, 
-          (audioBuffer) => {
-            if (!deviceData.context) return 0
-            const sourceNode = deviceData.context.createBufferSource()
-            sourceNode.buffer = audioBuffer
-            sourceNode.connect(deviceData.context.destination)
-            
-            deviceData.sourceNode = sourceNode
-            sourceNode.start()
-          },
-          (error) => {
-            console.error('Audio decoding error:', error)
-          }
-        )
-        return audioData.byteLength
-      } catch (error) {
-        console.error('Audio playback error:', error)
-        return 0
-      }
-    }
+/**
+ * The card as ALSA has it: `/dev/snd/controlC0` (minor 0), `pcmC0D0p` (16, the speakers) and `pcmC0D0c` (24, the microphone), major
+ * 116. Samples move by ioctl (`WRITEI_FRAMES`, `READI_FRAMES`), so a node cannot be read or written as a file. A PCM node is
+ * used by one descriptor at a time, as a card with one subdevice is: a request on another descriptor while one holds the stream
+ * fails with `EBUSY`.
+ */
+export function alsaDrivers(environment?: AudioEnvironment, onError?: (error: Error) => void): KernelCharDevice[] {
+  const browser = environment ?? { createContext: (rate?: number) => new AudioContext(rate === undefined ? {} : { sampleRate: rate }), getUserMedia: (constraints: MediaStreamConstraints) => navigator.mediaDevices.getUserMedia(constraints) } as AudioEnvironment
+  const pcm = (direction: 'playback' | 'capture', minor: number) => {
+    const node = sessionOperations({
+      open: async () => new PcmStream({ direction, environment: browser, minor, onError }) as unknown as DeviceSession,
+      ioctl: { accepts: pcmRequest, run: (session, request, arg, _minor, flags, file) => (session as unknown as PcmStream).ioctl(request, arg, (flags & O_NONBLOCK) !== 0, file) },
+      poll: session => (session as unknown as PcmStream).poll(),
+      pollQueue: session => (session as unknown as PcmStream).queue,
+      onError
+    })
+    // the data moves by ioctl, so the file's own read and write are refused (which also keeps it from being mapped, as a device is mapped by reading it)
+    return Object.assign(node, { read: () => { throw withErrno('ENODEV') }, write: () => { throw withErrno('EBADF') } })
+  }
+  const control = sessionOperations({
+    open: async () => new ControlStream() as unknown as DeviceSession,
+    ioctl: { accepts: controlRequest, run: (session, request, arg) => (session as unknown as ControlStream).ioctl(request, arg) },
+    poll: () => 0,
+    onError
   })
+  Object.assign(control, { read: () => { throw withErrno('EAGAIN') }, write: () => { throw withErrno('EBADF') } })
+  return [
+    { name: 'snd!controlC0', major: 116, minor: 0, class: sound_class, ops: control },
+    { name: 'snd!pcmC0D0p', major: 116, minor: 16, class: sound_class, ops: pcm('playback', 16) },
+    { name: 'snd!pcmC0D0c', major: 116, minor: 24, class: sound_class, ops: pcm('capture', 24) }
+  ]
+}
 
-  return drivers
+// Linux's sound majors: 14 minor 3 is /dev/dsp (mono, 16000 Hz), 19 is /dev/dsp1 (stereo, 48000 Hz; what SDL plays to), 4 is /dev/audio, 5 is /dev/dspin (the microphone, as this system names it).
+// Each node has its own operations, so no minor number decides what a node is.
+export async function getDrivers(ctx: KernelContext): Promise<KernelCharDevice[]> {
+  const player = sessionOperations({ open: async () => await openPlayerSession({ onError: error => ctx.log.error(`audio: cannot play the file: ${error.message}`) }) })
+  const speakers = sessionOperations({ open: async () => await openSpeakerSession(), onError: error => ctx.log.warn(`dsp: ${error.message}`) })
+  const speakers48 = sessionOperations({ open: async () => await openSpeakerSession({ rate: 48000, channels: 2 }), onError: error => ctx.log.warn(`dsp1: ${error.message}`) })
+  const microphone = sessionOperations({ open: async () => await openMicrophoneSession(), onError: error => ctx.log.warn(`dspin: ${error.message}`) })
+  return [
+    { name: 'audio', major: 14, minor: 4, class: audio_class, ops: player },
+    { name: 'dsp', major: 14, minor: 3, class: audio_class, ops: speakers },
+    { name: 'dsp1', major: 14, minor: 19, class: audio_class, ops: speakers48 },
+    { name: 'dspin', major: 14, minor: 5, class: audio_class, ops: microphone },
+    ...alsaDrivers(undefined, error => ctx.log.warn(`alsa: ${error.message}`))
+  ]
 }

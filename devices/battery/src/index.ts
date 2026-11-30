@@ -16,8 +16,13 @@ declare global {
 }
 
 import ansi from 'ansi-escape-sequences'
-import type { DeviceDriver, Device } from '@zenfs/core'
-import type { Kernel, KernelDeviceCLIOptions, KernelDeviceData } from '@ecmaos/types'
+import { Class } from '@zenfs/linux'
+import type { KernelCharDevice, KernelContext, KernelDeviceCLIOptions } from '@ecmaos/types'
+import { sessionOperations, firstReading } from '@ecmaos-devices/session'
+import { openBatterySession } from './session.js'
+
+export { openBatterySession, batteryRecord } from './session.js'
+export type { BatteryLike } from './session.js'
 
 export const pkg = {
   name: 'battery',
@@ -51,7 +56,7 @@ Commands:
   }
 
   const battery = await navigator.getBattery()
-  
+
   try {
     switch(args[0]) {
       case 'status':
@@ -86,33 +91,17 @@ Commands:
   }
 }
 
-export async function getDrivers(kernel: Kernel): Promise<DeviceDriver<KernelDeviceData>[]> {
-  const drivers: DeviceDriver<KernelDeviceData>[] = []
+/** `/sys/class/battery` */
+const battery_class = new Class('battery')
 
-  if ('getBattery' in navigator) {
-    const battery = await navigator.getBattery()
-
-    drivers.push({
-      name: 'battery',
-      init: () => ({
-        major: 10,
-        minor: 100,
-        data: {
-          kernelId: kernel.id,
-          charging: battery.charging,
-          chargingTime: battery.chargingTime,
-          dischargingTime: battery.dischargingTime,
-          level: battery.level
-        }
-      }),
-      read: (_: Device<KernelDeviceData>, buffer: ArrayBufferView) => {
-        const view = new Uint8Array(buffer.buffer, 0, 4)
-        view.set([Math.round(battery.level * 100), Number(battery.charging), battery.chargingTime, battery.dischargingTime])
-        return 4
-      },
-      write: () => 0
-    })
-  }
-
-  return drivers
+// A read gives the 18-byte record as it is when the node is opened, and then the end of the file
+export async function getDrivers(ctx: KernelContext): Promise<KernelCharDevice[]> {
+  if (typeof navigator === 'undefined' || !('getBattery' in navigator)) return []
+  return [{
+    name: 'battery',
+    major: 10,
+    minor: 100,
+    class: battery_class,
+    ops: sessionOperations({ open: async () => firstReading(await openBatterySession()), idleMs: 250, onError: error => ctx.log.warn(`battery: ${error.message}`) })
+  }]
 }

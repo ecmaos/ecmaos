@@ -1,6 +1,5 @@
 import ansi from 'ansi-escape-sequences'
-import type { Terminal } from '@ecmaos/types'
-import type { EditorState } from './types.js'
+import type { EditorState, Terminal } from './types.js'
 
 let lastStartLine = -1
 let lastVisibleLines: string[] = []

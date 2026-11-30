@@ -1,8 +1,15 @@
 {
   "name": "@ecmaos-apps/webamp",
-  "version": "0.2.2",
+  "version": "0.3.0",
   "description": "Winamp for the web",
+  "license": "MIT OR Apache-2.0",
   "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ecmaos/ecmaos.git",
+    "directory": "apps/webamp"
+  },
+  "homepage": "https://ecmaos.sh",
   "bin": {
     "webamp": "dist/index.js",
     "winamp": "dist/index.js"
@@ -14,13 +21,14 @@
     }
   },
   "files": [
-    "dist"
+    "dist",
+    "share"
   ],
   "publishConfig": {
     "access": "public"
   },
   "scripts": {
-    "build": "tsc && esbuild src/index.ts --bundle --sourcemap --platform=neutral --format=esm --outfile=dist/index.js --banner:js=#!ecmaos:bin:app:webamp",
+    "build": "tsc && esbuild src/index.ts --bundle --sourcemap --platform=neutral --format=esm --outfile=dist/index.js --banner:js=#!/bin/app",
     "dev": "tsc --watch",
     "publish:dev": "npm run build && npm publish --registry=http://localhost:4873",
     "republish:dev": "npm run unpublish:dev && npm run publish:dev",
@@ -29,8 +37,16 @@
   "devDependencies": {
     "@ecmaos/config-typescript": "workspace:^",
     "@ecmaos/types": "workspace:^",
-    "esbuild": "^0.27.2",
-    "typescript": "^5.6.3",
-    "webamp": "0.0.0-next-b06490d"
+    "esbuild": "^0.28.2",
+    "typescript": "^7.0.2",
+    "webamp": "2.3.1"
+  },
+  "ecmaos": {
+    "app": {
+      "title": "Webamp",
+      "width": 275,
+      "height": 348,
+      "frameless": true
+    }
   }
 }

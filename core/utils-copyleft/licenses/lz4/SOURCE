@@ -1,0 +1,24 @@
+lz4 1.10.0 (GPL-2.0-or-later AND BSD-2-Clause)
+
+programs/lz4.wasm is built from the upstream source below, with the changes listed under it. Together they
+are the complete corresponding source of the binary; this is the offer of it.
+
+Upstream source
+  lz4-1.10.0.tar.gz  (lz4 1.10.0, GPL-2.0-or-later AND BSD-2-Clause)
+    sha256 537512904744b35e232912055ccf8ec66d768639ff3abe5788d90d792ec5f48b
+    from https://github.com/lz4/lz4/archive/refs/tags/v1.10.0.tar.gz
+
+Changes and build scripts (in wasm/ of the package, and in the repository under core/utils-copyleft/wasm/)
+  wasm/lz4/build.sh
+    compile and link flags only (with threads); the source is unmodified
+
+The changes were made in 2026; the repository history dates each one.
+
+Toolchain: WALI's musl and the LLVM runtimes (musl 243ec00c3ffb910375db487d7eb24ea76d1e2c9f, LLVM 22.1.8), with the patches in utils/wali/patches;
+utils/wali-version in the repository pins them, and utils/wali/build-sysroot.sh builds them. Its compiler then
+puts a signal check in each loop of the linked program (utils/wali/signal-checks.mjs).
+
+Where to get it
+  - /sources/lz4-1.10.0.tar.gz on the site that served this program, and the other archives listed above in the same place
+  - the sources/ and wasm/ directories of the npm package @ecmaos/coreutils-copyleft, in the version that holds this file
+  - https://github.com/ecmaos/ecmaos (core/utils-copyleft), at the tag of the release that holds this file

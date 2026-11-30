@@ -1,0 +1,32 @@
+{
+  "name": "@ecmaos-devices/session",
+  "version": "0.1.0",
+  "license": "MIT OR Apache-2.0",
+  "description": "Shared plumbing for device drivers built on sessions: the session shape, a bounded feed of chunks, and a /dev node made from a session",
+  "publishConfig": {
+    "access": "public"
+  },
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc"
+  },
+  "devDependencies": {
+    "@ecmaos/config-typescript": "workspace:^",
+    "@types/node": "22.20.2",
+    "@zenfs/core": "^2.8.3",
+    "@zenfs/linux": "0.6.1",
+    "typescript": "^7.0.2"
+  },
+  "dependencies": {
+    "kerium": "^1.5.0"
+  },
+  "files": [
+    "dist"
+  ]
+}

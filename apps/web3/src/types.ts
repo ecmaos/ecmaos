@@ -37,20 +37,24 @@ export interface CommandContext {
 export type CommandHandler = (
   args: ParsedArgs,
   context: CommandContext,
-  params: ProcessEntryParams
+  params: Host
 ) => Promise<number>
 
-export interface ProcessEntryParams {
-  args: string[]
-  command: string
+/** What a command reaches: the files, environment and terminal of the process, over Node's own APIs (see \`host.ts\`) */
+export interface Shell {
   cwd: string
-  gid: number
-  kernel: any
-  pid: number
-  shell: any
-  terminal: any
-  stdin?: ReadableStream<Uint8Array>
-  stdout?: WritableStream<Uint8Array>
-  stderr?: WritableStream<Uint8Array>
-  uid: number
+  envObject: Record<string, string | undefined>
+  context: { fs: { promises: {
+    exists(path: string): Promise<boolean>
+    readFile(path: string, encoding: 'utf-8'): Promise<string>
+    writeFile(path: string, data: string, options?: { mode?: number }): Promise<void>
+    mkdir(path: string, options?: { recursive?: boolean }): Promise<unknown>
+    unlink(path: string): Promise<void>
+  } } }
+}
+
+export interface Host {
+  args: string[]
+  shell: Shell
+  terminal: { writeln(text?: string): void }
 }

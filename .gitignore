@@ -4,6 +4,7 @@
 node_modules
 .pnp
 .pnp.js
+.pnpm-store
 
 # Local env files
 .env
@@ -14,6 +15,7 @@ node_modules
 
 # Testing
 coverage
+test-results
 
 # Turbo
 .turbo
@@ -36,3 +38,12 @@ yarn-error.log*
 .DS_Store
 *.pem
 tmp
+.docs
+.claude
+.ecmaos
+.registry/
+
+# signed index, made when publishing (utils/apps-sign.mjs)
+utils/package-index/trust.json
+utils/package-index/trust.sig.json
+.verdaccio/.verdaccio/*

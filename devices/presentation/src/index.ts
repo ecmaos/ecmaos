@@ -2,8 +2,8 @@
  * I'm second-guessing the choice to make this a device rather than a command, but it's fine for now.
  */
 
-import type { DeviceDriver } from '@zenfs/core'
-import type { Kernel, KernelDeviceCLIOptions, KernelDeviceData } from '@ecmaos/types'
+import { Class } from '@zenfs/linux'
+import type { Kernel, KernelCharDevice, KernelContext, KernelDeviceCLIOptions } from '@ecmaos/types'
 
 declare global {
   interface Navigator {
@@ -20,7 +20,7 @@ declare global {
     getAvailability(): Promise<boolean>
   }
 
-  interface PresentationConnection {
+  interface PresentationConnection extends EventTarget {
     close(): void
     terminate(): void
   }
@@ -32,7 +32,6 @@ export const pkg = {
   description: 'Web Presentation API device driver'
 }
 
-// @ts-ignore
 let activeRequest: PresentationRequest | null = null
 let activeConnection: PresentationConnection | null = null
 
@@ -67,30 +66,33 @@ Commands:
   return 0
 }
 
-export async function getDrivers(): Promise<DeviceDriver<KernelDeviceData>[]> {
-  const drivers: DeviceDriver<KernelDeviceData>[] = []
+/** `/sys/class/presentation` */
+const presentation_class = new Class('presentation')
 
-  if ('presentation' in navigator) {
-    drivers.push({
-      name: 'presentation',
-      init: () => ({
-        major: 10,
-        minor: 156
-      }),
+export async function getDrivers(_ctx: KernelContext): Promise<KernelCharDevice[]> {
+  if (!('presentation' in navigator)) return []
+
+  return [{
+    name: 'presentation',
+    major: 10,
+    minor: 156,
+    class: presentation_class,
+    ops: {
       read: () => 0,
-      write: () => 0
-    })
-  }
-
-  return drivers
+      write: () => {}
+    }
+  }]
 }
+
+/** The Presentation API is not in the DOM typings */
+type PresentationRequestConstructor = new (urls: string[]) => PresentationRequest
 
 async function listDisplays(kernel: Kernel, presentationUrl: string) {
   if (!('PresentationRequest' in globalThis)) throw new Error('PresentationRequest API not supported')
 
   try {
     const url = new URL(presentationUrl)
-    const request = new (globalThis as any).PresentationRequest([url.toString()])
+    const request = new (globalThis as unknown as { PresentationRequest: PresentationRequestConstructor }).PresentationRequest([url.toString()])
     
     const availability = await request.getAvailability()
     kernel.terminal.writeln(`Available displays: ${availability ? 'Yes' : 'No'}`)
@@ -115,7 +117,7 @@ async function startPresentation(kernel: Kernel, presentationUrl: string) {
     }
 
     const url = new URL(presentationUrl)
-    const request = new (globalThis as any).PresentationRequest([url.toString()])
+    const request = new (globalThis as unknown as { PresentationRequest: PresentationRequestConstructor }).PresentationRequest([url.toString()])
     activeRequest = request
     
     const available = await request.getAvailability()

@@ -2,14 +2,14 @@
  * Socket connection types and interfaces
  */
 
-import type { Kernel } from './kernel.ts'
+import type { KernelContext } from './kernel.ts'
 
 /**
  * Options for configuring socket connections
  */
 export interface SocketsOptions {
-  /** Reference to kernel instance */
-  kernel: Kernel
+  /** The cross-cutting kernel primitives (log is the only one Sockets uses) */
+  context: KernelContext
 }
 
 /**
@@ -75,22 +75,17 @@ export type SocketConnection = WebSocketConnection | WebTransportConnection
  * Interface for socket connection management functionality
  */
 export interface Sockets {
-  /** Get the kernel instance */
-  readonly kernel: Kernel
-
   /**
-   * Create a new WebSocket connection
+   * Creates a WebSocket connection.
    * @param url - WebSocket URL (ws:// or wss://)
-   * @param options - Optional WebSocket configuration
-   * @returns Promise that resolves to the WebSocket connection
+   * @param options - WebSocket options
    */
   createWebSocket(url: string, options?: { protocols?: string | string[] }): Promise<WebSocketConnection>
 
   /**
-   * Create a new WebTransport connection
+   * Creates a WebTransport connection.
    * @param url - WebTransport URL (https://)
-   * @param options - Optional WebTransport configuration
-   * @returns Promise that resolves to the WebTransport connection
+   * @param options - WebTransport options
    */
   createWebTransport(url: string, options?: { allowPooling?: boolean }): Promise<WebTransportConnection>
 

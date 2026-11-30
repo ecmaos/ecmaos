@@ -4,9 +4,13 @@
 
 import type { ITerminalAddon, ITerminalOptions, Terminal as XTerm } from '@xterm/xterm'
 import type { OptionDefinition } from 'command-line-args'
+import type { TTY } from '@zenfs/linux'
 
-import type { Kernel } from './kernel.ts'
+import type { Dom } from './dom.ts'
+import type { Kernel, KernelContext, KernelState } from './kernel.ts'
+import type { CommandInvocation } from './processes.ts'
 import type { Shell } from './shell.ts'
+import type { Users } from './users.ts'
 
 /**
  * Terminal configuration options
@@ -14,18 +18,35 @@ import type { Shell } from './shell.ts'
 export interface TerminalOptions extends ITerminalOptions {
   /** XTerm addons to load */
   addons?: Map<string, ITerminalAddon>
-  /** Reference to kernel instance */
-  kernel?: Kernel
+  /** The cross-cutting kernel primitives (log, events, i18n) */
+  context: KernelContext
+  /** The DOM service, for the topbar and mobile controls */
+  dom: Dom
+  /**
+   * Used for narrow direct reads such as `kernel.state` while booting; most needs go through `context`, `dom`,
+   * `users` and `wire()`.
+   */
+  kernel: Kernel
+  /** The user registry, for resolving the current user's display name/prompt */
+  users: Users
   /** Reference to shell instance */
   shell?: Shell
-  /** WebSocket connection */
-  socket?: WebSocket
   /** Terminal theme */
   theme?: {
     background?: string
     foreground?: string
     promptColor?: string
   }
+}
+
+/**
+ * What `Terminal` needs from `Kernel` that is not a subsystem (`switchTty`, `reboot`, `getState`), delivered by
+ * `wire()` once the `Kernel` exists.
+ */
+export interface TerminalWiring {
+  switchTty: (tty: number) => Promise<void>
+  reboot: () => void
+  getState: () => KernelState
 }
 
 /**
@@ -118,6 +139,17 @@ export interface TerminalWritelnEvent {
  * Interface for terminal functionality
  */
 export interface Terminal extends XTerm {
+  /** The `@zenfs/linux` TTY this terminal is attached to, once `mount()` has run */
+  readonly zfsTty: TTY | undefined
+  /**
+   * Routes raw terminal input into the `@zenfs/linux` TTY's line discipline while held, so a
+   * foreground worker program gets real canonical/raw input. Reference-counted; returns an idempotent release.
+   */
+  attachInput(): () => void
+  /** Whether the line discipline currently owns the keyboard */
+  readonly ttyInputAttached: boolean
+  /** Bookkeeping when the foreground job's process was stopped (`^Z`): mark it stopped and return to the prompt */
+  foregroundStopped(): void
   /** Get terminal addons */
   readonly addons: Map<string, ITerminalAddon>
   /** Get ANSI escape sequences */
@@ -133,22 +165,18 @@ export interface Terminal extends XTerm {
       [key: string]: string
     }
   }
-  /** Get terminal commands */
-  readonly commands: Record<string, TerminalCommand>
   /** Get current command */
   readonly cmd: string
   /** Get current working directory */
   readonly cwd: string
+  /** Get if terminal is running on mobile */
+  readonly isMobile: boolean
   /** Get emoji utilities */
   readonly emojis: any
   /** Get event emitter */
   readonly events: any
   /** Get terminal ID */
   readonly id: string
-  /** Get WebSocket connection */
-  readonly socket?: WebSocket
-  /** Get socket public key */
-  readonly socketKey?: JsonWebKey
   /** Get standard input stream */
   readonly stdin: ReadableStream<Uint8Array>
   /** Get standard output stream */
@@ -196,19 +224,22 @@ export interface Terminal extends XTerm {
   /** Stop listening for input */
   unlisten(): void
 
+  /** Whether the terminal is listening for input */
+  readonly listening: boolean
+
   /**
-   * Read a line of input
-   * @param prompt - Input prompt
-   * @param hide - Hide input
-   * @param noListen - Don't auto-listen
+   * Reads a line of input.
+   * @param prompt - the prompt
+   * @param hide - hide the input
+   * @param noListen - do not re-listen afterwards
    */
   readline(prompt?: string, hide?: boolean, noListen?: boolean): Promise<string>
 
   /**
-   * Create a spinner
-   * @param spinner - Spinner type
-   * @param prefix - Prefix text
-   * @param suffix - Suffix text
+   * Creates a spinner.
+   * @param spinner - spinner type
+   * @param prefix - prefix text
+   * @param suffix - suffix text
    */
   spinner(spinner: string, prefix?: string, suffix?: string): any
 
@@ -229,11 +260,29 @@ export interface Terminal extends XTerm {
    */
   clearCommand(): string
 
+  /** The screen as escape sequences, or `null` when it cannot be taken */
+  serialize(): string | null
+
+  /** Calls `sink` with everything written to the terminal from now on (a remote display); returns how to stop */
+  mirror(sink: (data: string | Uint8Array) => void): () => void
+
+  /** Text typed at a remote display, as `onData` carries it */
+  remoteData(data: string): void
+
+  /** A remote display's window size */
+  remoteResize(cols: number, rows: number): void
+
+  /** A key pressed at a remote display, as `onKey` carries it */
+  remoteKey(key: string, mods: { key: string, ctrl: boolean, alt: boolean, shift: boolean, meta: boolean }): void
+
   /**
    * Restore terminal command
    * @param cmd - Command to restore
    */
   restoreCommand(cmd: string): void
+
+  /** Runs the terminal's own line editor as a login session until `exit` or `^D`; see `Terminal.runSession`. */
+  runSession(): Promise<void>
 
   /**
    * Get input stream
@@ -280,24 +329,68 @@ export interface Terminal extends XTerm {
    * Update terminal configuration from shell config
    */
   updateConfig(): void
+
+  /**
+   * Supply the `Kernel`-level capabilities `Terminal` needs but that don't exist at construction
+   * time; see {@link TerminalWiring}. Must be called before TTY switching (Ctrl+Shift+0-7) or
+   * reboot (Ctrl+Alt+Delete) are used.
+   */
+  wire(wiring: TerminalWiring): void
 }
 
-export interface TerminalCommand {
-  command: string
-  description: string
-  kernel: Kernel
-  options?: OptionDefinition[]
-  run: (pid: number, argv: string[]) => Promise<number | undefined | void>
-  shell: Shell
-  terminal: Terminal
-  stdin?: ReadableStream<Uint8Array>
-  stdout?: WritableStream<Uint8Array>
-  stderr?: WritableStream<Uint8Array>
+/**
+ * Terminal configuration from `/etc/terminal.toml` and `~/.config/terminal.toml`. Every key is an xterm.js property.
+ */
+export interface TerminalConfig {
+  /** Disable the terminal bell */
+  noBell?: boolean
+  /** Font family for the terminal */
+  fontFamily?: string
+  /** Font size in pixels */
+  fontSize?: number
+  /** Whether the cursor should blink */
+  cursorBlink?: boolean
+  /** Style of the cursor */
+  cursorStyle?: 'block' | 'underline' | 'bar'
+  /** Terminal theme colors */
+  theme?: {
+    name?: string
+    background?: string
+    foreground?: string
+    selection?: string
+    cursor?: string
+    promptColor?: string
+  }
+  /** Duration of smooth scrolling in milliseconds */
+  smoothScrollDuration?: number
+  /** Whether Option key on Mac should act as Meta */
+  macOptionIsMeta?: boolean
+  /**
+   * Whether to turn on xterm.js's screen reader mode: what is printed is also kept in an accessibility tree (a live region)
+   * that a screen reader announces. The page address overrides it: `?screenreader` turns it on, `?screenreader=0` off.
+   * @default false
+   */
+  screenReaderMode?: boolean
+  /**
+   * Which xterm.js renderer to use: `webgl` (hardware-accelerated, falls back to `dom` if the context is lost) or
+   * `dom`.
+   * @default 'webgl'
+   */
+  renderer?: 'dom' | 'webgl'
+}
+
+/**
+ * Terminal configuration manager interface
+ */
+export interface TerminalConfigManager extends TerminalConfig {
+  /**
+   * Load configuration
+   */
+  load(): Promise<void>
   
-  /** Get formatted usage string including command description and options (only available when using unified parser) */
-  readonly usage?: string
-  /** Get formatted usage content string (only available when using unified parser) */
-  readonly usageContent?: string
+  /**
+   * Set theme
+   * @param theme - Theme name or theme object
+   */
+  setTheme(theme: string | TerminalConfig['theme']): void
 }
-
-

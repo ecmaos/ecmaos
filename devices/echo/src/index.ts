@@ -1,5 +1,5 @@
-import type { DeviceDriver, Device } from '@zenfs/core'
-import type { Kernel, KernelDeviceCLIOptions, KernelDeviceData } from '@ecmaos/types'
+import { Class } from '@zenfs/linux'
+import type { KernelCharDevice, KernelContext, KernelDeviceCLIOptions } from '@ecmaos/types'
 
 export const pkg = {
   name: 'echo',
@@ -12,18 +12,21 @@ export async function cli(options: KernelDeviceCLIOptions) {
   return 0
 }
 
-export async function getDrivers(kernel: Kernel): Promise<DeviceDriver<KernelDeviceData>[]> {
-  const drivers: DeviceDriver<KernelDeviceData>[] = [{
+/** `/sys/class/echo` */
+const echo_class = new Class('echo')
+
+export async function getDrivers(ctx: KernelContext): Promise<KernelCharDevice[]> {
+  return [{
     name: 'echo',
-    init: () => ({ major: 5, minor: 1 }),
-    read: (file: Device<KernelDeviceData>, buffer: ArrayBufferView, offset: number, end: number) => 0,
-    write: (file: Device<KernelDeviceData>, buffer: ArrayBufferView, offset: number) => {
-      const data = buffer.buffer.slice(offset, offset + length)
-      const text = new TextDecoder().decode(data)
-      kernel.terminal?.write(text)
-      return length
+    major: 5,
+    minor: 1,
+    class: echo_class,
+    ops: {
+      read: () => 0,
+      write: (file, buffer, offset) => {
+        const text = new TextDecoder().decode(buffer.subarray(offset))
+        ctx.log.debug(`[echo:${ctx.id}] ${text}`)
+      }
     }
   }]
-
-  return drivers
 }

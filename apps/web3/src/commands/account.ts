@@ -1,11 +1,11 @@
-import type { ParsedArgs, CommandContext, ProcessEntryParams } from '../types.js'
+import type { ParsedArgs, CommandContext, Host } from '../types.js'
 import * as storage from '../lib/storage.js'
 import { formatAddress, formatEth, formatError } from '../lib/utils.js'
 
 export async function handleAccount(
   args: ParsedArgs,
   context: CommandContext,
-  params: ProcessEntryParams
+  params: Host
 ): Promise<number> {
   const { terminal, shell } = params
   const { params: cmdParams } = args

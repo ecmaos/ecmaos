@@ -1,9 +1,16 @@
 {
   "name": "@ecmaos-apps/code",
-  "version": "0.3.4",
+  "version": "0.4.0",
   "description": "ecmaOS Code Editor",
-  "author": "Jay Mathis <code@mathis.network>",
+  "license": "MIT OR Apache-2.0",
   "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ecmaos/ecmaos.git",
+    "directory": "apps/code"
+  },
+  "homepage": "https://ecmaos.sh",
+  "author": "Jay Mathis <code@mathis.network>",
   "bin": {
     "code": "dist/code.js"
   },
@@ -13,12 +20,13 @@
     }
   },
   "files": [
-    "dist"
+    "dist",
+    "share"
   ],
   "scripts": {
     "dev": "vite",
     "build": "tsc && vite build && npm run mod:shebang",
-    "mod:shebang": "sed -i '1i#!ecmaos:bin:app:code' dist/code.js",
+    "mod:shebang": "sed -i '1i#!/bin/app' dist/code.js",
     "preview": "vite preview",
     "publish:dev": "npm run build && npm publish --registry=http://localhost:4873",
     "republish:dev": "npm run unpublish:dev && npm run publish:dev",
@@ -30,10 +38,11 @@
   "devDependencies": {
     "@ecmaos/kernel": "workspace:^",
     "@ecmaos/types": "workspace:^",
-    "monaco-editor": "^0.52.2",
-    "typescript": "^5.6.3",
-    "vite": "^7.3.1",
-    "vite-plugin-css-injected-by-js": "^3.5.2",
-    "vite-plugin-node-polyfills": "^0.22.0"
+    "@types/node": "22.20.2",
+    "monaco-editor": "^0.57.0",
+    "typescript": "^7.0.2",
+    "vite": "^8.3.5",
+    "vite-plugin-css-injected-by-js": "^5.0.2",
+    "vite-plugin-node-polyfills": "^0.28.0"
   }
 }

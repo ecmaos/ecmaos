@@ -1,5 +1,38 @@
 # @ecmaos/kernel
 
+## 1.0.0
+
+### Major Changes
+
+- 81334b3: ecmaOS 1.0.0
+
+  ecmaOS is rebuilt around a Linux layer: programs are processes with file descriptors, pipes, signals and syscalls, and the kernel's commands run as real `execve` programs instead of functions behind a registry.
+
+  **What is new**
+
+  - A Linux-like system on top of `@zenfs/linux`: `/proc`, `/sys`, `/dev`, a boot through `/sbin/init`, `getty` and `login` (with `/etc/issue`), `chroot`, namespaces, POSIX ACLs, named pipes, `eventfd` and `timerfd`, users and groups with `sudo`, `su` and `/etc/shadow`.
+  - Programs run in workers: JavaScript programs, WebAssembly programs (WALI) and WASI Preview 2 components alike. Kernel modules are `.ko.mjs` and `.ko.wasm` files loaded with `insmod` and `modprobe`, signed with Ed25519.
+  - Packages: `apt`, `apt-get`, `dpkg`, `pacman`, `npm`, `yarn` and `pnpm` are front-ends of one installer, with Debian and Arch names mapped to npm packages by `@ecmaos/package-index`. The programs outside the boot catalog are `@ecmaos-apps/*` packages whose versions are checked against a signed list.
+  - Hardware: GNU `screen`, ALSA sound, serial ports, cameras as video4linux, HID and gamepads, the RTC and the hardware random generator.
+  - Apps are sandboxed unless their package is privileged, and have no network unless the root-owned package lists the origins.
+  - Hosting configurations for Cloudflare live in `hosting/`, and every published package carries its license text.
+
+  **Breaking changes**
+
+  - The `#!ecmaos:` header is gone: an app is a `#!/bin/app` file that root owns, and a terminal program is a plain Node program.
+  - A sandboxed app has no network unless its package lists the origins; an app is sandboxed unless its package is privileged.
+  - The `format` command is removed (`backup`, `restore` and the browser's site data do its job), and so is the recommended-apps prompt at first boot.
+  - The minimal profile no longer includes `ssh`; Standard and up do.
+  - Root's home is closed to everyone else at boot.
+  - A terminal link asks before it runs a command.
+
+### Patch Changes
+
+- Updated dependencies [81334b3]
+- Updated dependencies [81334b3]
+  - @ecmaos/peer@1.0.0
+  - @ecmaos/coreutils@1.0.0
+
 ## 0.11.0
 
 ### Minor Changes
@@ -560,7 +593,6 @@
   Files Modified: 9 files (+166, -327)
 
   ***
-
   2. b4454a1 - chore: Bump turbo package version from 2.5.4 to 2.7.2
 
   Type: Dependency Update
@@ -573,7 +605,6 @@
   Impact: Infrastructure improvement for better monorepo tooling support
 
   ***
-
   3. 6660f4c - chore: Update pnpm-lock.yaml files across multiple applications and modules
 
   Type: Dependency Maintenance
@@ -591,7 +622,6 @@
   Impact: Improved dependency consistency and resolved potential checksum issues
 
   ***
-
   4. 01da80e - feat: improve and move edit command to its own package
 
   Type: Feature (Major Refactor)
@@ -614,7 +644,6 @@
   Impact: Better separation of concerns, improved maintainability, and enhanced editor functionality
 
   ***
-
   5. 90072ec - feat: add 'ln' command and enhance 'ls' command to support symbolic and hard link information
 
   Type: Feature

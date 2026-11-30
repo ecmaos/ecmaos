@@ -1,0 +1,5 @@
+{
+  "requiresKernel": "Terminal benötigt einen Kernel",
+  "invalidSpinner": "Ungültiger Spinner",
+  "failedToSaveHistory": "Fehler beim Speichern des Verlaufs"
+}

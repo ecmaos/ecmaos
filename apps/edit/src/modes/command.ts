@@ -1,6 +1,5 @@
-import path from 'path'
-import type { Shell, Terminal } from '@ecmaos/types'
-import type { EditorState } from '../types.js'
+import path from 'node:path'
+import type { EditorState, KeyEvent, Shell, Terminal } from '../types.js'
 import { saveFile } from '../file-ops.js'
 
 export async function handleCommandMode(
