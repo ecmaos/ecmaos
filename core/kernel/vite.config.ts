@@ -240,6 +240,10 @@ export default defineConfig({
     // A file's beforeAll boots a kernel: a second or two alone, but past vitest's 10s default now and then in a full run
     // (text-commands-batch2 and quota did); most files gave their own 30s or more already
     hookTimeout: 60_000,
+    // The 5s default is enough alone, but a shared runner running the whole suite took longer than that for the first install
+    // (key generation and signing) and for lsusb; a timeout inside install-engine left the registry's keys behind and failed
+    // the five tests after it, so one slow test reported as six failures
+    testTimeout: process.env['CI'] ? 30_000 : 5_000,
     deps: {
       optimizer: {
         client: {
