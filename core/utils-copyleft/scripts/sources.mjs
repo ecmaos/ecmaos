@@ -27,7 +27,7 @@ const sha256 = file => createHash('sha256').update(readFileSync(file)).digest('h
 /** The bytes at a URL, following redirects. Not `fetch`: gitlab.freedesktop.org answers undici's requests with 406 and node:https' with 200 */
 function download(url, redirects = 10) {
   return new Promise((resolve, reject) => {
-    get(url, response => {
+    get(url, { headers: { 'user-agent': 'ecmaos-build (node)' } }, response => {
       const { statusCode = 0, headers } = response
       if (statusCode >= 300 && statusCode < 400 && headers.location) {
         response.resume()
@@ -50,7 +50,18 @@ async function fetchSource(source) {
   const file = path.join(dir, source.archive)
   if (existsSync(file) && sha256(file) === source.sha256) return file
   mkdirSync(dir, { recursive: true })
-  const bytes = await download(source.url)
+  // ftpmirror.gnu.org redirects to ftp.gnu.org, which answers some CI runners with 403; the sha256 pin makes any mirror as trustworthy as the original
+  const urls = [source.url]
+  const gnu = /^https:\/\/(?:ftp|ftpmirror)\.gnu\.org\/(?:gnu\/)?(.+)$/.exec(source.url)
+  if (gnu) urls.push(`https://mirrors.kernel.org/gnu/${gnu[1]}`, `https://mirror.csclub.uwaterloo.ca/gnu/${gnu[1]}`)
+  let bytes, failure
+  for (const url of urls) {
+    for (let attempt = 0; attempt < 3 && !bytes; attempt++) {
+      try { bytes = await download(url) } catch (error) { failure = error; await new Promise(done => setTimeout(done, 1000 * (attempt + 1))) }
+    }
+    if (bytes) break
+  }
+  if (!bytes) throw failure
   const actual = createHash('sha256').update(bytes).digest('hex')
   if (actual !== source.sha256) throw new Error(`${source.archive}: sha256 is ${actual}, the manifest pins ${source.sha256}`)
   writeFileSync(`${file}.part`, bytes)
