@@ -22,7 +22,7 @@
     "build": "node ../kernel/scripts/build-modules.mjs && vite build",
     "lint": "eslint src",
     "start": "node dist/ecmaos.mjs",
-    "test": "vite build && vitest run",
+    "test": "vite build && node scripts/vitest.mjs",
     "typecheck": "tsc --noEmit"
   },
   "engines": {
