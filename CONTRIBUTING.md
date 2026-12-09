@@ -90,15 +90,15 @@ The number only ever ratchets down from wherever it's set.
 ## The initfs
 
 `core/kernel/public/initfs/` is what a new machine's filesystem starts with, and `core/kernel/public/initfs.tar.gz` is
-what the kernel actually fetches. A machine unpacks `/usr/share` again whenever the tarball changes, so the two have to
-move together:
+what the kernel actually fetches. The tarball is generated and not kept in git: `pnpm sync:initfs` builds it (the
+kernel's and the Node host's `dev`, `build` and `test` do it too, when GNU tar is installed). A machine unpacks
+`/usr/share` again whenever the tarball changes; it is reproducible, so the same folder always gives the same bytes.
 
-* Change the folder, then run `pnpm sync:initfs` (the kernel's `dev` and `build` do it too, when GNU tar is installed)
-  and commit the tarball with the change. The tarball is reproducible: the same folder always gives the same bytes.
+* Change the folder; there is no tarball to commit.
 * Some files in the folder are copies of files kept elsewhere (the README, the API docs, the license texts of the
   kernel and both coreutils packages). Change the source, then run its sync (`pnpm sync:readme`, `sync:docs`,
   `sync:licenses`) before `sync:initfs`.
-* `pnpm check:initfs` says whether the tarball matches the folder and every copy matches its source, and which sync
+* `pnpm check:initfs` says whether every copy in the folder matches its source (and the tarball matches the folder, if it has been built), and which sync
   fixes what does not. CI runs it.
 
 ## License

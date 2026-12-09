@@ -60,7 +60,7 @@ jobs:
       - name: Seed kernel .env from template
         run: cp core/kernel/.env.template core/kernel/.env
 
-      # Before the build, which rebuilds the tarball itself and would hide one that was never committed
+      # The folder's copies of the README, API docs and licenses match their sources (the tarball itself is built, not committed)
       - name: Initfs is up to date
         run: pnpm check:initfs
 

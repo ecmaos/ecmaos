@@ -19,10 +19,10 @@
     "licenses"
   ],
   "scripts": {
-    "build": "node ../kernel/scripts/build-modules.mjs && vite build",
+    "build": "node ../../utils/initfs.mjs build --if-possible && node ../kernel/scripts/build-modules.mjs && vite build",
     "lint": "eslint src",
     "start": "node dist/ecmaos.mjs",
-    "test": "vite build && vitest run",
+    "test": "node ../../utils/initfs.mjs build --if-possible && vite build && vitest run",
     "typecheck": "tsc --noEmit"
   },
   "engines": {
