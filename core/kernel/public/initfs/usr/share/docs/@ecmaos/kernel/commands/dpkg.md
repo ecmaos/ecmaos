@@ -25,4 +25,4 @@ root works on the whole system, anyone else on `~/.local`; `--user` picks it for
 
 ## See also
 
-[`apt`](apt.md), [`pkg`](pkg.md)
+[`apt`](apt.md), [`rpm`](rpm.md), [`pkg`](pkg.md)

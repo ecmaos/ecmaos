@@ -1,10 +1,10 @@
 /**
- * The names a distribution's package manager knows packages by, mapped to npm packages: the index `apt`, `pacman` and
+ * The names a distribution's package manager knows packages by, mapped to npm packages: the index `apt`, `pacman`, `rpm` and
  * the other front-ends of `pkg` consult. It is the npm package `@ecmaos/package-index`; the version built into
  * ecmaOS is the fallback, and `apt update` / `pacman -Sy` keep the latest one in the scope's state directory.
  *
  * An entry is `{ package, description, range? }` (an npm package), or `{ provided }` (ecmaOS ships it already). A
- * front-end's own section (`apt`, `pacman`) holds names only it knows, as an entry or as a string naming a `common` one
+ * front-end's own section (`apt`, `pacman`, `rpm`) holds names only it knows, as an entry or as a string naming a `common` one
  * (or a program of the catalog, which `vim-tiny` does for `vim`).
  */
 
@@ -89,7 +89,7 @@ export async function refreshIndex(registry, scope, { ignoreSignatures = false }
   return { version, updated: true, bytes: readBytes(tarball.path).byteLength }
 }
 
-/** The entry `name` means to `manager` (`'apt'`, `'pacman'`, or `'common'` alone), or `undefined` */
+/** The entry `name` means to `manager` (`'apt'`, `'pacman'`, `'rpm'`, or `'common'` alone), or `undefined` */
 export function lookup(index, manager, name) {
   let entry = index[manager]?.[name]
   if (typeof entry === 'string') entry = index.common[entry] ?? programNamed(index, entry)
@@ -133,7 +133,7 @@ export function entries(index, manager) {
 
 /**
  * What a command line names, without the decoration its manager adds: apt's `name:arch`, `name=version` and
- * `name/release`; pacman's `repo/name` and `name>=version`. Gives `{ name, range }`.
+ * `name/release`; pacman's `repo/name` and `name>=version`; rpm's and dnf's `name.arch` and `name-version`. Gives `{ name, range }`.
  */
 export function parseTarget(text, manager) {
   let name = String(text)
@@ -142,6 +142,11 @@ export function parseTarget(text, manager) {
     const pinned = name.match(/^([^=]+)=(.+)$/)
     if (pinned) { name = pinned[1]; range = pinned[2] }
     name = name.replace(/:[a-z0-9-]+$/, '').replace(/\/[^/]+$/, '')
+  } else if (manager === 'rpm') {
+    // `name.noarch`, `name.x86_64` and `name-1.2.3` (the version is a number with a dot, so `python3-pip` stays whole)
+    name = name.replace(/\.(noarch|x86_64|aarch64|i686|armv7hl|wasm32|src)$/, '')
+    const pinned = name.match(/^(.+?)-(\d+\.[\w.~^+]*)(?:-[\w.~^+]+)?$/)
+    if (pinned) { name = pinned[1]; range = pinned[2] }
   } else if (manager === 'pacman') {
     name = name.replace(/^[a-z0-9-]+\//, '')
     const bound = name.match(/^([^<>=]+)([<>]=?|=)(.+)$/)

@@ -39,4 +39,4 @@ Other apt options (`-f`, `--no-install-recommends`, `-o KEY=VALUE`...) are accep
 
 ## See also
 
-[`pkg`](pkg.md), [`dpkg`](dpkg.md), [`pacman`](pacman.md), [`npm`](npm.md)
+[`pkg`](pkg.md), [`dpkg`](dpkg.md), [`pacman`](pacman.md), [`dnf`](dnf.md), [`npm`](npm.md)

@@ -25,4 +25,4 @@ A name nothing knows gives `error: target not found: NAME`, and a `hint:` for np
 
 ## See also
 
-[`apt`](apt.md), [`pkg`](pkg.md)
+[`apt`](apt.md), [`dnf`](dnf.md), [`pkg`](pkg.md)
