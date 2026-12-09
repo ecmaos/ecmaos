@@ -1,6 +1,6 @@
 /**
  * What the Software window does apart from drawing: the commands it runs and how it reads their answers. Everything
- * goes through `software` (the data, as JSON) and `install` (the same engine a terminal uses), so the window has no
+ * goes through `software` (the data, as JSON) and `pkg` (the same engine a terminal uses), so the window has no
  * second implementation of either.
  */
 
@@ -20,7 +20,7 @@ export interface Detail {
   installed?: { version: string, explicit: boolean, everyone: boolean }, unreachable?: string
 }
 
-/** The names `install` takes: an npm package name, with or without a scope. Anything else is not put on a command line */
+/** The names `pkg` takes: an npm package name, with or without a scope. Anything else is not put on a command line */
 export const PACKAGE_NAME = /^(@[a-z0-9~][a-z0-9._~-]*\/)?[a-z0-9~][a-z0-9._~-]*$/
 
 /** Quotes a word for the shell */
@@ -34,24 +34,24 @@ export function checked(name: string): string {
 export type Scope = 'me' | 'everyone'
 
 /**
- * The line that installs `name`. For me is the caller's own `~/.local` (a root user's is the system's, as for `install`);
- * for everyone is `install -g`, behind `sudo -S` with the password read from `passwordFile` when the caller is not root.
+ * The line that installs `name`. For me is the caller's own `~/.local` (a root user's is the system's, as for `pkg`);
+ * for everyone is `pkg install -g`, behind `sudo -S` with the password read from `passwordFile` when the caller is not root.
  */
 export function installCommand(name: string, scope: Scope, root: boolean, passwordFile?: string): string {
   const target = quote(checked(name))
-  if (scope === 'me') return root ? `install -g ${target}` : `install ${target}`
-  if (root) return `install -g ${target}`
+  if (scope === 'me') return root ? `pkg install -g ${target}` : `pkg install ${target}`
+  if (root) return `pkg install -g ${target}`
   if (!passwordFile) throw new Error('installing for everyone needs the password')
-  return `sudo -S install -g ${target} < ${quote(passwordFile)}`
+  return `sudo -S pkg install -g ${target} < ${quote(passwordFile)}`
 }
 
 /** The line that removes `name` from where it is installed */
 export function removeCommand(name: string, everyone: boolean, root: boolean, passwordFile?: string): string {
   const target = quote(checked(name))
-  if (!everyone) return `install remove ${target}`
-  if (root) return `install -g remove ${target}`
+  if (!everyone) return `pkg remove ${target}`
+  if (root) return `pkg remove -g ${target}`
   if (!passwordFile) throw new Error('removing for everyone needs the password')
-  return `sudo -S install -g remove ${target} < ${quote(passwordFile)}`
+  return `sudo -S pkg remove -g ${target} < ${quote(passwordFile)}`
 }
 
 /** The first line of `err` that says what went wrong, without colours */

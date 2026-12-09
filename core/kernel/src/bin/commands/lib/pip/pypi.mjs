@@ -4,7 +4,7 @@
  */
 
 import { join } from '../path-utils.mjs'
-import { exists, mkdirp, readBytes, readJson, writeAtomic } from '../install/io.mjs'
+import { exists, mkdirp, readBytes, readJson, writeAtomic } from '../pkg/io.mjs'
 import { compareVersions, isPrerelease, normalize, parseVersion, satisfies } from './pep440.mjs'
 
 const { env } = globalThis.ecmaosSyscalls

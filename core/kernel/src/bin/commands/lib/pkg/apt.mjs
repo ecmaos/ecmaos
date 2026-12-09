@@ -1,5 +1,5 @@
 /**
- * `apt`, `apt-get` and `apt-cache` over `install`'s engine. The names a user types are Debian's; the index
+ * `apt`, `apt-get` and `apt-cache` over `pkg`'s engine. The names a user types are Debian's; the index
  * (`@ecmaos/package-index`) maps them to npm packages, and everything else is the engine's: the same database, cache and
  * signature checks. Output is shaped like apt's. As root, packages go to the whole system; as anyone else, to `~/.local`.
  */
@@ -128,7 +128,7 @@ async function refuse(session, o, { provided, missing }, verb) {
     if (!close.length) continue
     err(`N: '${name}' is not in the package index. Packages on npm that look close:`)
     for (const found of close) err(`N:   ${found.name} ${found.version}${found.description ? ` - ${found.description.slice(0, 60)}` : ''}`)
-    err(`N: Install one by its npm name, for example: ${verb === 'remove' ? 'install remove' : 'install'} ${close[0].name}`)
+    err(`N: Install one by its npm name, for example: ${verb === 'remove' ? 'pkg remove' : 'pkg install'} ${close[0].name}`)
   }
   throw new Failure('', 100)
 }
@@ -447,7 +447,7 @@ async function policy(session, o) {
     const have = session.db.versionsOf(request.name)[0]
     const lines = [`${request.asked}:`, `  Installed: ${have ? have.version : '(none)'}`, `  Candidate: ${candidate ?? '(none)'}`, '  Version table:']
     if (candidate) lines.push(`${have?.version === candidate ? ' *** ' : '     '}${candidate} 500`, `        500 ${session.registry.url} stable/main`)
-    if (have && have.version !== candidate) lines.push(` *** ${have.version} 100`, '        100 /var/lib/install/db.json')
+    if (have && have.version !== candidate) lines.push(` *** ${have.version} 100`, '        100 /var/lib/pkg/db.json')
     out(lines.join('\n'))
   }
   return 0

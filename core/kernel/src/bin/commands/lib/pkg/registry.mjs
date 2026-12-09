@@ -1,5 +1,5 @@
 /**
- * The npm registry, as `install` reads it. Resolving asks for the abbreviated metadata
+ * The npm registry, as `pkg` reads it. Resolving asks for the abbreviated metadata
  * (`application/vnd.npm.install-v1+json`), a fraction of the full document, which `info` alone fetches. Metadata is
  * cached in the scope's cache (`meta/`), so `--offline` and a registry that cannot be reached still resolve what was
  * seen before; tarballs are cached (`tarballs/`) and checked against their integrity whenever they are used.

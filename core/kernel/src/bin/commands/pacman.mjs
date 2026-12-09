@@ -1,6 +1,6 @@
-/** `pacman`: Arch's package tool, over `install`'s engine (see lib/install/pacman.mjs) */
+/** `pacman`: Arch's package tool, over `pkg`'s engine (see lib/pkg/pacman.mjs) */
 
-import { run } from './lib/install/pacman.mjs'
+import { run } from './lib/pkg/pacman.mjs'
 
 const { argv, exit } = globalThis.ecmaosSyscalls
 

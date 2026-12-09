@@ -5,7 +5,7 @@ let latestOf: (registry: unknown, entries: unknown[], warn: (message: string) =>
 beforeAll(async () => {
   (globalThis as { ecmaosSyscalls?: unknown }).ecmaosSyscalls = new Proxy({}, { get: () => () => undefined })
   // @ts-expect-error: a plain module of the command
-  ;({ latestOf } = await import('../../src/bin/commands/lib/install/updates.mjs'))
+  ;({ latestOf } = await import('../../src/bin/commands/lib/pkg/updates.mjs'))
 })
 
 const missing = (name: string) => Object.assign(new Error(`${name}: no such package in http://localhost:4873`), { missing: true })

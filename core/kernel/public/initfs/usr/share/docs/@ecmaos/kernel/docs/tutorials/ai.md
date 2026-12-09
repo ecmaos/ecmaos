@@ -5,7 +5,7 @@ The `@ecmaos-apps/ai` app provides a command-line interface for interacting with
 ## Installation
 
 ```bash
-# install @ecmaos-apps/ai
+# pkg install @ecmaos-apps/ai
 ```
 
 ## Configuration

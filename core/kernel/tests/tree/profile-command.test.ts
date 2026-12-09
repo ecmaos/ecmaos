@@ -13,7 +13,7 @@ describe('the profile command', () => {
     const code = await kernel.shell.execute(`${command} > /tmp/pc.out 2> /tmp/pc.err`)
     return { code, out: await fs().readFile('/tmp/pc.out', 'utf8'), err: await fs().readFile('/tmp/pc.err', 'utf8') }
   }
-  const packages = async () => JSON.parse(await fs().readFile('/var/lib/install/db.json', 'utf8')).packages as Record<string, { explicit: boolean }>
+  const packages = async () => JSON.parse(await fs().readFile('/var/lib/pkg/db.json', 'utf8')).packages as Record<string, { explicit: boolean }>
 
   beforeAll(async () => {
     kernel = new Kernel({ credentials: { username: 'root', password: 'root' }, dom: TestDomOptions, filesystem: DefaultFilesystemOptions, log: TestLogOptions, programs: PROGRAMS_ALL, profile: 'everything' })

@@ -1,5 +1,5 @@
 /**
- * `dpkg` over `install`'s engine: what is installed, its files and its owners, installing a local package, removing.
+ * `dpkg` over `pkg`'s engine: what is installed, its files and its owners, installing a local package, removing.
  * Names are Debian's (the index maps them to npm packages); a `.deb` is not a thing here, a package is an npm `.tgz`.
  */
 

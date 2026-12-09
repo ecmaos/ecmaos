@@ -28,13 +28,13 @@ describe('command-not-found', () => {
     const container = document.createElement('div')
     document.body.appendChild(container)
     kernel.terminal.mount(container)
-    await fs().mkdir('/var/lib/install', { recursive: true })
+    await fs().mkdir('/var/lib/pkg', { recursive: true })
     const index = {
       schema: 2,
       common: { zzfig: { package: '@ecmaos-apps/zzfig', description: 'a banner' }, zzxz: { package: '@ecmaos-apps/zzxz', description: 'a compressor' }, zzown: { provided: 'part of ecmaOS' }, zzgroup: { package: '@ecmaos-apps/group-zz', meta: true } },
       commands: { zzfig: 'zzfig', zzunxz: 'zzxz', zzxz: 'zzxz' }
     }
-    await fs().writeFile('/var/lib/install/package-index.json', JSON.stringify({ version: '9.9.9', index }))
+    await fs().writeFile('/var/lib/pkg/package-index.json', JSON.stringify({ version: '9.9.9', index }))
   }, 120_000)
 
   it('the ecmaos shell names the package after the usual message, and the status stays 127', async () => {

@@ -44,7 +44,7 @@ describe('package manager front-ends', () => {
     latest.set(name, version)
     routes.set(`/${name}`, () => ({ body: JSON.stringify({ name, 'dist-tags': { latest: latest.get(name) }, versions: published.get(name), description: `the ${name} package`, maintainers: [{ name: 'someone', email: 'someone@example.com' }], homepage: `https://example.com/${name}` }) }))
   }
-  const db = async (path = '/var/lib/install/db.json') => JSON.parse(await fs().readFile(path, 'utf-8')).packages as Record<string, { explicit: boolean, dependencies: Record<string, string> }>
+  const db = async (path = '/var/lib/pkg/db.json') => JSON.parse(await fs().readFile(path, 'utf-8')).packages as Record<string, { explicit: boolean, dependencies: Record<string, string> }>
 
   beforeAll(async () => {
     kernel = new Kernel({ credentials: { username: 'root', password: 'root' }, dom: TestDomOptions, filesystem: DefaultFilesystemOptions, log: TestLogOptions })
@@ -483,7 +483,7 @@ describe('package manager front-ends', () => {
       const result = await run(`apt update --registry ${registry}`)
       expect(result.code, result.err).toBe(0)
       expect(result.out).toContain('@ecmaos/package-index 9.9.9')
-      expect(JSON.parse(await fs().readFile('/var/lib/install/package-index.json', 'utf-8')).version).toBe('9.9.9')
+      expect(JSON.parse(await fs().readFile('/var/lib/pkg/package-index.json', 'utf-8')).version).toBe('9.9.9')
       const installed = await run(`apt install -y brand-new-tool --registry ${registry}`)
       expect(installed.code, installed.err).toBe(0)
       expect(await fs().exists('/usr/lib/brand-new/1.0.0')).toBe(true)

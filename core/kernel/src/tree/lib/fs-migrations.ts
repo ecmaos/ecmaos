@@ -71,7 +71,7 @@ export const PREVIOUS_DEFAULT_BOOT_INITS: readonly string[] = [
   '#!ecmaos:bin:script:init\n\n'
 ]
 
-type Fs = Pick<typeof promises, 'exists' | 'readdir' | 'stat' | 'readFile' | 'writeFile' | 'unlink' | 'rename' | 'mkdir' | 'chmod' | 'chown'>
+type Fs = Pick<typeof promises, 'exists' | 'readdir' | 'stat' | 'readFile' | 'writeFile' | 'unlink' | 'rename' | 'mkdir' | 'rmdir' | 'chmod' | 'chown'>
 
 export interface FsMigrationContext {
   fs: Fs
@@ -290,6 +290,60 @@ async function renameTerminalConfigs(ctx: FsMigrationContext): Promise<void> {
 }
 
 /**
+ * Moves a directory to a new name, keeping its owner and modes. A new name that is free takes the whole directory; one
+ * that exists takes each entry it lacks, and nothing it has is overwritten (the old directory is removed only once it is
+ * empty). Used when a program changes the name it keeps its files under.
+ * @returns whether anything moved
+ */
+async function moveDirectory(fs: Fs, from: string, to: string): Promise<boolean> {
+  if (!await fs.exists(from)) return false
+  if (!await fs.exists(to)) {
+    await fs.mkdir(to.slice(0, to.lastIndexOf('/')) || '/', { recursive: true })
+    await fs.rename(from, to)
+    return true
+  }
+  let moved = false
+  for (const entry of await fs.readdir(from)) {
+    if (await fs.exists(`${to}/${entry}`)) continue
+    await fs.rename(`${from}/${entry}`, `${to}/${entry}`)
+    moved = true
+  }
+  await fs.rmdir(from).catch(() => {})
+  return moved
+}
+
+/**
+ * 1.1 names the package manager `pkg` (`install` is GNU's file-copying command again), and its files move with it: the
+ * database and the package index (`/var/lib`), the downloads (`/var/cache`), the signing keys and the list of packages
+ * allowed to run scripts (`/etc`), and each user's own database and cache.
+ */
+export const PKG_MOVES: ReadonlyArray<readonly [string, string]> = [
+  ['/var/lib/install', '/var/lib/pkg'],
+  ['/var/cache/install', '/var/cache/pkg'],
+  ['/etc/install', '/etc/pkg']
+]
+export const PKG_HOME_MOVES: ReadonlyArray<readonly [string, string]> = [
+  ['.local/state/install', '.local/state/pkg'],
+  ['.cache/install', '.cache/pkg']
+]
+
+async function renamePackageData(ctx: FsMigrationContext): Promise<void> {
+  const { fs, log } = ctx
+  const homes = new Set<string>(['/root'])
+  if (await fs.exists('/etc/passwd')) {
+    for (const line of (await fs.readFile('/etc/passwd', 'utf8')).split('\n')) {
+      const home = line.split(':')[5]
+      if (home) homes.add(home)
+    }
+  }
+  const moves: Array<readonly [string, string]> = [...PKG_MOVES]
+  for (const home of homes) for (const [from, to] of PKG_HOME_MOVES) moves.push([`${home}/${from}`, `${home}/${to}`])
+  let moved = 0
+  for (const [from, to] of moves) if (await moveDirectory(fs, from, to)) moved++
+  if (moved) log.info(`Moved ${moved} package manager folder(s) from install to pkg names`)
+}
+
+/**
  * Renames each home's `~/.history` to `~/.ecmash_history`, the name `ecmash` and the kernel shell now
  * share. A history already at the new name wins and the old file is dropped, as with the terminal
  * config rename above.
@@ -356,6 +410,13 @@ export const FS_MIGRATIONS: readonly FsMigration[] = [
     description: '1.0: /etc/shadow in the Linux format, and the key pair out of it into ~/.ssh',
     async run(ctx) {
       await convertShadow(ctx)
+    }
+  },
+  {
+    version: 6,
+    description: '1.1: the package manager is pkg; move its database, cache, keys and the users\' own copies from install to pkg names',
+    async run(ctx) {
+      await renamePackageData(ctx)
     }
   }
 ]

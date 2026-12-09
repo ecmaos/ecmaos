@@ -1,6 +1,6 @@
 # @ecmaos/package-index
 
-The names `apt`, `pacman` and the other front-ends of `install` know packages by, mapped to the npm packages that
+The names `apt`, `pacman` and the other front-ends of `pkg` know packages by, mapped to the npm packages that
 provide them. `apt update` and `pacman -Sy` fetch the latest version of this package and keep its `index.json`.
 
 `index.json`:

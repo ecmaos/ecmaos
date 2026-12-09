@@ -100,7 +100,7 @@ export interface InstallProgramsResult {
   installed: string[]
   current: string[]
   failed: Record<string, string>
-  /** Programs this machine had from the catalog that are npm packages now: the copy here keeps working and is no longer updated; `install` brings the package */
+  /** Programs this machine had from the catalog that are npm packages now: the copy here keeps working and is no longer updated; `pkg install` brings the package */
   moved: Record<string, string>
 }
 

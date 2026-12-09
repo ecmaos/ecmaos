@@ -12,7 +12,7 @@ apt-cache COMMAND [PACKAGE...]
 
 ## Description
 
-Debian's package commands, on top of [`install`](install.md). The names are Debian's: `apt install node-semver`; `@ecmaos/package-index` (an npm package, with a copy built into ecmaOS) maps each to the npm package that provides it. The packages, the database of what was installed and why, the cache and the registry signature checks are `install`'s, so `apt install cowsay` and `install cowsay` are the same thing, and `apt list --installed` and `install list` show the same packages.
+Debian's package commands, on top of [`pkg`](pkg.md). The names are Debian's: `apt install node-semver`; `@ecmaos/package-index` (an npm package, with a copy built into ecmaOS) maps each to the npm package that provides it. The packages, the database of what was installed and why, the cache and the registry signature checks are `install`'s, so `apt install cowsay` and `install cowsay` are the same thing, and `apt list --installed` and `install list` show the same packages.
 
 `apt` and `apt-get`: `update`, `upgrade`, `full-upgrade` / `dist-upgrade`, `install`, `reinstall`, `remove`, `purge`, `autoremove`, `autopurge`, `clean`, `autoclean`; `apt` alone also has `search`, `show`, `list`, `policy`, `depends` and `rdepends`; `apt-get` has `check`; both have `source`. `apt-cache`: `search`, `show`, `policy`, `depends`, `rdepends`, `pkgnames`.
 
@@ -33,10 +33,10 @@ A name the index does not know is not guessed at: `E: Unable to locate package N
 - `-q`, `-qq`: less output, errors only.
 - `--reinstall`: install a package again.
 - `--installed`, `--upgradable`: with `list`.
-- `--registry=URL`, `--user`, `--offline`: as for `install`.
+- `--registry=URL`, `--user`, `--offline`: as for `pkg`.
 
 Other apt options (`-f`, `--no-install-recommends`, `-o KEY=VALUE`...) are accepted and have nothing to do here.
 
 ## See also
 
-[`install`](install.md), [`dpkg`](dpkg.md), [`pacman`](pacman.md), [`npm`](npm.md)
+[`pkg`](pkg.md), [`dpkg`](dpkg.md), [`pacman`](pacman.md), [`npm`](npm.md)

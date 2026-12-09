@@ -94,7 +94,7 @@
       "provided": "node is part of ecmaOS (/bin/node)"
     },
     "npm": {
-      "provided": "npm is part of ecmaOS (/bin/npm), on top of install"
+      "provided": "npm is part of ecmaOS (/bin/npm), on top of pkg"
     },
     "coreutils": {
       "provided": "the core utilities are part of ecmaOS"
@@ -619,13 +619,13 @@
       "provided": "notify-send is part of ecmaOS"
     },
     "yarnpkg": {
-      "provided": "yarn is part of ecmaOS (/bin/yarn), on top of install"
+      "provided": "yarn is part of ecmaOS (/bin/yarn), on top of pkg"
     },
     "yarn": {
-      "provided": "yarn is part of ecmaOS (/bin/yarn), on top of install"
+      "provided": "yarn is part of ecmaOS (/bin/yarn), on top of pkg"
     },
     "pnpm": {
-      "provided": "pnpm is part of ecmaOS (/bin/pnpm), on top of install"
+      "provided": "pnpm is part of ecmaOS (/bin/pnpm), on top of pkg"
     },
     "ca-certificates": {
       "provided": "the certificate authorities are the browser's"
@@ -646,10 +646,10 @@
     "man-db": "man-db",
     "nodejs": "nodejs",
     "yarn": {
-      "provided": "yarn is part of ecmaOS (/bin/yarn), on top of install"
+      "provided": "yarn is part of ecmaOS (/bin/yarn), on top of pkg"
     },
     "pnpm": {
-      "provided": "pnpm is part of ecmaOS (/bin/pnpm), on top of install"
+      "provided": "pnpm is part of ecmaOS (/bin/pnpm), on top of pkg"
     },
     "python-pip": "pip"
   },

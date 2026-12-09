@@ -38,7 +38,7 @@ export async function presentApp(kernel: Kernel, proc: Process, params: Record<s
   const command = String(params['command'] ?? path.basename(file))
 
   // An app is sandboxed unless its package says it is privileged. `main` of a privileged one gets the live kernel, so
-  // it is code the system's owner vouches for: a file only root can write (an installed package, which `install`
+  // it is code the system's owner vouches for: a file only root can write (an installed package, which `pkg`
   // makes root's), not one a user made. The check is here, on the main thread, so that a program calling
   // `window_present` itself cannot go round `/bin/app`.
   const manifest = await readManifest(kernel, file)

@@ -2373,7 +2373,7 @@ export class Kernel implements IKernel {
     const started = new Promise<void>(resolve => { this._startPrograms = resolve })
     this._programsReady = started.then(() => staged.start()).then(async programs => {
       if (programs.installed.length) this.log.info(`Installed programs: ${programs.installed.join(', ')}`)
-      // what is here is now in the install database, so install, apt and pacman know it
+      // what is here is now in the package database, so pkg, apt and pacman know it
       if (staged.catalog) await recordProfile(this.filesystem.fs, { catalog: staged.catalog, profile, programs: staged.programs, landed: new Set([...programs.installed, ...programs.current]) }).catch(error => this.log.warn(`Could not record the profile: ${(error as Error).message}`))
       // bash is a login shell `chsh` accepts once it is here
       this.filesystem.fs.exists('/bin/bash').then(async here => {
@@ -2382,7 +2382,7 @@ export class Kernel implements IKernel {
         if (shells !== undefined && !shells.split('\n').includes('/bin/bash')) await this.filesystem.fs.writeFile('/etc/shells', shells.replace(/\n?$/, '\n') + '/bin/bash\n', { mode: 0o644 })
       }).catch(() => {})
       for (const [name, reason] of Object.entries(programs.failed)) this.log.warn(`Program ${name} was not installed: ${reason}`)
-      for (const [name, npmPackage] of Object.entries(programs.moved)) this.log.info(`${name} is an npm package now: install ${npmPackage}`)
+      for (const [name, npmPackage] of Object.entries(programs.moved)) this.log.info(`${name} is an npm package now: pkg install ${npmPackage}`)
     })
     if (this._state === KernelState.RUNNING) this._startPrograms?.()
   }

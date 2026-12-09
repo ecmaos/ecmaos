@@ -12,7 +12,7 @@ yarn dlx PACKAGE [ARGS...]    yarn global add|remove|list PACKAGE...
 
 ## Description
 
-Yarn's commands over [`install`](install.md)'s engine, with yarn classic's output (`[1/4] Resolving packages...`, `success Saved 1 new dependency.`, `Done in 0.42s.`). The project layout, `package.json` handling and scripts are those of [`npm`](npm.md); a name that is not a command is a script (`yarn build`), and what follows it goes to the script. There is no lockfile. `yarn global` installs where `install -g` does.
+Yarn's commands over [`pkg`](pkg.md)'s engine, with yarn classic's output (`[1/4] Resolving packages...`, `success Saved 1 new dependency.`, `Done in 0.42s.`). The project layout, `package.json` handling and scripts are those of [`npm`](npm.md); a name that is not a command is a script (`yarn build`), and what follows it goes to the script. There is no lockfile. `yarn global` installs where `install -g` does.
 
 ## See also
 

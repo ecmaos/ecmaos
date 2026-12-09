@@ -1,7 +1,7 @@
 /**
- * `npm`, `npx`, `yarn` and `pnpm` over `install`'s engine. In a project, packages go into `node_modules` (the ones asked
+ * `npm`, `npx`, `yarn` and `pnpm` over `pkg`'s engine. In a project, packages go into `node_modules` (the ones asked
  * for by name linked at the top, the rest in `node_modules/.ecmaos` beside their own `node_modules`, as pnpm lays them
- * out) and `package.json` is kept up to date; with `-g`, they go where `install` puts them (`/usr` for root, `~/.local`
+ * out) and `package.json` is kept up to date; with `-g`, they go where `pkg` puts them (`/usr` for root, `~/.local`
  * for anyone else). Output follows each tool's own.
  */
 

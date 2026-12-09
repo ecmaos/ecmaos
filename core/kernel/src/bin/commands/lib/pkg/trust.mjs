@@ -1,10 +1,10 @@
 /**
- * What `install` checks before it trusts a package: the tarball against the registry's `dist.integrity`, the
+ * What `pkg` checks before it trusts a package: the tarball against the registry's `dist.integrity`, the
  * registry's signature over that integrity, and whether the package's install scripts may run.
  *
  * npm signs `NAME@VERSION:INTEGRITY` with ECDSA P-256 and lists its public keys at `/-/npm/v1/keys`; that endpoint
  * sends no CORS headers, so a browser cannot fetch it and npm's keys ship here. Another registry's keys go in
- * `/etc/install/keys.json`, as `{ "REGISTRY URL": [{ "keyid", "key" }] }` (`key` is the base64 SPKI, as npm gives it).
+ * `/etc/pkg/keys.json`, as `{ "REGISTRY URL": [{ "keyid", "key" }] }` (`key` is the base64 SPKI, as npm gives it).
  * A registry with no keys known is not checked; one with keys must sign every version.
  */
 
@@ -16,8 +16,8 @@ const NPM_KEYS = [
   { keyid: 'SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U', expires: null, key: 'MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEY6Ya7W++7aUPzvMTrezH6Ycx3c+HOKYCcNGybJZSCJq/fd7Qa8uuAKtdIkUQtQiEKERhAmE5lMMJhP8OkDOa2g==' }
 ]
 
-export const KEYS_FILE = '/etc/install/keys.json'
-export const ALLOW_SCRIPTS_FILE = '/etc/install/allow-scripts'
+export const KEYS_FILE = '/etc/pkg/keys.json'
+export const ALLOW_SCRIPTS_FILE = '/etc/pkg/allow-scripts'
 
 /** The packages whose scripts run without `--allow-scripts`: ecmaOS's own scopes */
 const TRUSTED_SCRIPTS = ['@ecmaos/*', '@ecmaos-apps/*']
@@ -106,7 +106,7 @@ const matches = (pattern, name) => {
 }
 
 /**
- * The packages allowed to run install scripts: ecmaOS's own scopes and those `/etc/install/allow-scripts` lists, one
+ * The packages allowed to run install scripts: ecmaOS's own scopes and those `/etc/pkg/allow-scripts` lists, one
  * name or `@scope/*` a line
  */
 export function scriptsAllowed(name) {

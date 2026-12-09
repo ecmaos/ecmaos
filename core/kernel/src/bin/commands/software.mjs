@@ -2,11 +2,11 @@
  * `software`: finds, inspects and lists software from the package index, the way the Software window does. It is the
  * window's data (`--json`) and its text form for a terminal: `list` (categories and collections), `installed`,
  * `updates`, `search TEXT` (the index; `--npm` asks the registry too, and its results are not curated), `show NAME`, and
- * `gui` to open the window. Installing and removing are `install` / `install remove`, which the window runs as well.
+ * `gui` to open the window. Installing and removing are `pkg install` / `pkg remove`, which the window runs as well.
  */
-import { Failure, err, installed as installedRows, kilobytes, manifestOf, openSession, out, wrap } from './lib/install/frontend.mjs'
-import { exists } from './lib/install/io.mjs'
-import { cachedUpgradable, latestOf, newer } from './lib/install/updates.mjs'
+import { Failure, err, installed as installedRows, kilobytes, manifestOf, openSession, out, wrap } from './lib/pkg/frontend.mjs'
+import { exists } from './lib/pkg/io.mjs'
+import { cachedUpgradable, latestOf, newer } from './lib/pkg/updates.mjs'
 
 const { argv, exit, custom, isDirectory } = globalThis.ecmaosSyscalls
 
@@ -18,7 +18,7 @@ const usage = `Usage: software [list [CATEGORY|COLLECTION]]
        software search [--npm] TEXT
        software show NAME
        software gui
-Find and inspect software. Install with 'install NAME' (or 'sudo install -g NAME' for everyone).
+Find and inspect software. Install with 'pkg install NAME' (or 'sudo pkg install -g NAME' for everyone).
 
   list         the collections of programs by category, with how many of each are installed
   installed    what is installed, and what was asked for by name
@@ -137,7 +137,7 @@ async function updates(session, options) {
   const latest = await latestOf(session.registry, entries, message => warnings.push(message))
   const due = newer(entries, latest).map(entry => ({ name: entry.name, installed: entry.version, latest: latest[entry.name].latest }))
   if (!options.json) for (const warning of warnings) err(`software: ${warning}`)
-  print(options, { updates: due, unreachable: warnings }, due.length ? due.map(row => `  ${row.name}  ${row.installed} -> ${row.latest}`).join('\n') + `\n${due.length} can be upgraded: install upgrade` : 'Everything is up to date.')
+  print(options, { updates: due, unreachable: warnings }, due.length ? due.map(row => `  ${row.name}  ${row.installed} -> ${row.latest}`).join('\n') + `\n${due.length} can be upgraded: pkg upgrade` : 'Everything is up to date.')
   return 0
 }
 
@@ -255,7 +255,7 @@ async function show(session, options, [given]) {
     ...(record.collections.length ? [`  Collections:  ${record.collections.join(', ')}${record.profiles.length ? ` (in ${record.profiles.join(', ')})` : ''}`] : []),
     ...(record.dependencies.length ? [`  Depends on:   ${record.dependencies.join(', ')}`] : []),
     ...(record.source ? [`  Source:       apt source ${record.command ?? name}  (${String(record.source).replace(/@[^@/]+$/, '')})`] : []),
-    ...(record.everyoneOnly ? ['  Install for:  everyone only (sudo install -g ' + record.name + '); it needs files under /usr'] : []),
+    ...(record.everyoneOnly ? ['  Install for:  everyone only (sudo pkg install -g ' + record.name + '); it needs files under /usr'] : []),
     ...(record.deprecated ? [`  Deprecated:   ${record.deprecated}`] : []),
     ...(unreachable ? [`  (the registry did not answer: ${unreachable})`] : [])
   ]
@@ -269,7 +269,7 @@ async function gui() {
     try { return exists(candidate) || isDirectory(candidate) } catch { return false }
   })
   if (!path) {
-    err(`software: the window is the package ${SCOPE}/software; install it with 'install ${SCOPE}/software'. The text commands work without it (software --help).`)
+    err(`software: the window is the package ${SCOPE}/software; install it with 'pkg install ${SCOPE}/software'. The text commands work without it (software --help).`)
     return 1
   }
   const pid = await custom('proc_spawn', path, JSON.stringify(['software-gui']), '')

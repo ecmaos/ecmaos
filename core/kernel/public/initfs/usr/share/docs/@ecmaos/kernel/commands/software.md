@@ -15,7 +15,7 @@ software gui
 
 ## Description
 
-`software` finds and inspects software; it is the text form of the Software window and the source of what the window shows (`--json` prints that data). Installing and removing stay with `install` (`install NAME`, or `sudo install -g NAME` for everyone), which the window runs as well.
+`software` finds and inspects software; it is the text form of the Software window and the source of what the window shows (`--json` prints that data). Installing and removing stay with `pkg` (`pkg install NAME`, or `sudo pkg install -g NAME` for everyone), which the window runs as well.
 
 - `list` shows the collections of programs by category (System, Utilities, Development and so on) with how many of each are installed; `list CATEGORY` or `list COLLECTION` shows the members, marking the installed ones with `*`.
 - `installed` splits what is installed into what was asked for by name, collections, and what came as a dependency.
@@ -28,4 +28,4 @@ software gui
 
 ## See also
 
-`install(1)`, `profile(1)`, `command-not-found(1)`
+`pkg(1)`, `profile(1)`, `command-not-found(1)`

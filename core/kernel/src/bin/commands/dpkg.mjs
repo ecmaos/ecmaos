@@ -1,6 +1,6 @@
-/** `dpkg`: Debian's package tool, over `install`'s engine (see lib/install/dpkg.mjs) */
+/** `dpkg`: Debian's package tool, over `pkg`'s engine (see lib/pkg/dpkg.mjs) */
 
-import { run } from './lib/install/dpkg.mjs'
+import { run } from './lib/pkg/dpkg.mjs'
 
 const { argv, exit } = globalThis.ecmaosSyscalls
 

@@ -70,7 +70,7 @@ describe('real npm packages run', { timeout: 120000 }, () => {
   const use = async (...names: string[]) => {
     for (const name of names) {
       await publishClosure(name)
-      const result = await run(`install ${name} --registry ${registry}`)
+      const result = await run(`pkg ${name} --registry ${registry}`)
       expect(result.code, result.err).toBe(0)
     }
   }

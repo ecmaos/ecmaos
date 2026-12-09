@@ -30,7 +30,7 @@ import { aggregateBuiltinNames, jobStatusLabel, kernelBuiltinHost, runTrueBuilti
 import { testExpression, shellQuote } from '@ecmaos/coreutils/lib/shell-core/builtins'
 import { SessionLog } from '#lib/sessions.ts'
 import { lockOf } from '#lib/inode-flags.ts'
-import { hintFor } from '../bin/commands/lib/install/hint.mjs'
+import { hintFor } from '../bin/commands/lib/pkg/hint.mjs'
 import { pairStreams } from '#lib/stream-twins.ts'
 import { BreakSignal, ContinueSignal, ExitSignal, ReturnSignal } from '@ecmaos/coreutils/lib/shell-core/signals'
 import { ShellState } from '@ecmaos/coreutils/lib/shell-core/state'
@@ -2467,14 +2467,14 @@ export class Shell implements IShell {
   }
 
   /**
-   * What `install` could add to get `name`, from the package index `apt update` fetched or the one the system image
+   * What `pkg` could add to get `name`, from the package index `apt update` fetched or the one the system image
    * carries (no network, and nothing when neither is readable). The same words the `command-not-found` program says.
    */
   private async installHint(name: string): Promise<string | undefined> {
     if (name.includes('/')) return undefined
     const { fs } = this._filesystem
     const home = this.env.get('HOME') || '/root'
-    for (const [path, stored] of [['/var/lib/install/package-index.json', true], [`${home}/.local/state/install/package-index.json`, true], ['/usr/share/ecmaos/package-index/index.json', false]] as const) {
+    for (const [path, stored] of [['/var/lib/pkg/package-index.json', true], [`${home}/.local/state/pkg/package-index.json`, true], ['/usr/share/ecmaos/package-index/index.json', false]] as const) {
       try {
         const found = JSON.parse(await fs.readFile(path, 'utf8'))
         const index = stored ? found.index : found

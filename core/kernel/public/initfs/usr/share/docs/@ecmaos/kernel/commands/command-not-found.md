@@ -14,7 +14,7 @@ Says which package provides a command this system does not have, as Debian's doe
 
 ```
 Command 'figlet' not found, but can be installed with:
-  sudo install -g @ecmaos-apps/figlet
+  sudo pkg install -g @ecmaos-apps/figlet
 ```
 
 and a name that is only another name for a program's command (`unxz`) says which package it is part of. It reads the package index (the one `apt update` fetched, else the copy in `/usr/share/ecmaos/package-index`), makes no request, prints on standard error and ends with status 127; it never installs anything. Nothing is printed for a command the index does not know.
@@ -23,4 +23,4 @@ The ecmaos shell and `ecmash` call it by themselves, in scripts too (the hint fo
 
 ## See also
 
-`install(1)`, `apt(1)`
+`pkg(1)`, `apt(1)`

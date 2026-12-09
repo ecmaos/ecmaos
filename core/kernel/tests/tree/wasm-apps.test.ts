@@ -164,7 +164,7 @@ describe('wasm programs as packages', () => {
 
   it('installs a program: the bin links the .wasm, the runtime and licenses are linked into /usr, and it runs', async () => {
     await publishProgram('figlet')
-    const result = await run(`install -g @ecmaos-apps/figlet --registry ${registry} --ignore-signatures --allow-unsigned`)
+    const result = await run(`pkg -g @ecmaos-apps/figlet --registry ${registry} --ignore-signatures --allow-unsigned`)
     expect(result.code, result.err).toBe(0)
     expect(await fs().readlink('/usr/bin/figlet')).toMatch(/\/figlet\/[\w.-]+\/figlet\.wasm$/)
     const manifest = JSON.parse(await fs().readFile('/usr/lib/@ecmaos-apps/figlet/' + (await fs().readdir('/usr/lib/@ecmaos-apps/figlet'))[0] + '/package.json', 'utf-8'))
@@ -179,7 +179,7 @@ describe('wasm programs as packages', () => {
 
   it('removes the bin, the runtime links and the files with the package', async () => {
     const runtimeFile = Object.keys((await publishProgram('figlet')).files).find(file => file.startsWith('runtime/usr/'))!.slice('runtime'.length)
-    const result = await run('uninstall -g @ecmaos-apps/figlet')
+    const result = await run('pkg remove -g @ecmaos-apps/figlet')
     expect(result.code, result.err).toBe(0)
     expect(await fs().exists('/usr/bin/figlet')).toBe(false)
     expect(await fs().exists(runtimeFile)).toBe(false)
@@ -188,7 +188,7 @@ describe('wasm programs as packages', () => {
 
   it('leaves a user install without the /usr runtime, saying why', async () => {
     await publishProgram('figlet')
-    const result = await run(`install --user @ecmaos-apps/figlet --registry ${registry} --ignore-signatures --allow-unsigned`)
+    const result = await run(`pkg --user @ecmaos-apps/figlet --registry ${registry} --ignore-signatures --allow-unsigned`)
     expect(result.err).toContain('needs files under /usr')
   }, 60_000)
 
@@ -268,11 +268,11 @@ describe('wasm programs as packages', () => {
   it('names the source package of a copyleft program, and fetches it with apt source', async () => {
     const { manifest } = await publishProgram('make')
     expect(manifest.ecmaos.source).toBe(`@ecmaos-apps/make-src@${manifest.version}`)
-    await fs().mkdir('/var/lib/install', { recursive: true })
+    await fs().mkdir('/var/lib/pkg', { recursive: true })
     const index = { schema: 1, common: { make: { package: '@ecmaos-apps/make', description: 'make' }, lolcat: { package: '@ecmaos-apps/lolcat', description: 'lolcat' } } }
-    await fs().writeFile('/var/lib/install/package-index.json', JSON.stringify({ version: '9.9.9', index }))
-    const installed = await run(`install -g @ecmaos-apps/make --registry ${registry} --ignore-signatures --allow-unsigned`)
-    expect(installed.out).toContain('Corresponding source: install @ecmaos-apps/make-src')
+    await fs().writeFile('/var/lib/pkg/package-index.json', JSON.stringify({ version: '9.9.9', index }))
+    const installed = await run(`pkg -g @ecmaos-apps/make --registry ${registry} --ignore-signatures --allow-unsigned`)
+    expect(installed.out).toContain('Corresponding source: pkg install @ecmaos-apps/make-src')
     await fs().mkdir('/tmp/work', { recursive: true })
     const fetched = await run(`cd /tmp/work && apt source make --registry ${registry} --allow-unsigned`)
     expect(fetched.code, fetched.err).toBe(0)
