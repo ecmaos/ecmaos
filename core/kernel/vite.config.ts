@@ -9,7 +9,7 @@ import { playwright } from '@vitest/browser-playwright'
 import type { ViteDevServer } from 'vite'
 
 import { devApps } from './vite-plugin-dev-apps.ts'
-import { buildId, buildInfo } from './vite-plugin-build-info.ts'
+import { buildId, buildInfo, codenameOf } from './vite-plugin-build-info.ts'
 import { binCommands, binKernelCommands, binPrograms, binNode, binNodeBuiltins, binPilotPwd, binPilotWindow, binWali } from './vite-plugin-bin-node.ts'
 
 import pkg from './package.json' with { type: 'json' }
@@ -150,6 +150,8 @@ export default defineConfig({
     'import.meta.env.NAME': JSON.stringify(pkg.name),
     'import.meta.env.VERSION': JSON.stringify(pkg.version),
     'import.meta.env.BUILD_ID': JSON.stringify(build),
+    'import.meta.env.CODENAME': JSON.stringify(codenameOf(pkg.version)),
+    'import.meta.env.BUGS_URL': JSON.stringify(pkg.bugs?.url),
     'import.meta.env.XTERM_VERSION': JSON.stringify(xtermVersion),
     'import.meta.env.ZENFS_VERSION': JSON.stringify(zenfsVersion),
     'import.meta.env.ZENFS_LINUX_VERSION': JSON.stringify(zenfsLinuxVersion),

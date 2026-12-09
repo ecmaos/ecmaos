@@ -1,0 +1,31 @@
+{
+  "theme": "winds",
+  "note": "One wind per minor release, in alphabetical order; a patch release keeps its minor's name. U is skipped. A new minor needs its name here before it ships (tests/tree/codenames.test.ts checks the current version has one).",
+  "names": {
+    "1.0": "auster",
+    "1.1": "bora",
+    "1.2": "chinook",
+    "1.3": "doctor",
+    "1.4": "etesian",
+    "1.5": "foehn",
+    "1.6": "gregale",
+    "1.7": "harmattan",
+    "1.8": "imbat",
+    "1.9": "joran",
+    "1.10": "khamsin",
+    "1.11": "libeccio",
+    "1.12": "meltemi",
+    "1.13": "norte",
+    "1.14": "oroshi",
+    "1.15": "pampero",
+    "1.16": "qibli",
+    "1.17": "reshabar",
+    "1.18": "shamal",
+    "1.19": "tramontane",
+    "1.20": "vendaval",
+    "1.21": "williwaw",
+    "1.22": "xaloc",
+    "1.23": "yamase",
+    "1.24": "zonda"
+  }
+}

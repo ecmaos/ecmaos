@@ -6,6 +6,7 @@ import i18nextLoader from 'vite-plugin-i18next-loader'
 import { defineConfig } from 'vitest/config'
 import type { UserConfig } from 'vite'
 
+import { buildId, codenameOf } from '../kernel/vite-plugin-build-info.ts'
 import { binCommands, binKernelCommands, binNode, binNodeBuiltins, binPilotPwd, binPilotWindow, binWali } from '../kernel/vite-plugin-bin-node.ts'
 
 import kernelPkg from '../kernel/package.json' with { type: 'json' }
@@ -64,6 +65,9 @@ export default defineConfig({
   define: {
     'import.meta.env.NAME': JSON.stringify(kernelPkg.name),
     'import.meta.env.VERSION': JSON.stringify(kernelPkg.version),
+    'import.meta.env.BUILD_ID': JSON.stringify(buildId()),
+    'import.meta.env.CODENAME': JSON.stringify(codenameOf(kernelPkg.version)),
+    'import.meta.env.BUGS_URL': JSON.stringify(kernelPkg.bugs?.url),
     'import.meta.env.XTERM_VERSION': JSON.stringify(kernelPkg.dependencies['@xterm/xterm'].replace(/^[\^~]/, '')),
     'import.meta.env.ZENFS_VERSION': JSON.stringify(kernelPkg.dependencies['@zenfs/core'].replace(/^[\^~]/, '')),
     'import.meta.env.DESCRIPTION': JSON.stringify(kernelPkg.description),
