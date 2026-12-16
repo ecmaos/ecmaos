@@ -15,7 +15,7 @@
 </div></section>
 <div class="tsd-signature"><span class="tsd-signature-keyword">interface</span> <span class="tsd-kind-interface">Service</span> <span class="tsd-signature-symbol">{</span><br>&nbsp;&nbsp;&nbsp;&nbsp;<a class="tsd-kind-property" href="#fetches">fetches</a><span class="tsd-signature-symbol">:</span> <a href="https://typhonjs-typedoc.github.io/ts-lib-docs/2024/es/types/Record.html" class="tsd-signature-type external" target="_blank">Record</a><span class="tsd-signature-symbol">&lt;</span><span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">,</span> <span class="tsd-signature-type">BackgroundFetchRegistration</span><span class="tsd-signature-symbol">&gt;</span><span class="tsd-signature-symbol">;</span><br>&nbsp;&nbsp;&nbsp;&nbsp;<a class="tsd-kind-property" href="#options">options</a><span class="tsd-signature-symbol">:</span> <a href="types_service.ServiceOptions.html" class="tsd-signature-type tsd-kind-interface">ServiceOptions</a><span class="tsd-signature-symbol">;</span><br>&nbsp;&nbsp;&nbsp;&nbsp;<a class="tsd-kind-property" href="#registration">registration</a><span class="tsd-signature-symbol">?:</span> <a href="https://typhonjs-typedoc.github.io/ts-lib-docs/2024/dom/interfaces/ServiceWorkerRegistration.html" class="tsd-signature-type external" target="_blank">ServiceWorkerRegistration</a> <span class="tsd-signature-symbol">&amp;</span> <span class="tsd-signature-symbol">{</span><br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="tsd-kind-property">backgroundFetch</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">BackgroundFetchManager</span><span class="tsd-signature-symbol">;</span><br>&nbsp;&nbsp;&nbsp;&nbsp;<span class="tsd-signature-symbol">}</span><span class="tsd-signature-symbol">;</span><br>&nbsp;&nbsp;&nbsp;&nbsp;<a class="tsd-kind-call-signature" href="#fetch-1">fetch</a><span class="tsd-signature-symbol">(</span><br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="tsd-kind-parameter">id</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">,</span><br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="tsd-kind-parameter">urls</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">[]</span><span class="tsd-signature-symbol">,</span><br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="tsd-kind-parameter">options</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">object</span><span class="tsd-signature-symbol">,</span><br>&nbsp;&nbsp;&nbsp;&nbsp;<span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <a href="https://typhonjs-typedoc.github.io/ts-lib-docs/2024/es/interfaces/Promise.html" class="tsd-signature-type external" target="_blank">Promise</a><span class="tsd-signature-symbol">&lt;</span><span class="tsd-signature-type">BackgroundFetchRegistration</span><span class="tsd-signature-symbol">&gt;</span><span class="tsd-signature-symbol">;</span><br>&nbsp;&nbsp;&nbsp;&nbsp;<a class="tsd-kind-call-signature" href="#message-1">message</a><span class="tsd-signature-symbol">(</span><span class="tsd-kind-parameter">message</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <a href="https://typhonjs-typedoc.github.io/ts-lib-docs/2024/es/interfaces/Promise.html" class="tsd-signature-type external" target="_blank">Promise</a><span class="tsd-signature-symbol">&lt;</span><span class="tsd-signature-type">void</span><span class="tsd-signature-symbol">&gt;</span><span class="tsd-signature-symbol">;</span><br>&nbsp;&nbsp;&nbsp;&nbsp;<a class="tsd-kind-call-signature" href="#register-1">register</a><span class="tsd-signature-symbol">()</span><span class="tsd-signature-symbol">:</span> <a href="https://typhonjs-typedoc.github.io/ts-lib-docs/2024/es/interfaces/Promise.html" class="tsd-signature-type external" target="_blank">Promise</a><span class="tsd-signature-symbol">&lt;</span><a href="https://typhonjs-typedoc.github.io/ts-lib-docs/2024/dom/interfaces/ServiceWorkerRegistration.html" class="tsd-signature-type external" target="_blank">ServiceWorkerRegistration</a><span class="tsd-signature-symbol">&gt;</span><span class="tsd-signature-symbol">;</span><br>&nbsp;&nbsp;&nbsp;&nbsp;<a class="tsd-kind-call-signature" href="#unregister-1">unregister</a><span class="tsd-signature-symbol">()</span><span class="tsd-signature-symbol">:</span> <a href="https://typhonjs-typedoc.github.io/ts-lib-docs/2024/es/interfaces/Promise.html" class="tsd-signature-type external" target="_blank">Promise</a><span class="tsd-signature-symbol">&lt;</span><span class="tsd-signature-type">void</span><span class="tsd-signature-symbol">&gt;</span><span class="tsd-signature-symbol">;</span><br>&nbsp;&nbsp;&nbsp;&nbsp;<a class="tsd-kind-call-signature" href="#update-1">update</a><span class="tsd-signature-symbol">()</span><span class="tsd-signature-symbol">:</span> <a href="https://typhonjs-typedoc.github.io/ts-lib-docs/2024/es/interfaces/Promise.html" class="tsd-signature-type external" target="_blank">Promise</a><span class="tsd-signature-symbol">&lt;</span><span class="tsd-signature-type">void</span><span class="tsd-signature-symbol">&gt;</span><span class="tsd-signature-symbol">;</span><br>&nbsp;&nbsp;&nbsp;&nbsp;<a class="tsd-kind-call-signature" href="#wire-1">wire</a><span class="tsd-signature-symbol">(</span><span class="tsd-kind-parameter">wiring</span><span class="tsd-signature-symbol">:</span> <a href="types_service.ServiceWiring.html" class="tsd-signature-type tsd-kind-interface">ServiceWiring</a><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">void</span><span class="tsd-signature-symbol">;</span><br><span class="tsd-signature-symbol">}</span></div><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/ecmaos/ecmaos/blob/0d40068f782f2b0ed72fc0e538e4a34d2b086523/core/types/service.ts#L56">core/types/service.ts:56</a></li></ul></aside>
+<li>Defined in <a href="https://github.com/ecmaos/ecmaos/blob/935eab86d288efc43a23ac4eb5c3bb79f9ab8a19/core/types/service.ts#L56">core/types/service.ts:56</a></li></ul></aside>
 <section class="tsd-panel-group tsd-index-group">
 <section class="tsd-panel tsd-index-panel">
 <details class="tsd-index-content tsd-accordion" open=""><summary class="tsd-accordion-summary tsd-index-summary"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-chevronDown"></use></svg>
@@ -45,21 +45,21 @@
 <div class="tsd-comment tsd-typography"><p>Get background fetches</p>
 </div><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/ecmaos/ecmaos/blob/0d40068f782f2b0ed72fc0e538e4a34d2b086523/core/types/service.ts#L65">core/types/service.ts:65</a></li></ul></aside></section>
+<li>Defined in <a href="https://github.com/ecmaos/ecmaos/blob/935eab86d288efc43a23ac4eb5c3bb79f9ab8a19/core/types/service.ts#L65">core/types/service.ts:65</a></li></ul></aside></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="options"><code class="tsd-tag">Readonly</code><span>options</span><a href="#options" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <div class="tsd-signature"><span class="tsd-kind-property">options</span><span class="tsd-signature-symbol">:</span> <a href="types_service.ServiceOptions.html" class="tsd-signature-type tsd-kind-interface">ServiceOptions</a></div>
 <div class="tsd-comment tsd-typography"><p>Get service options</p>
 </div><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/ecmaos/ecmaos/blob/0d40068f782f2b0ed72fc0e538e4a34d2b086523/core/types/service.ts#L67">core/types/service.ts:67</a></li></ul></aside></section>
+<li>Defined in <a href="https://github.com/ecmaos/ecmaos/blob/935eab86d288efc43a23ac4eb5c3bb79f9ab8a19/core/types/service.ts#L67">core/types/service.ts:67</a></li></ul></aside></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="registration"><code class="tsd-tag">Optional</code> <code class="tsd-tag">Readonly</code><span>registration</span><a href="#registration" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <div class="tsd-signature"><span class="tsd-kind-property">registration</span><span class="tsd-signature-symbol">?:</span> <a href="https://typhonjs-typedoc.github.io/ts-lib-docs/2024/dom/interfaces/ServiceWorkerRegistration.html" class="tsd-signature-type external" target="_blank">ServiceWorkerRegistration</a> <span class="tsd-signature-symbol">&amp;</span> <span class="tsd-signature-symbol">{</span><br>&nbsp;&nbsp;&nbsp;&nbsp;<span class="tsd-kind-property">backgroundFetch</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">BackgroundFetchManager</span><span class="tsd-signature-symbol">;</span><br><span class="tsd-signature-symbol">}</span></div>
 <div class="tsd-comment tsd-typography"><p>Get service worker registration</p>
 </div><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/ecmaos/ecmaos/blob/0d40068f782f2b0ed72fc0e538e4a34d2b086523/core/types/service.ts#L69">core/types/service.ts:69</a></li></ul></aside></section></section></details>
+<li>Defined in <a href="https://github.com/ecmaos/ecmaos/blob/935eab86d288efc43a23ac4eb5c3bb79f9ab8a19/core/types/service.ts#L69">core/types/service.ts:69</a></li></ul></aside></section></section></details>
 <details class="tsd-panel-group tsd-member-group tsd-accordion" open=""><summary class="tsd-accordion-summary" data-key="section-Methods"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-chevronDown"></use></svg>
 <h2 class="tsd-anchor-link" id="methods-1">Methods<a href="#methods-1" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h2></summary>
 <section>
@@ -85,7 +85,7 @@
 </div></li></ul></div>
 <h4 class="tsd-returns-title">Returns <a href="https://typhonjs-typedoc.github.io/ts-lib-docs/2024/es/interfaces/Promise.html" class="tsd-signature-type external" target="_blank">Promise</a><span class="tsd-signature-symbol">&lt;</span><span class="tsd-signature-type">BackgroundFetchRegistration</span><span class="tsd-signature-symbol">&gt;</span></h4><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/ecmaos/ecmaos/blob/0d40068f782f2b0ed72fc0e538e4a34d2b086523/core/types/service.ts#L79">core/types/service.ts:79</a></li></ul></aside></div></li></ul></section>
+<li>Defined in <a href="https://github.com/ecmaos/ecmaos/blob/935eab86d288efc43a23ac4eb5c3bb79f9ab8a19/core/types/service.ts#L79">core/types/service.ts:79</a></li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="message"><span>message</span><a href="#message" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures">
@@ -102,7 +102,7 @@
 </div></li></ul></div>
 <h4 class="tsd-returns-title">Returns <a href="https://typhonjs-typedoc.github.io/ts-lib-docs/2024/es/interfaces/Promise.html" class="tsd-signature-type external" target="_blank">Promise</a><span class="tsd-signature-symbol">&lt;</span><span class="tsd-signature-type">void</span><span class="tsd-signature-symbol">&gt;</span></h4><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/ecmaos/ecmaos/blob/0d40068f782f2b0ed72fc0e538e4a34d2b086523/core/types/service.ts#L85">core/types/service.ts:85</a></li></ul></aside></div></li></ul></section>
+<li>Defined in <a href="https://github.com/ecmaos/ecmaos/blob/935eab86d288efc43a23ac4eb5c3bb79f9ab8a19/core/types/service.ts#L85">core/types/service.ts:85</a></li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="register"><span>register</span><a href="#register" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures">
@@ -113,7 +113,7 @@
 </div>
 <h4 class="tsd-returns-title">Returns <a href="https://typhonjs-typedoc.github.io/ts-lib-docs/2024/es/interfaces/Promise.html" class="tsd-signature-type external" target="_blank">Promise</a><span class="tsd-signature-symbol">&lt;</span><a href="https://typhonjs-typedoc.github.io/ts-lib-docs/2024/dom/interfaces/ServiceWorkerRegistration.html" class="tsd-signature-type external" target="_blank">ServiceWorkerRegistration</a><span class="tsd-signature-symbol">&gt;</span></h4><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/ecmaos/ecmaos/blob/0d40068f782f2b0ed72fc0e538e4a34d2b086523/core/types/service.ts#L90">core/types/service.ts:90</a></li></ul></aside></div></li></ul></section>
+<li>Defined in <a href="https://github.com/ecmaos/ecmaos/blob/935eab86d288efc43a23ac4eb5c3bb79f9ab8a19/core/types/service.ts#L90">core/types/service.ts:90</a></li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="unregister"><span>unregister</span><a href="#unregister" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures">
@@ -124,7 +124,7 @@
 </div>
 <h4 class="tsd-returns-title">Returns <a href="https://typhonjs-typedoc.github.io/ts-lib-docs/2024/es/interfaces/Promise.html" class="tsd-signature-type external" target="_blank">Promise</a><span class="tsd-signature-symbol">&lt;</span><span class="tsd-signature-type">void</span><span class="tsd-signature-symbol">&gt;</span></h4><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/ecmaos/ecmaos/blob/0d40068f782f2b0ed72fc0e538e4a34d2b086523/core/types/service.ts#L95">core/types/service.ts:95</a></li></ul></aside></div></li></ul></section>
+<li>Defined in <a href="https://github.com/ecmaos/ecmaos/blob/935eab86d288efc43a23ac4eb5c3bb79f9ab8a19/core/types/service.ts#L95">core/types/service.ts:95</a></li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="update"><span>update</span><a href="#update" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures">
@@ -135,7 +135,7 @@
 </div>
 <h4 class="tsd-returns-title">Returns <a href="https://typhonjs-typedoc.github.io/ts-lib-docs/2024/es/interfaces/Promise.html" class="tsd-signature-type external" target="_blank">Promise</a><span class="tsd-signature-symbol">&lt;</span><span class="tsd-signature-type">void</span><span class="tsd-signature-symbol">&gt;</span></h4><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/ecmaos/ecmaos/blob/0d40068f782f2b0ed72fc0e538e4a34d2b086523/core/types/service.ts#L100">core/types/service.ts:100</a></li></ul></aside></div></li></ul></section>
+<li>Defined in <a href="https://github.com/ecmaos/ecmaos/blob/935eab86d288efc43a23ac4eb5c3bb79f9ab8a19/core/types/service.ts#L100">core/types/service.ts:100</a></li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="wire"><span>wire</span><a href="#wire" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures">
@@ -152,7 +152,7 @@ reports to the terminal).</p>
 <li><span><span class="tsd-kind-parameter">wiring</span>: <a href="types_service.ServiceWiring.html" class="tsd-signature-type tsd-kind-interface">ServiceWiring</a></span></li></ul></div>
 <h4 class="tsd-returns-title">Returns <span class="tsd-signature-type">void</span></h4><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/ecmaos/ecmaos/blob/0d40068f782f2b0ed72fc0e538e4a34d2b086523/core/types/service.ts#L62">core/types/service.ts:62</a></li></ul></aside></div></li></ul></section></section></details></div>
+<li>Defined in <a href="https://github.com/ecmaos/ecmaos/blob/935eab86d288efc43a23ac4eb5c3bb79f9ab8a19/core/types/service.ts#L62">core/types/service.ts:62</a></li></ul></aside></div></li></ul></section></section></details></div>
 <div class="col-sidebar" tabindex="-1">
 <div class="page-menu">
 <div class="tsd-navigation settings">

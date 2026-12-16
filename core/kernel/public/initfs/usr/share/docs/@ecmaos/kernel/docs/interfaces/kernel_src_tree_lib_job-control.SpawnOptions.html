@@ -12,7 +12,7 @@
 <h1>Interface SpawnOptions</h1></div>
 <div class="tsd-signature"><span class="tsd-signature-keyword">interface</span> <span class="tsd-kind-interface">SpawnOptions</span> <span class="tsd-signature-symbol">{</span><br>&nbsp;&nbsp;&nbsp;&nbsp;<a class="tsd-kind-property" href="#controllingtty">controllingTty</a><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">TTY</span><span class="tsd-signature-symbol">;</span><br>&nbsp;&nbsp;&nbsp;&nbsp;<a class="tsd-kind-property" href="#credentials">credentials</a><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">Credentials</span><span class="tsd-signature-symbol">;</span><br>&nbsp;&nbsp;&nbsp;&nbsp;<a class="tsd-kind-property" href="#cwd">cwd</a><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">;</span><br>&nbsp;&nbsp;&nbsp;&nbsp;<a class="tsd-kind-property" href="#env">env</a><span class="tsd-signature-symbol">?:</span> <a href="https://typhonjs-typedoc.github.io/ts-lib-docs/2024/es/types/Record.html" class="tsd-signature-type external" target="_blank">Record</a><span class="tsd-signature-symbol">&lt;</span><span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">,</span> <span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">&gt;</span><span class="tsd-signature-symbol">;</span><br>&nbsp;&nbsp;&nbsp;&nbsp;<a class="tsd-kind-property" href="#exactfds">exactFds</a><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">boolean</span><span class="tsd-signature-symbol">;</span><br>&nbsp;&nbsp;&nbsp;&nbsp;<a class="tsd-kind-property" href="#fds">fds</a><span class="tsd-signature-symbol">?:</span> <a href="https://typhonjs-typedoc.github.io/ts-lib-docs/2024/es/types/Record.html" class="tsd-signature-type external" target="_blank">Record</a><span class="tsd-signature-symbol">&lt;</span><span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">,</span> <span class="tsd-signature-type">number</span><span class="tsd-signature-symbol">&gt;</span><span class="tsd-signature-symbol">;</span><br>&nbsp;&nbsp;&nbsp;&nbsp;<a class="tsd-kind-property" href="#foreground">foreground</a><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">boolean</span><span class="tsd-signature-symbol">;</span><br>&nbsp;&nbsp;&nbsp;&nbsp;<a class="tsd-kind-property" href="#pgid">pgid</a><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">number</span><span class="tsd-signature-symbol">;</span><br>&nbsp;&nbsp;&nbsp;&nbsp;<a class="tsd-kind-property" href="#setsid">setsid</a><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">boolean</span><span class="tsd-signature-symbol">;</span><br>&nbsp;&nbsp;&nbsp;&nbsp;<a class="tsd-kind-property" href="#signals">signals</a><span class="tsd-signature-symbol">?:</span> <a href="kernel_src_tree_lib_job-control.SignalState.html" class="tsd-signature-type tsd-kind-interface">SignalState</a><span class="tsd-signature-symbol">;</span><br>&nbsp;&nbsp;&nbsp;&nbsp;<a class="tsd-kind-property" href="#terminal">terminal</a><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-symbol">{</span> <span class="tsd-kind-property">zfsTty</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">TTY</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">null</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">undefined</span><span class="tsd-signature-symbol">;</span> <span class="tsd-kind-call-signature">attachInput</span><span class="tsd-signature-symbol">()</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-symbol">()</span> <span class="tsd-signature-symbol">=&gt;</span> <span class="tsd-signature-type">void</span> <span class="tsd-signature-symbol">}</span><span class="tsd-signature-symbol">;</span><br>&nbsp;&nbsp;&nbsp;&nbsp;<a class="tsd-kind-property" href="#trace">trace</a><span class="tsd-signature-symbol">?:</span> <a href="kernel_src_tree_lib_syscall-trace.Tracer.html" class="tsd-signature-type tsd-kind-interface">Tracer</a><span class="tsd-signature-symbol">;</span><br><span class="tsd-signature-symbol">}</span></div><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/ecmaos/ecmaos/blob/0d40068f782f2b0ed72fc0e538e4a34d2b086523/core/kernel/src/tree/lib/job-control.ts#L476">core/kernel/src/tree/lib/job-control.ts:476</a></li></ul></aside>
+<li>Defined in <a href="https://github.com/ecmaos/ecmaos/blob/935eab86d288efc43a23ac4eb5c3bb79f9ab8a19/core/kernel/src/tree/lib/job-control.ts#L476">core/kernel/src/tree/lib/job-control.ts:476</a></li></ul></aside>
 <section class="tsd-panel-group tsd-index-group">
 <section class="tsd-panel tsd-index-panel">
 <details class="tsd-index-content tsd-accordion" open=""><summary class="tsd-accordion-summary tsd-index-summary"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-chevronDown"></use></svg>
@@ -43,7 +43,7 @@
 <code>login_tty</code> does for the child of <code>forkpty</code> (<code>script</code>'s shell on its pty); the keyboard is not routed anywhere</p>
 </div><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/ecmaos/ecmaos/blob/0d40068f782f2b0ed72fc0e538e4a34d2b086523/core/kernel/src/tree/lib/job-control.ts#L511">core/kernel/src/tree/lib/job-control.ts:511</a></li></ul></aside></section>
+<li>Defined in <a href="https://github.com/ecmaos/ecmaos/blob/935eab86d288efc43a23ac4eb5c3bb79f9ab8a19/core/kernel/src/tree/lib/job-control.ts#L511">core/kernel/src/tree/lib/job-control.ts:511</a></li></ul></aside></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="credentials"><code class="tsd-tag">Optional</code><span>credentials</span><a href="#credentials" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <div class="tsd-signature"><span class="tsd-kind-property">credentials</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">Credentials</span></div>
@@ -51,31 +51,31 @@
 root)</p>
 </div><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/ecmaos/ecmaos/blob/0d40068f782f2b0ed72fc0e538e4a34d2b086523/core/kernel/src/tree/lib/job-control.ts#L501">core/kernel/src/tree/lib/job-control.ts:501</a></li></ul></aside></section>
+<li>Defined in <a href="https://github.com/ecmaos/ecmaos/blob/935eab86d288efc43a23ac4eb5c3bb79f9ab8a19/core/kernel/src/tree/lib/job-control.ts#L501">core/kernel/src/tree/lib/job-control.ts:501</a></li></ul></aside></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="cwd"><code class="tsd-tag">Optional</code><span>cwd</span><a href="#cwd" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <div class="tsd-signature"><span class="tsd-kind-property">cwd</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">string</span></div><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/ecmaos/ecmaos/blob/0d40068f782f2b0ed72fc0e538e4a34d2b086523/core/kernel/src/tree/lib/job-control.ts#L477">core/kernel/src/tree/lib/job-control.ts:477</a></li></ul></aside></section>
+<li>Defined in <a href="https://github.com/ecmaos/ecmaos/blob/935eab86d288efc43a23ac4eb5c3bb79f9ab8a19/core/kernel/src/tree/lib/job-control.ts#L477">core/kernel/src/tree/lib/job-control.ts:477</a></li></ul></aside></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="env"><code class="tsd-tag">Optional</code><span>env</span><a href="#env" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <div class="tsd-signature"><span class="tsd-kind-property">env</span><span class="tsd-signature-symbol">?:</span> <a href="https://typhonjs-typedoc.github.io/ts-lib-docs/2024/es/types/Record.html" class="tsd-signature-type external" target="_blank">Record</a><span class="tsd-signature-symbol">&lt;</span><span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">,</span> <span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">&gt;</span></div><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/ecmaos/ecmaos/blob/0d40068f782f2b0ed72fc0e538e4a34d2b086523/core/kernel/src/tree/lib/job-control.ts#L478">core/kernel/src/tree/lib/job-control.ts:478</a></li></ul></aside></section>
+<li>Defined in <a href="https://github.com/ecmaos/ecmaos/blob/935eab86d288efc43a23ac4eb5c3bb79f9ab8a19/core/kernel/src/tree/lib/job-control.ts#L478">core/kernel/src/tree/lib/job-control.ts:478</a></li></ul></aside></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="exactfds"><code class="tsd-tag">Optional</code><span>exact<wbr>Fds</span><a href="#exactfds" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <div class="tsd-signature"><span class="tsd-kind-property">exactFds</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">boolean</span></div>
 <div class="tsd-comment tsd-typography"><p><code>fds</code> is the child's whole table: it gets nothing else, not even the caller's 0 to 2 (<code>posix_spawn</code> closing one)</p>
 </div><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/ecmaos/ecmaos/blob/0d40068f782f2b0ed72fc0e538e4a34d2b086523/core/kernel/src/tree/lib/job-control.ts#L482">core/kernel/src/tree/lib/job-control.ts:482</a></li></ul></aside></section>
+<li>Defined in <a href="https://github.com/ecmaos/ecmaos/blob/935eab86d288efc43a23ac4eb5c3bb79f9ab8a19/core/kernel/src/tree/lib/job-control.ts#L482">core/kernel/src/tree/lib/job-control.ts:482</a></li></ul></aside></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="fds"><code class="tsd-tag">Optional</code><span>fds</span><a href="#fds" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <div class="tsd-signature"><span class="tsd-kind-property">fds</span><span class="tsd-signature-symbol">?:</span> <a href="https://typhonjs-typedoc.github.io/ts-lib-docs/2024/es/types/Record.html" class="tsd-signature-type external" target="_blank">Record</a><span class="tsd-signature-symbol">&lt;</span><span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">,</span> <span class="tsd-signature-type">number</span><span class="tsd-signature-symbol">&gt;</span></div>
 <div class="tsd-comment tsd-typography"><p>child fd -&gt; caller fd: the <code>dup2</code> file actions of <code>posix_spawn</code></p>
 </div><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/ecmaos/ecmaos/blob/0d40068f782f2b0ed72fc0e538e4a34d2b086523/core/kernel/src/tree/lib/job-control.ts#L480">core/kernel/src/tree/lib/job-control.ts:480</a></li></ul></aside></section>
+<li>Defined in <a href="https://github.com/ecmaos/ecmaos/blob/935eab86d288efc43a23ac4eb5c3bb79f9ab8a19/core/kernel/src/tree/lib/job-control.ts#L480">core/kernel/src/tree/lib/job-control.ts:480</a></li></ul></aside></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="foreground"><code class="tsd-tag">Optional</code><span>foreground</span><a href="#foreground" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <div class="tsd-signature"><span class="tsd-kind-property">foreground</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">boolean</span></div>
@@ -84,12 +84,12 @@ doing job control gives its foreground job the terminal this way, before the pro
 after the spawn would come too late for a program that reads at once, which would stop on <code>SIGTTIN</code>).</p>
 </div><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/ecmaos/ecmaos/blob/0d40068f782f2b0ed72fc0e538e4a34d2b086523/core/kernel/src/tree/lib/job-control.ts#L491">core/kernel/src/tree/lib/job-control.ts:491</a></li></ul></aside></section>
+<li>Defined in <a href="https://github.com/ecmaos/ecmaos/blob/935eab86d288efc43a23ac4eb5c3bb79f9ab8a19/core/kernel/src/tree/lib/job-control.ts#L491">core/kernel/src/tree/lib/job-control.ts:491</a></li></ul></aside></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="pgid"><code class="tsd-tag">Optional</code><span>pgid</span><a href="#pgid" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <div class="tsd-signature"><span class="tsd-kind-property">pgid</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">number</span></div><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/ecmaos/ecmaos/blob/0d40068f782f2b0ed72fc0e538e4a34d2b086523/core/kernel/src/tree/lib/job-control.ts#L485">core/kernel/src/tree/lib/job-control.ts:485</a></li></ul></aside></section>
+<li>Defined in <a href="https://github.com/ecmaos/ecmaos/blob/935eab86d288efc43a23ac4eb5c3bb79f9ab8a19/core/kernel/src/tree/lib/job-control.ts#L485">core/kernel/src/tree/lib/job-control.ts:485</a></li></ul></aside></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="setsid"><code class="tsd-tag">Optional</code><span>setsid</span><a href="#setsid" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <div class="tsd-signature"><span class="tsd-kind-property">setsid</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">boolean</span></div>
@@ -97,14 +97,14 @@ after the spawn would come too late for a program that reads at once, which woul
 controlling terminal, as <code>login</code> and <code>getty</code> do.</p>
 </div><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/ecmaos/ecmaos/blob/0d40068f782f2b0ed72fc0e538e4a34d2b086523/core/kernel/src/tree/lib/job-control.ts#L496">core/kernel/src/tree/lib/job-control.ts:496</a></li></ul></aside></section>
+<li>Defined in <a href="https://github.com/ecmaos/ecmaos/blob/935eab86d288efc43a23ac4eb5c3bb79f9ab8a19/core/kernel/src/tree/lib/job-control.ts#L496">core/kernel/src/tree/lib/job-control.ts:496</a></li></ul></aside></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="signals"><code class="tsd-tag">Optional</code><span>signals</span><a href="#signals" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <div class="tsd-signature"><span class="tsd-kind-property">signals</span><span class="tsd-signature-symbol">?:</span> <a href="kernel_src_tree_lib_job-control.SignalState.html" class="tsd-signature-type tsd-kind-interface">SignalState</a></div>
 <div class="tsd-comment tsd-typography"><p>The signals the child starts with ignored and blocked, as sigsets of signals 1 to 31 (see <a href="../functions/kernel_src_tree_lib_job-control.signalStateOf.html" class="tsd-kind-function">signalStateOf</a>)</p>
 </div><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/ecmaos/ecmaos/blob/0d40068f782f2b0ed72fc0e538e4a34d2b086523/core/kernel/src/tree/lib/job-control.ts#L484">core/kernel/src/tree/lib/job-control.ts:484</a></li></ul></aside></section>
+<li>Defined in <a href="https://github.com/ecmaos/ecmaos/blob/935eab86d288efc43a23ac4eb5c3bb79f9ab8a19/core/kernel/src/tree/lib/job-control.ts#L484">core/kernel/src/tree/lib/job-control.ts:484</a></li></ul></aside></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="terminal"><code class="tsd-tag">Optional</code><span>terminal</span><a href="#terminal" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <div class="tsd-signature"><span class="tsd-kind-property">terminal</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-symbol">{</span> <span class="tsd-kind-property">zfsTty</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">TTY</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">null</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">undefined</span><span class="tsd-signature-symbol">;</span> <span class="tsd-kind-call-signature">attachInput</span><span class="tsd-signature-symbol">()</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-symbol">()</span> <span class="tsd-signature-symbol">=&gt;</span> <span class="tsd-signature-type">void</span> <span class="tsd-signature-symbol">}</span></div>
@@ -112,14 +112,14 @@ controlling terminal, as <code>login</code> and <code>getty</code> do.</p>
 it runs.</p>
 </div><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/ecmaos/ecmaos/blob/0d40068f782f2b0ed72fc0e538e4a34d2b086523/core/kernel/src/tree/lib/job-control.ts#L506">core/kernel/src/tree/lib/job-control.ts:506</a></li></ul></aside></section>
+<li>Defined in <a href="https://github.com/ecmaos/ecmaos/blob/935eab86d288efc43a23ac4eb5c3bb79f9ab8a19/core/kernel/src/tree/lib/job-control.ts#L506">core/kernel/src/tree/lib/job-control.ts:506</a></li></ul></aside></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="trace"><code class="tsd-tag">Optional</code><span>trace</span><a href="#trace" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <div class="tsd-signature"><span class="tsd-kind-property">trace</span><span class="tsd-signature-symbol">?:</span> <a href="kernel_src_tree_lib_syscall-trace.Tracer.html" class="tsd-signature-type tsd-kind-interface">Tracer</a></div>
 <div class="tsd-comment tsd-typography"><p>Record the child's system calls (<code>strace</code>)</p>
 </div><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/ecmaos/ecmaos/blob/0d40068f782f2b0ed72fc0e538e4a34d2b086523/core/kernel/src/tree/lib/job-control.ts#L513">core/kernel/src/tree/lib/job-control.ts:513</a></li></ul></aside></section></section></details></div>
+<li>Defined in <a href="https://github.com/ecmaos/ecmaos/blob/935eab86d288efc43a23ac4eb5c3bb79f9ab8a19/core/kernel/src/tree/lib/job-control.ts#L513">core/kernel/src/tree/lib/job-control.ts:513</a></li></ul></aside></section></section></details></div>
 <div class="col-sidebar" tabindex="-1">
 <div class="page-menu">
 <div class="tsd-navigation settings">

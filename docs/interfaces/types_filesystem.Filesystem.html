@@ -15,7 +15,7 @@
 </div></section>
 <div class="tsd-signature"><span class="tsd-signature-keyword">interface</span> <span class="tsd-kind-interface">Filesystem</span> <span class="tsd-signature-symbol">{</span><br>&nbsp;&nbsp;&nbsp;&nbsp;<a class="tsd-kind-property" href="#config">config</a><span class="tsd-signature-symbol">:</span> <a href="../types/types_filesystem.FilesystemOptions.html" class="tsd-signature-type tsd-kind-type-alias">FilesystemOptions</a><span class="tsd-signature-symbol">&lt;</span><span class="tsd-signature-type">ConfigMounts</span><span class="tsd-signature-symbol">&gt;</span><span class="tsd-signature-symbol">;</span><br>&nbsp;&nbsp;&nbsp;&nbsp;<a class="tsd-kind-property" href="#constants">constants</a><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">any</span><span class="tsd-signature-symbol">;</span><br>&nbsp;&nbsp;&nbsp;&nbsp;<a class="tsd-kind-property" href="#fs">fs</a><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">__module</span><span class="tsd-signature-symbol">;</span><br>&nbsp;&nbsp;&nbsp;&nbsp;<a class="tsd-kind-property" href="#fssync">fsSync</a><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">__module</span><span class="tsd-signature-symbol">;</span><br>&nbsp;&nbsp;&nbsp;&nbsp;<a class="tsd-kind-property" href="#mounts">mounts</a><span class="tsd-signature-symbol">:</span> <a href="https://typhonjs-typedoc.github.io/ts-lib-docs/2024/es/interfaces/Map.html" class="tsd-signature-type external" target="_blank">Map</a><span class="tsd-signature-symbol">&lt;</span><span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">,</span> <span class="tsd-signature-type">FileSystem</span><span class="tsd-signature-symbol">&gt;</span><span class="tsd-signature-symbol">;</span><br>&nbsp;&nbsp;&nbsp;&nbsp;<a class="tsd-kind-call-signature" href="#configure-1">configure</a><span class="tsd-signature-symbol">(</span><span class="tsd-kind-parameter">options</span><span class="tsd-signature-symbol">:</span> <a href="https://typhonjs-typedoc.github.io/ts-lib-docs/2024/es/types/Partial.html" class="tsd-signature-type external" target="_blank">Partial</a><span class="tsd-signature-symbol">&lt;</span><a href="../types/types_filesystem.FilesystemOptions.html" class="tsd-signature-type tsd-kind-type-alias">FilesystemOptions</a><span class="tsd-signature-symbol">&lt;</span><span class="tsd-signature-type">ConfigMounts</span><span class="tsd-signature-symbol">&gt;</span><span class="tsd-signature-symbol">&gt;</span><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <a href="https://typhonjs-typedoc.github.io/ts-lib-docs/2024/es/interfaces/Promise.html" class="tsd-signature-type external" target="_blank">Promise</a><span class="tsd-signature-symbol">&lt;</span><span class="tsd-signature-type">void</span><span class="tsd-signature-symbol">&gt;</span><span class="tsd-signature-symbol">;</span><br>&nbsp;&nbsp;&nbsp;&nbsp;<a class="tsd-kind-call-signature" href="#descriptions-1">descriptions</a><span class="tsd-signature-symbol">(</span><br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="tsd-kind-parameter">t</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">TFunction</span><span class="tsd-signature-symbol">&lt;</span><span class="tsd-signature-type">"translation"</span><span class="tsd-signature-symbol">,</span> <span class="tsd-signature-type">undefined</span><span class="tsd-signature-symbol">&gt;</span> <span class="tsd-signature-symbol">|</span> (<span class="tsd-signature-symbol">(</span><span class="tsd-kind-parameter">key</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">)</span> <span class="tsd-signature-symbol">=&gt;</span> <span class="tsd-signature-type">string</span>)<span class="tsd-signature-symbol">,</span><br>&nbsp;&nbsp;&nbsp;&nbsp;<span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <a href="https://typhonjs-typedoc.github.io/ts-lib-docs/2024/es/interfaces/Map.html" class="tsd-signature-type external" target="_blank">Map</a><span class="tsd-signature-symbol">&lt;</span><span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">,</span> <span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">&gt;</span><span class="tsd-signature-symbol">;</span><br>&nbsp;&nbsp;&nbsp;&nbsp;<a class="tsd-kind-call-signature" href="#exists-1">exists</a><span class="tsd-signature-symbol">(</span><span class="tsd-kind-parameter">path</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <a href="https://typhonjs-typedoc.github.io/ts-lib-docs/2024/es/interfaces/Promise.html" class="tsd-signature-type external" target="_blank">Promise</a><span class="tsd-signature-symbol">&lt;</span><span class="tsd-signature-type">boolean</span><span class="tsd-signature-symbol">&gt;</span><span class="tsd-signature-symbol">;</span><br>&nbsp;&nbsp;&nbsp;&nbsp;<a class="tsd-kind-call-signature" href="#extracttarball-1">extractTarball</a><span class="tsd-signature-symbol">(</span><span class="tsd-kind-parameter">tarballPath</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">,</span> <span class="tsd-kind-parameter">extractPath</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <a href="https://typhonjs-typedoc.github.io/ts-lib-docs/2024/es/interfaces/Promise.html" class="tsd-signature-type external" target="_blank">Promise</a><span class="tsd-signature-symbol">&lt;</span><span class="tsd-signature-type">void</span><span class="tsd-signature-symbol">&gt;</span><span class="tsd-signature-symbol">;</span><br><span class="tsd-signature-symbol">}</span></div><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/ecmaos/ecmaos/blob/0d40068f782f2b0ed72fc0e538e4a34d2b086523/core/types/filesystem.ts#L78">core/types/filesystem.ts:78</a></li></ul></aside>
+<li>Defined in <a href="https://github.com/ecmaos/ecmaos/blob/935eab86d288efc43a23ac4eb5c3bb79f9ab8a19/core/types/filesystem.ts#L78">core/types/filesystem.ts:78</a></li></ul></aside>
 <section class="tsd-panel-group tsd-index-group">
 <section class="tsd-panel tsd-index-panel">
 <details class="tsd-index-content tsd-accordion" open=""><summary class="tsd-accordion-summary tsd-index-summary"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-chevronDown"></use></svg>
@@ -45,35 +45,35 @@
 <div class="tsd-comment tsd-typography"><p>Get the filesystem configuration</p>
 </div><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/ecmaos/ecmaos/blob/0d40068f782f2b0ed72fc0e538e4a34d2b086523/core/types/filesystem.ts#L80">core/types/filesystem.ts:80</a></li></ul></aside></section>
+<li>Defined in <a href="https://github.com/ecmaos/ecmaos/blob/935eab86d288efc43a23ac4eb5c3bb79f9ab8a19/core/types/filesystem.ts#L80">core/types/filesystem.ts:80</a></li></ul></aside></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="constants"><code class="tsd-tag">Readonly</code><span>constants</span><a href="#constants" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <div class="tsd-signature"><span class="tsd-kind-property">constants</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">any</span></div>
 <div class="tsd-comment tsd-typography"><p>Get filesystem constants</p>
 </div><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/ecmaos/ecmaos/blob/0d40068f782f2b0ed72fc0e538e4a34d2b086523/core/types/filesystem.ts#L82">core/types/filesystem.ts:82</a></li></ul></aside></section>
+<li>Defined in <a href="https://github.com/ecmaos/ecmaos/blob/935eab86d288efc43a23ac4eb5c3bb79f9ab8a19/core/types/filesystem.ts#L82">core/types/filesystem.ts:82</a></li></ul></aside></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="fs"><code class="tsd-tag">Readonly</code><span>fs</span><a href="#fs" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <div class="tsd-signature"><span class="tsd-kind-property">fs</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">__module</span></div>
 <div class="tsd-comment tsd-typography"><p>Get the asynchronous filesystem instance</p>
 </div><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/ecmaos/ecmaos/blob/0d40068f782f2b0ed72fc0e538e4a34d2b086523/core/types/filesystem.ts#L88">core/types/filesystem.ts:88</a></li></ul></aside></section>
+<li>Defined in <a href="https://github.com/ecmaos/ecmaos/blob/935eab86d288efc43a23ac4eb5c3bb79f9ab8a19/core/types/filesystem.ts#L88">core/types/filesystem.ts:88</a></li></ul></aside></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="fssync"><code class="tsd-tag">Readonly</code><span>fs<wbr>Sync</span><a href="#fssync" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <div class="tsd-signature"><span class="tsd-kind-property">fsSync</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">__module</span></div>
 <div class="tsd-comment tsd-typography"><p>Get the synchronous filesystem instance</p>
 </div><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/ecmaos/ecmaos/blob/0d40068f782f2b0ed72fc0e538e4a34d2b086523/core/types/filesystem.ts#L90">core/types/filesystem.ts:90</a></li></ul></aside></section>
+<li>Defined in <a href="https://github.com/ecmaos/ecmaos/blob/935eab86d288efc43a23ac4eb5c3bb79f9ab8a19/core/types/filesystem.ts#L90">core/types/filesystem.ts:90</a></li></ul></aside></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="mounts"><code class="tsd-tag">Readonly</code><span>mounts</span><a href="#mounts" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <div class="tsd-signature"><span class="tsd-kind-property">mounts</span><span class="tsd-signature-symbol">:</span> <a href="https://typhonjs-typedoc.github.io/ts-lib-docs/2024/es/interfaces/Map.html" class="tsd-signature-type external" target="_blank">Map</a><span class="tsd-signature-symbol">&lt;</span><span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">,</span> <span class="tsd-signature-type">FileSystem</span><span class="tsd-signature-symbol">&gt;</span></div>
 <div class="tsd-comment tsd-typography"><p>Get mounted filesystems</p>
 </div><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/ecmaos/ecmaos/blob/0d40068f782f2b0ed72fc0e538e4a34d2b086523/core/types/filesystem.ts#L92">core/types/filesystem.ts:92</a></li></ul></aside></section></section></details>
+<li>Defined in <a href="https://github.com/ecmaos/ecmaos/blob/935eab86d288efc43a23ac4eb5c3bb79f9ab8a19/core/types/filesystem.ts#L92">core/types/filesystem.ts:92</a></li></ul></aside></section></section></details>
 <details class="tsd-panel-group tsd-member-group tsd-accordion" open=""><summary class="tsd-accordion-summary" data-key="section-Methods"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-chevronDown"></use></svg>
 <h2 class="tsd-anchor-link" id="methods-1">Methods<a href="#methods-1" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h2></summary>
 <section>
@@ -93,7 +93,7 @@
 </div></li></ul></div>
 <h4 class="tsd-returns-title">Returns <a href="https://typhonjs-typedoc.github.io/ts-lib-docs/2024/es/interfaces/Promise.html" class="tsd-signature-type external" target="_blank">Promise</a><span class="tsd-signature-symbol">&lt;</span><span class="tsd-signature-type">void</span><span class="tsd-signature-symbol">&gt;</span></h4><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/ecmaos/ecmaos/blob/0d40068f782f2b0ed72fc0e538e4a34d2b086523/core/types/filesystem.ts#L98">core/types/filesystem.ts:98</a></li></ul></aside></div></li></ul></section>
+<li>Defined in <a href="https://github.com/ecmaos/ecmaos/blob/935eab86d288efc43a23ac4eb5c3bb79f9ab8a19/core/types/filesystem.ts#L98">core/types/filesystem.ts:98</a></li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="descriptions"><span>descriptions</span><a href="#descriptions" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures">
@@ -110,7 +110,7 @@
 </div></li></ul></div>
 <h4 class="tsd-returns-title">Returns <a href="https://typhonjs-typedoc.github.io/ts-lib-docs/2024/es/interfaces/Map.html" class="tsd-signature-type external" target="_blank">Map</a><span class="tsd-signature-symbol">&lt;</span><span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">,</span> <span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">&gt;</span></h4><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/ecmaos/ecmaos/blob/0d40068f782f2b0ed72fc0e538e4a34d2b086523/core/types/filesystem.ts#L117">core/types/filesystem.ts:117</a></li></ul></aside></div></li></ul></section>
+<li>Defined in <a href="https://github.com/ecmaos/ecmaos/blob/935eab86d288efc43a23ac4eb5c3bb79f9ab8a19/core/types/filesystem.ts#L117">core/types/filesystem.ts:117</a></li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="exists"><span>exists</span><a href="#exists" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures">
@@ -127,7 +127,7 @@
 </div></li></ul></div>
 <h4 class="tsd-returns-title">Returns <a href="https://typhonjs-typedoc.github.io/ts-lib-docs/2024/es/interfaces/Promise.html" class="tsd-signature-type external" target="_blank">Promise</a><span class="tsd-signature-symbol">&lt;</span><span class="tsd-signature-type">boolean</span><span class="tsd-signature-symbol">&gt;</span></h4><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/ecmaos/ecmaos/blob/0d40068f782f2b0ed72fc0e538e4a34d2b086523/core/types/filesystem.ts#L104">core/types/filesystem.ts:104</a></li></ul></aside></div></li></ul></section>
+<li>Defined in <a href="https://github.com/ecmaos/ecmaos/blob/935eab86d288efc43a23ac4eb5c3bb79f9ab8a19/core/types/filesystem.ts#L104">core/types/filesystem.ts:104</a></li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="extracttarball"><span>extract<wbr>Tarball</span><a href="#extracttarball" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures">
@@ -147,7 +147,7 @@
 </div></li></ul></div>
 <h4 class="tsd-returns-title">Returns <a href="https://typhonjs-typedoc.github.io/ts-lib-docs/2024/es/interfaces/Promise.html" class="tsd-signature-type external" target="_blank">Promise</a><span class="tsd-signature-symbol">&lt;</span><span class="tsd-signature-type">void</span><span class="tsd-signature-symbol">&gt;</span></h4><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/ecmaos/ecmaos/blob/0d40068f782f2b0ed72fc0e538e4a34d2b086523/core/types/filesystem.ts#L111">core/types/filesystem.ts:111</a></li></ul></aside></div></li></ul></section></section></details></div>
+<li>Defined in <a href="https://github.com/ecmaos/ecmaos/blob/935eab86d288efc43a23ac4eb5c3bb79f9ab8a19/core/types/filesystem.ts#L111">core/types/filesystem.ts:111</a></li></ul></aside></div></li></ul></section></section></details></div>
 <div class="col-sidebar" tabindex="-1">
 <div class="page-menu">
 <div class="tsd-navigation settings">

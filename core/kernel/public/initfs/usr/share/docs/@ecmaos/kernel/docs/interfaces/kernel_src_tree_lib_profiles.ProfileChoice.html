@@ -12,7 +12,7 @@
 <h1>Interface ProfileChoice</h1></div>
 <div class="tsd-signature"><span class="tsd-signature-keyword">interface</span> <span class="tsd-kind-interface">ProfileChoice</span> <span class="tsd-signature-symbol">{</span><br>&nbsp;&nbsp;&nbsp;&nbsp;<a class="tsd-kind-property" href="#ask">ask</a><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-symbol">()</span> <span class="tsd-signature-symbol">=&gt;</span> <a href="https://typhonjs-typedoc.github.io/ts-lib-docs/2024/es/interfaces/Promise.html" class="tsd-signature-type external" target="_blank">Promise</a><span class="tsd-signature-symbol">&lt;</span><br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="tsd-signature-type">"standard"</span><br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">"minimal"</span><br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">"developer"</span><br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">"everything"</span><br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">undefined</span><span class="tsd-signature-symbol">,</span><br>&nbsp;&nbsp;&nbsp;&nbsp;<span class="tsd-signature-symbol">&gt;</span><span class="tsd-signature-symbol">;</span><br>&nbsp;&nbsp;&nbsp;&nbsp;<a class="tsd-kind-property" href="#deferask">deferAsk</a><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">boolean</span><span class="tsd-signature-symbol">;</span><br>&nbsp;&nbsp;&nbsp;&nbsp;<a class="tsd-kind-property" href="#hasprograms">hasPrograms</a><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">boolean</span><span class="tsd-signature-symbol">;</span><br>&nbsp;&nbsp;&nbsp;&nbsp;<a class="tsd-kind-property" href="#requested">requested</a><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">;</span><br><span class="tsd-signature-symbol">}</span></div><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/ecmaos/ecmaos/blob/0d40068f782f2b0ed72fc0e538e4a34d2b086523/core/kernel/src/tree/lib/profiles.ts#L37">core/kernel/src/tree/lib/profiles.ts:37</a></li></ul></aside>
+<li>Defined in <a href="https://github.com/ecmaos/ecmaos/blob/935eab86d288efc43a23ac4eb5c3bb79f9ab8a19/core/kernel/src/tree/lib/profiles.ts#L37">core/kernel/src/tree/lib/profiles.ts:37</a></li></ul></aside>
 <section class="tsd-panel-group tsd-index-group">
 <section class="tsd-panel tsd-index-panel">
 <details class="tsd-index-content tsd-accordion" open=""><summary class="tsd-accordion-summary tsd-index-summary"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-chevronDown"></use></svg>
@@ -34,28 +34,28 @@
 <div class="tsd-comment tsd-typography"><p>Asks a person, on a first boot in an interactive host; resolves to nothing if nobody answers</p>
 </div><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/ecmaos/ecmaos/blob/0d40068f782f2b0ed72fc0e538e4a34d2b086523/core/kernel/src/tree/lib/profiles.ts#L43">core/kernel/src/tree/lib/profiles.ts:43</a></li></ul></aside></section>
+<li>Defined in <a href="https://github.com/ecmaos/ecmaos/blob/935eab86d288efc43a23ac4eb5c3bb79f9ab8a19/core/kernel/src/tree/lib/profiles.ts#L43">core/kernel/src/tree/lib/profiles.ts:43</a></li></ul></aside></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="deferask"><code class="tsd-tag">Optional</code><span>defer<wbr>Ask</span><a href="#deferask" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <div class="tsd-signature"><span class="tsd-kind-property">deferAsk</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">boolean</span></div>
 <div class="tsd-comment tsd-typography"><p>A first boot with a person to ask, who is asked later (the terminal is not ready yet): nothing is recorded and <code>ask</code> is set in the answer</p>
 </div><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/ecmaos/ecmaos/blob/0d40068f782f2b0ed72fc0e538e4a34d2b086523/core/kernel/src/tree/lib/profiles.ts#L45">core/kernel/src/tree/lib/profiles.ts:45</a></li></ul></aside></section>
+<li>Defined in <a href="https://github.com/ecmaos/ecmaos/blob/935eab86d288efc43a23ac4eb5c3bb79f9ab8a19/core/kernel/src/tree/lib/profiles.ts#L45">core/kernel/src/tree/lib/profiles.ts:45</a></li></ul></aside></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="hasprograms"><span>has<wbr>Programs</span><a href="#hasprograms" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <div class="tsd-signature"><span class="tsd-kind-property">hasPrograms</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">boolean</span></div>
 <div class="tsd-comment tsd-typography"><p>Whether the machine already has programs from the catalog (stamps)</p>
 </div><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/ecmaos/ecmaos/blob/0d40068f782f2b0ed72fc0e538e4a34d2b086523/core/kernel/src/tree/lib/profiles.ts#L41">core/kernel/src/tree/lib/profiles.ts:41</a></li></ul></aside></section>
+<li>Defined in <a href="https://github.com/ecmaos/ecmaos/blob/935eab86d288efc43a23ac4eb5c3bb79f9ab8a19/core/kernel/src/tree/lib/profiles.ts#L41">core/kernel/src/tree/lib/profiles.ts:41</a></li></ul></aside></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="requested"><code class="tsd-tag">Optional</code><span>requested</span><a href="#requested" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <div class="tsd-signature"><span class="tsd-kind-property">requested</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">string</span></div>
 <div class="tsd-comment tsd-typography"><p><code>KernelOptions.profile</code>, <code>?profile=</code> or <code>ECMAOS_PROFILE</code>: it wins over everything and is not recorded</p>
 </div><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/ecmaos/ecmaos/blob/0d40068f782f2b0ed72fc0e538e4a34d2b086523/core/kernel/src/tree/lib/profiles.ts#L39">core/kernel/src/tree/lib/profiles.ts:39</a></li></ul></aside></section></section></details></div>
+<li>Defined in <a href="https://github.com/ecmaos/ecmaos/blob/935eab86d288efc43a23ac4eb5c3bb79f9ab8a19/core/kernel/src/tree/lib/profiles.ts#L39">core/kernel/src/tree/lib/profiles.ts:39</a></li></ul></aside></section></section></details></div>
 <div class="col-sidebar" tabindex="-1">
 <div class="page-menu">
 <div class="tsd-navigation settings">

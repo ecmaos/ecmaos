@@ -1,6 +1,6 @@
 {
   "name": "ecmaos",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "ecmaOS: Micro-kernel and framework for web technologies",
   "homepage": "https://github.com/ecmaos/ecmaos#readme",
   "license": "MIT OR Apache-2.0",

@@ -15,7 +15,7 @@
 </div></section>
 <div class="tsd-signature"><span class="tsd-signature-keyword">interface</span> <span class="tsd-kind-interface">WindowReports</span> <span class="tsd-signature-symbol">{</span><br>&nbsp;&nbsp;&nbsp;&nbsp;<a class="tsd-kind-call-signature" href="#call-1">call</a><span class="tsd-signature-symbol">(</span><span class="tsd-kind-parameter">id</span><span class="tsd-signature-symbol">:</span> <a href="../types/types_windows.WindowId.html" class="tsd-signature-type tsd-kind-type-alias">WindowId</a><span class="tsd-signature-symbol">,</span> <span class="tsd-kind-parameter">op</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">,</span> <span class="tsd-kind-parameter">args</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">unknown</span><span class="tsd-signature-symbol">[]</span><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <a href="https://typhonjs-typedoc.github.io/ts-lib-docs/2024/es/interfaces/Promise.html" class="tsd-signature-type external" target="_blank">Promise</a><span class="tsd-signature-symbol">&lt;</span><span class="tsd-signature-type">unknown</span><span class="tsd-signature-symbol">&gt;</span><span class="tsd-signature-symbol">;</span><br>&nbsp;&nbsp;&nbsp;&nbsp;<a class="tsd-kind-call-signature" href="#changed-1">changed</a><span class="tsd-signature-symbol">(</span><br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="tsd-kind-parameter">id</span><span class="tsd-signature-symbol">:</span> <a href="../types/types_windows.WindowId.html" class="tsd-signature-type tsd-kind-type-alias">WindowId</a><span class="tsd-signature-symbol">,</span><br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="tsd-kind-parameter">patch</span><span class="tsd-signature-symbol">:</span> <a href="https://typhonjs-typedoc.github.io/ts-lib-docs/2024/es/types/Partial.html" class="tsd-signature-type external" target="_blank">Partial</a><span class="tsd-signature-symbol">&lt;</span><a href="https://typhonjs-typedoc.github.io/ts-lib-docs/2024/es/types/Pick.html" class="tsd-signature-type external" target="_blank">Pick</a><span class="tsd-signature-symbol">&lt;</span><a href="types_windows.WindowInfo.html" class="tsd-signature-type tsd-kind-interface">WindowInfo</a><span class="tsd-signature-symbol">,</span> <span class="tsd-signature-type">"state"</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">"geometry"</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">"title"</span><span class="tsd-signature-symbol">&gt;</span><span class="tsd-signature-symbol">&gt;</span><span class="tsd-signature-symbol">,</span><br>&nbsp;&nbsp;&nbsp;&nbsp;<span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">void</span><span class="tsd-signature-symbol">;</span><br>&nbsp;&nbsp;&nbsp;&nbsp;<a class="tsd-kind-call-signature" href="#closerequested-1">closeRequested</a><span class="tsd-signature-symbol">(</span><span class="tsd-kind-parameter">id</span><span class="tsd-signature-symbol">:</span> <a href="../types/types_windows.WindowId.html" class="tsd-signature-type tsd-kind-type-alias">WindowId</a><span class="tsd-signature-symbol">,</span> <span class="tsd-kind-parameter">force</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">boolean</span><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">boolean</span><span class="tsd-signature-symbol">;</span><br>&nbsp;&nbsp;&nbsp;&nbsp;<a class="tsd-kind-call-signature" href="#focused-1">focused</a><span class="tsd-signature-symbol">(</span><span class="tsd-kind-parameter">id</span><span class="tsd-signature-symbol">:</span> <a href="../types/types_windows.WindowId.html" class="tsd-signature-type tsd-kind-type-alias">WindowId</a><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">void</span><span class="tsd-signature-symbol">;</span><br>&nbsp;&nbsp;&nbsp;&nbsp;<a class="tsd-kind-call-signature" href="#input-1">input</a><span class="tsd-signature-symbol">(</span><span class="tsd-kind-parameter">id</span><span class="tsd-signature-symbol">:</span> <a href="../types/types_windows.WindowId.html" class="tsd-signature-type tsd-kind-type-alias">WindowId</a><span class="tsd-signature-symbol">,</span> <span class="tsd-kind-parameter">input</span><span class="tsd-signature-symbol">:</span> <a href="../types/types_windows.WindowInput.html" class="tsd-signature-type tsd-kind-type-alias">WindowInput</a><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">void</span><span class="tsd-signature-symbol">;</span><br>&nbsp;&nbsp;&nbsp;&nbsp;<a class="tsd-kind-call-signature" href="#minimizemode-1">minimizeMode</a><span class="tsd-signature-symbol">()</span><span class="tsd-signature-symbol">:</span> <a href="../types/types_windows.MinimizeMode.html" class="tsd-signature-type tsd-kind-type-alias">MinimizeMode</a><span class="tsd-signature-symbol">;</span><br>&nbsp;&nbsp;&nbsp;&nbsp;<a class="tsd-kind-call-signature" href="#workarea-1">workarea</a><span class="tsd-signature-symbol">()</span><span class="tsd-signature-symbol">:</span> <a href="types_windows.WindowInsets.html" class="tsd-signature-type tsd-kind-interface">WindowInsets</a><span class="tsd-signature-symbol">;</span><br><span class="tsd-signature-symbol">}</span></div><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/ecmaos/ecmaos/blob/0d40068f782f2b0ed72fc0e538e4a34d2b086523/core/types/windows.ts#L161">core/types/windows.ts:161</a></li></ul></aside>
+<li>Defined in <a href="https://github.com/ecmaos/ecmaos/blob/935eab86d288efc43a23ac4eb5c3bb79f9ab8a19/core/types/windows.ts#L161">core/types/windows.ts:161</a></li></ul></aside>
 <section class="tsd-panel-group tsd-index-group">
 <section class="tsd-panel tsd-index-panel">
 <details class="tsd-index-content tsd-accordion" open=""><summary class="tsd-accordion-summary tsd-index-summary"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-chevronDown"></use></svg>
@@ -50,7 +50,7 @@
 <li><span><span class="tsd-kind-parameter">args</span>: <span class="tsd-signature-type">unknown</span><span class="tsd-signature-symbol">[]</span></span></li></ul></div>
 <h4 class="tsd-returns-title">Returns <a href="https://typhonjs-typedoc.github.io/ts-lib-docs/2024/es/interfaces/Promise.html" class="tsd-signature-type external" target="_blank">Promise</a><span class="tsd-signature-symbol">&lt;</span><span class="tsd-signature-type">unknown</span><span class="tsd-signature-symbol">&gt;</span></h4><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/ecmaos/ecmaos/blob/0d40068f782f2b0ed72fc0e538e4a34d2b086523/core/types/windows.ts#L170">core/types/windows.ts:170</a></li></ul></aside></div></li></ul></section>
+<li>Defined in <a href="https://github.com/ecmaos/ecmaos/blob/935eab86d288efc43a23ac4eb5c3bb79f9ab8a19/core/types/windows.ts#L170">core/types/windows.ts:170</a></li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="changed"><span>changed</span><a href="#changed" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures">
@@ -66,7 +66,7 @@
 <li><span><span class="tsd-kind-parameter">patch</span>: <a href="https://typhonjs-typedoc.github.io/ts-lib-docs/2024/es/types/Partial.html" class="tsd-signature-type external" target="_blank">Partial</a><span class="tsd-signature-symbol">&lt;</span><a href="https://typhonjs-typedoc.github.io/ts-lib-docs/2024/es/types/Pick.html" class="tsd-signature-type external" target="_blank">Pick</a><span class="tsd-signature-symbol">&lt;</span><a href="types_windows.WindowInfo.html" class="tsd-signature-type tsd-kind-interface">WindowInfo</a><span class="tsd-signature-symbol">,</span> <span class="tsd-signature-type">"state"</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">"geometry"</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">"title"</span><span class="tsd-signature-symbol">&gt;</span><span class="tsd-signature-symbol">&gt;</span></span></li></ul></div>
 <h4 class="tsd-returns-title">Returns <span class="tsd-signature-type">void</span></h4><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/ecmaos/ecmaos/blob/0d40068f782f2b0ed72fc0e538e4a34d2b086523/core/types/windows.ts#L167">core/types/windows.ts:167</a></li></ul></aside></div></li></ul></section>
+<li>Defined in <a href="https://github.com/ecmaos/ecmaos/blob/935eab86d288efc43a23ac4eb5c3bb79f9ab8a19/core/types/windows.ts#L167">core/types/windows.ts:167</a></li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="closerequested"><span>close<wbr>Requested</span><a href="#closerequested" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures">
@@ -82,7 +82,7 @@
 <li><span><code class="tsd-tag">Optional</code><span class="tsd-kind-parameter">force</span>: <span class="tsd-signature-type">boolean</span></span></li></ul></div>
 <h4 class="tsd-returns-title">Returns <span class="tsd-signature-type">boolean</span></h4><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/ecmaos/ecmaos/blob/0d40068f782f2b0ed72fc0e538e4a34d2b086523/core/types/windows.ts#L165">core/types/windows.ts:165</a></li></ul></aside></div></li></ul></section>
+<li>Defined in <a href="https://github.com/ecmaos/ecmaos/blob/935eab86d288efc43a23ac4eb5c3bb79f9ab8a19/core/types/windows.ts#L165">core/types/windows.ts:165</a></li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="focused"><span>focused</span><a href="#focused" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures">
@@ -95,7 +95,7 @@
 <li><span><span class="tsd-kind-parameter">id</span>: <a href="../types/types_windows.WindowId.html" class="tsd-signature-type tsd-kind-type-alias">WindowId</a></span></li></ul></div>
 <h4 class="tsd-returns-title">Returns <span class="tsd-signature-type">void</span></h4><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/ecmaos/ecmaos/blob/0d40068f782f2b0ed72fc0e538e4a34d2b086523/core/types/windows.ts#L168">core/types/windows.ts:168</a></li></ul></aside></div></li></ul></section>
+<li>Defined in <a href="https://github.com/ecmaos/ecmaos/blob/935eab86d288efc43a23ac4eb5c3bb79f9ab8a19/core/types/windows.ts#L168">core/types/windows.ts:168</a></li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="input"><span>input</span><a href="#input" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures">
@@ -111,7 +111,7 @@
 <li><span><span class="tsd-kind-parameter">input</span>: <a href="../types/types_windows.WindowInput.html" class="tsd-signature-type tsd-kind-type-alias">WindowInput</a></span></li></ul></div>
 <h4 class="tsd-returns-title">Returns <span class="tsd-signature-type">void</span></h4><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/ecmaos/ecmaos/blob/0d40068f782f2b0ed72fc0e538e4a34d2b086523/core/types/windows.ts#L163">core/types/windows.ts:163</a></li></ul></aside></div></li></ul></section>
+<li>Defined in <a href="https://github.com/ecmaos/ecmaos/blob/935eab86d288efc43a23ac4eb5c3bb79f9ab8a19/core/types/windows.ts#L163">core/types/windows.ts:163</a></li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="minimizemode"><span>minimize<wbr>Mode</span><a href="#minimizemode" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures">
@@ -122,7 +122,7 @@
 </div>
 <h4 class="tsd-returns-title">Returns <a href="../types/types_windows.MinimizeMode.html" class="tsd-signature-type tsd-kind-type-alias">MinimizeMode</a></h4><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/ecmaos/ecmaos/blob/0d40068f782f2b0ed72fc0e538e4a34d2b086523/core/types/windows.ts#L174">core/types/windows.ts:174</a></li></ul></aside></div></li></ul></section>
+<li>Defined in <a href="https://github.com/ecmaos/ecmaos/blob/935eab86d288efc43a23ac4eb5c3bb79f9ab8a19/core/types/windows.ts#L174">core/types/windows.ts:174</a></li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="workarea"><span>workarea</span><a href="#workarea" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures">
@@ -133,7 +133,7 @@
 </div>
 <h4 class="tsd-returns-title">Returns <a href="types_windows.WindowInsets.html" class="tsd-signature-type tsd-kind-interface">WindowInsets</a></h4><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/ecmaos/ecmaos/blob/0d40068f782f2b0ed72fc0e538e4a34d2b086523/core/types/windows.ts#L172">core/types/windows.ts:172</a></li></ul></aside></div></li></ul></section></section></details></div>
+<li>Defined in <a href="https://github.com/ecmaos/ecmaos/blob/935eab86d288efc43a23ac4eb5c3bb79f9ab8a19/core/types/windows.ts#L172">core/types/windows.ts:172</a></li></ul></aside></div></li></ul></section></section></details></div>
 <div class="col-sidebar" tabindex="-1">
 <div class="page-menu">
 <div class="tsd-navigation settings">

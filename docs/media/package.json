@@ -1,6 +1,6 @@
 {
   "name": "ecmaos",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "ecmaOS: Micro-kernel and framework for web technologies",
   "homepage": "https://github.com/ecmaos/ecmaos#readme",
   "license": "MIT OR Apache-2.0",
@@ -90,6 +90,11 @@
     },
     "patchedDependencies": {
       "@zenfs/core@2.8.3": "patches/@zenfs__core@2.8.3.patch"
-    }
+    },
+    "onlyBuiltDependencies": [
+      "@parcel/watcher",
+      "esbuild",
+      "msw"
+    ]
   }
 }
