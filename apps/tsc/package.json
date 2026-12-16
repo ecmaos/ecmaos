@@ -1,6 +1,6 @@
 {
   "name": "@ecmaos-apps/tsc",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "ecmaOS: tsc, the TypeScript compiler, as tsrs (a Rust port of TypeScript 7) running as WebAssembly",
   "license": "MIT OR Apache-2.0",
   "type": "module",

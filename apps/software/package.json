@@ -1,6 +1,6 @@
 {
   "name": "@ecmaos-apps/software",
-  "version": "0.1.1",
+  "version": "0.2.0",
   "description": "Software: find, install and remove programs and apps in a window",
   "license": "MIT OR Apache-2.0",
   "type": "module",

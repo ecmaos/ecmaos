@@ -1,6 +1,6 @@
 {
   "name": "@ecmaos-apps/ai",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "description": "ai: chat with an OpenAI-compatible model from the ecmaOS terminal",
   "license": "MIT OR Apache-2.0",
   "type": "module",

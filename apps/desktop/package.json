@@ -1,6 +1,6 @@
 {
   "name": "@ecmaos-apps/desktop",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "A desktop environment for ecmaOS: taskbar, launcher and terminal windows",
   "license": "MIT OR Apache-2.0",
   "type": "module",

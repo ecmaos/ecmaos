@@ -1,5 +1,19 @@
 # @ecmaos/kernel
 
+## 1.1.0
+
+### Minor Changes
+
+- 9afa206: feat!: the package manager is now `pkg` (it was `install`), so `install` can be the file-copying command it is on Linux. `pkg install NAME` is the same as before, and a bare `pkg NAME` still installs. The old name is gone with no alias, and so is the separate `uninstall` command (`pkg remove`, or `pkg uninstall`, does it). What the manager keeps moved with it, at the first boot of 1.1: `/var/lib/install` to `/var/lib/pkg`, `/var/cache/install` to `/var/cache/pkg`, `/etc/install` to `/etc/pkg`, and each user's `~/.local/state/install` and `~/.cache/install` likewise. `apt`, `pacman`, `npm`, `pip` and the Software app, and the hints of `command-not-found`, say `pkg`; so do the docs, the tip at login and the package index.
+- 23d76e4: feat: releases have codenames, named after winds: one for each minor version, in alphabetical order (1.0 is Auster, 1.1 is Bora). `/etc/os-release` gets `VERSION_CODENAME`, the name beside the version in `VERSION` and `PRETTY_NAME`, `BUILD_ID`, `ANSI_COLOR`, `SUPPORT_URL` and `BUG_REPORT_URL`, so `lsb_release -c` prints it (it said `n/a`) and `fastfetch` and `hostnamectl` show it; the boot banner names it too. The list is `core/kernel/codenames.json`, and a test fails when the current version has no name.
+- 419c4a7: feat: `rpm`, `dnf` and `yum`, the Fedora and Red Hat package tools, as front-ends of `pkg`. `dnf install`, `remove`, `upgrade`, `list`, `info`, `search`, `provides`, `group` and the rest print dnf's table and prompt (`Is this ok [y/N]:`); `rpm -q`, `-qa`, `-ql`, `-qi`, `-qf`, `-qR`, `--queryformat`, `-i`, `-e` and `-V` answer as rpm does, with every package shown as release `1`, architecture `noarch` (`wasm32` for a WebAssembly program). An `.rpm` holds native code and is refused with a pointer to `pkg install`. The package index gained an `rpm` section of Fedora names (`openssh-clients`, `bind-utils`, `vim-enhanced`, `python3-pip`, `procps-ng` and more).
+
+### Patch Changes
+
+- 126bfdd: fix: the host name line of the login banner uses a satellite dish (📡) instead of the globe, which was drawn in a different style from the other emoji. A new machine gets it; an existing `/etc/issue` is left as it is.
+- Updated dependencies [5dc1d43]
+  - @ecmaos/coreutils@1.1.0
+
 ## 1.0.0
 
 ### Major Changes
