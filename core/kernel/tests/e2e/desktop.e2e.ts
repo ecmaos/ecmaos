@@ -91,10 +91,10 @@ describe.skipIf(browserName !== 'chromium')('the site in a real browser', () => 
   it('installs the graphics programs', async () => {
     // a fresh profile has no signed index, which `apt update` would fetch
     const registry = `--allow-unsigned ${process.env.ECMAOS_E2E_REGISTRY ? `--registry=${process.env.ECMAOS_E2E_REGISTRY} ` : ''}`
-    await type(`install ${registry}@ecmaos-apps/sdlgl @ecmaos-apps/sdlpaint > /tmp/install.out 2>&1; echo done >> /tmp/install.out`)
+    await type(`pkg install ${registry}@ecmaos-apps/sdlgl @ecmaos-apps/sdlpaint > /tmp/install.out 2>&1; echo done >> /tmp/install.out`)
     await until(async () => (await read('/tmp/install.out')).includes('done'), 180_000, 'the install')
     expect(await read('/tmp/install.out')).toContain('sdlgl')
-    expect(await read('/tmp/install.out')).not.toMatch(/^install:|error|failed|404|not found/im)
+    expect(await read('/tmp/install.out')).not.toMatch(/^(pkg|install):|error|failed|404|not found/im)
   })
 
   it('runs a WASI Preview 2 component', async () => {
