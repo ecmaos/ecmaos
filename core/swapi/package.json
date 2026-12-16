@@ -28,7 +28,7 @@
   },
   "dependencies": {
     "@faker-js/faker": "^10.6.0",
-    "hono": "^4.13.14"
+    "hono": "^4.13.16"
   },
   "publishConfig": {
     "access": "public"
