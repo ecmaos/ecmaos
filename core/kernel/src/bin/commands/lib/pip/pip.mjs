@@ -6,8 +6,8 @@
  */
 
 import { join, resolve as resolvePath } from '../path-utils.mjs'
-import { exists, pool, readBytes, readText, size } from '../install/io.mjs'
-import { Failure, confirm, err, out } from '../install/frontend.mjs'
+import { exists, pool, readBytes, readText, size } from '../pkg/io.mjs'
+import { Failure, confirm, err, out } from '../pkg/frontend.mjs'
 import { Index, pureWheel } from './pypi.mjs'
 import { applies, compareVersions, environment, normalize, parseRequirement, satisfies, formatSpecifier } from './pep440.mjs'
 import { resolve } from './resolve.mjs'

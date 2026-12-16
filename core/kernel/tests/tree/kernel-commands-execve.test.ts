@@ -35,14 +35,14 @@ describe('the kernel-native commands as execve programs', () => {
   afterEach(() => { vi.restoreAllMocks() })
 
   it('are real programs under /bin, not legacy stubs', async () => {
-    for (const name of ['download', 'load', 'passwd', 'screensaver', 'snake', 'upload', 'install']) {
+    for (const name of ['download', 'load', 'passwd', 'screensaver', 'snake', 'upload', 'pkg']) {
       const source = await kernel.filesystem.fs.readFile(`/bin/${name}`, 'utf8')
       expect(source.startsWith('#!ecmaos:bin:command:'), name).toBe(false)
     }
   })
 
   it('print usage for --help', async () => {
-    for (const name of ['download', 'load', 'passwd', 'screensaver', 'snake', 'upload', 'install']) {
+    for (const name of ['download', 'load', 'passwd', 'screensaver', 'snake', 'upload', 'pkg']) {
       const { code, err } = await run(`${name} --help`)
       expect(code, name).toBe(0)
       expect(err, name).toContain(`Usage: ${name}`)
@@ -185,17 +185,17 @@ describe('the kernel-native commands as execve programs', () => {
     })
   })
 
-  describe('install', () => {
+  describe('pkg', () => {
     it('needs a package', async () => {
-      const { code, err } = await run('install')
+      const { code, err } = await run('pkg')
       expect(code).toBe(1)
-      expect(err).toContain('Usage: install')
+      expect(err).toContain('Usage: pkg')
     })
 
     it('reports an unreachable registry instead of crashing', async () => {
-      const { code, err } = await run('install left-pad --registry http://127.0.0.1:1')
+      const { code, err } = await run('pkg left-pad --registry http://127.0.0.1:1')
       expect(code).toBe(1)
-      expect(err).toContain('install:')
+      expect(err).toContain('pkg:')
     })
   })
 })

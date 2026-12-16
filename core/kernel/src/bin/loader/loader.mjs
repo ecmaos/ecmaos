@@ -61,7 +61,7 @@ class Module {
 /**
  * @param options.host the file system (see `resolve.mjs`), and `readBytes(path)`
  * @param options.builtinsDir where the built-in modules are
- * @param options.globalLibs where `install` puts packages (`/usr/lib`, `~/.local/lib`)
+ * @param options.globalLibs where `pkg` puts packages (`/usr/lib`, `~/.local/lib`)
  * @param options.transformPath the converter's CommonJS bundle (sucrase), loaded when an ES module first needs it
  * @param options.transform the converter itself (`sucrase.transform`), when the caller has it
  */

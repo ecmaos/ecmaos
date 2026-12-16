@@ -39,7 +39,7 @@ describe('npm packages run', { timeout: 60000 }, () => {
     routes.set(`/${name}`, () => ({ body: JSON.stringify({ name, 'dist-tags': { latest: version }, versions: { [version]: { ...full, dist: { tarball: `${registry}/${name}/-/${version}.tgz`, integrity } } } }) }))
   }
   const install = async (name: string) => {
-    const result = await run(`install ${name} --registry ${registry}`)
+    const result = await run(`pkg ${name} --registry ${registry}`)
     expect(result.code, result.err).toBe(0)
   }
 

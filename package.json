@@ -90,6 +90,11 @@
     },
     "patchedDependencies": {
       "@zenfs/core@2.8.3": "patches/@zenfs__core@2.8.3.patch"
-    }
+    },
+    "onlyBuiltDependencies": [
+      "@parcel/watcher",
+      "esbuild",
+      "msw"
+    ]
   }
 }

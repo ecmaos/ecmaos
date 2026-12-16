@@ -35,43 +35,48 @@ const BinDirectories = ['/bin', '/usr/bin', '/usr/local/bin']
 const css = `
 #ecmaos-desktop { position: fixed; inset: 0; z-index: 2; overflow: hidden; font-family: system-ui, sans-serif; color: #e8e8e8;
   background: radial-gradient(circle at 30% 20%, #2a3b55 0%, #141a26 60%, #0b0e14 100%); }
-#ecmaos-desktop .taskbar { position: fixed; left: 0; right: 0; bottom: 0; height: ${TaskbarHeight}px; display: flex; align-items: center; gap: 6px;
+/* The taskbar and the menus are not in the wallpaper's layer: the root is a stacking context under the windows (WinBox puts each at
+   z-index 10 and up on the body), so what is inside it can never be over a window. This layer is above every window and below the
+   machine overlay and the screensaver, and passes the pointer through wherever it holds nothing. */
+#ecmaos-desktop-shell { position: fixed; inset: 0; z-index: 2147483000; pointer-events: none; font-family: system-ui, sans-serif; color: #e8e8e8; }
+#ecmaos-desktop-shell > * { pointer-events: auto; }
+#ecmaos-desktop-shell .taskbar { position: fixed; left: 0; right: 0; bottom: 0; height: ${TaskbarHeight}px; display: flex; align-items: center; gap: 6px;
   padding: 0 6px; background: rgba(16, 18, 24, 0.96); border-top: 1px solid #2c3140; z-index: 100000; box-sizing: border-box; }
-#ecmaos-desktop button { width: auto; min-width: 0; margin: 0; flex: none; font: inherit; color: inherit; background: #232838; border: 1px solid #343b50; border-radius: 4px; padding: 4px 10px; cursor: pointer; }
-#ecmaos-desktop button:hover { background: #2d3449; }
-#ecmaos-desktop .workspaces { display: flex; gap: 2px; }
-#ecmaos-desktop .workspaces button { padding: 4px 8px; min-width: 26px; }
-#ecmaos-desktop .workspaces button.current { background: #3a4668; border-color: #5b6aa0; }
-#ecmaos-desktop .tasks { flex: 1; display: flex; gap: 4px; overflow: hidden; }
-#ecmaos-desktop .tasks button { flex: 0 1 180px; max-width: 180px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-#ecmaos-desktop .tasks button.focused { background: #3a4668; border-color: #5b6aa0; }
-#ecmaos-desktop .tasks button.minimized { opacity: 0.6; }
-#ecmaos-desktop .clock { padding: 0 8px; font-variant-numeric: tabular-nums; }
-#ecmaos-desktop .menu { position: fixed; left: 6px; bottom: ${TaskbarHeight + 4}px; min-width: 240px; max-height: 60vh; overflow: auto; z-index: 100001;
+#ecmaos-desktop-shell button { width: auto; min-width: 0; margin: 0; flex: none; font: inherit; color: inherit; background: #232838; border: 1px solid #343b50; border-radius: 4px; padding: 4px 10px; cursor: pointer; }
+#ecmaos-desktop-shell button:hover { background: #2d3449; }
+#ecmaos-desktop-shell .workspaces { display: flex; gap: 2px; }
+#ecmaos-desktop-shell .workspaces button { padding: 4px 8px; min-width: 26px; }
+#ecmaos-desktop-shell .workspaces button.current { background: #3a4668; border-color: #5b6aa0; }
+#ecmaos-desktop-shell .tasks { flex: 1; display: flex; gap: 4px; overflow: hidden; }
+#ecmaos-desktop-shell .tasks button { flex: 0 1 180px; max-width: 180px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+#ecmaos-desktop-shell .tasks button.focused { background: #3a4668; border-color: #5b6aa0; }
+#ecmaos-desktop-shell .tasks button.minimized { opacity: 0.6; }
+#ecmaos-desktop-shell .clock { padding: 0 8px; font-variant-numeric: tabular-nums; }
+#ecmaos-desktop-shell .menu { position: fixed; left: 6px; bottom: ${TaskbarHeight + 4}px; min-width: 240px; max-height: 60vh; overflow: auto; z-index: 100001;
   background: rgba(20, 23, 32, 0.98); border: 1px solid #343b50; border-radius: 6px; padding: 4px; }
-#ecmaos-desktop .menu button { display: block; width: 100%; flex: none; text-align: left; border: 0; background: transparent; padding: 6px 10px; }
-#ecmaos-desktop .menu small { display: block; opacity: 0.6; }
-#ecmaos-desktop .menu input { display: block; box-sizing: border-box; width: 100%; margin: 0 0 4px; padding: 6px 10px; font: inherit; color: inherit;
+#ecmaos-desktop-shell .menu button { display: block; width: 100%; flex: none; text-align: left; border: 0; background: transparent; padding: 6px 10px; }
+#ecmaos-desktop-shell .menu small { display: block; opacity: 0.6; }
+#ecmaos-desktop-shell .menu input { display: block; box-sizing: border-box; width: 100%; margin: 0 0 4px; padding: 6px 10px; font: inherit; color: inherit;
   background: #12151d; border: 1px solid #343b50; border-radius: 4px; outline: none; }
-#ecmaos-desktop .menu input:focus { border-color: #5b6aa0; }
-#ecmaos-desktop .menu button.group { font-weight: 600; }
-#ecmaos-desktop .menu button.group::after { content: '\\25B8'; float: right; opacity: 0.6; }
-#ecmaos-desktop .menu button.group.open::after { content: '\\25BE'; }
-#ecmaos-desktop .menu .members { padding-left: 12px; }
-#ecmaos-desktop .menu .empty { padding: 6px 10px; opacity: 0.6; }
-#ecmaos-desktop .menu:not(.context) { width: 300px; box-sizing: border-box; }
-#ecmaos-desktop .menu.context { left: auto; bottom: auto; min-width: 200px; }
-#ecmaos-desktop .snap-preview { position: fixed; z-index: 99999; box-sizing: border-box; pointer-events: none; border: 2px solid #5b6aa0;
+#ecmaos-desktop-shell .menu input:focus { border-color: #5b6aa0; }
+#ecmaos-desktop-shell .menu button.group { font-weight: 600; }
+#ecmaos-desktop-shell .menu button.group::after { content: '\\25B8'; float: right; opacity: 0.6; }
+#ecmaos-desktop-shell .menu button.group.open::after { content: '\\25BE'; }
+#ecmaos-desktop-shell .menu .members { padding-left: 12px; }
+#ecmaos-desktop-shell .menu .empty { padding: 6px 10px; opacity: 0.6; }
+#ecmaos-desktop-shell .menu:not(.context) { width: 300px; box-sizing: border-box; }
+#ecmaos-desktop-shell .menu.context { left: auto; bottom: auto; min-width: 200px; }
+#ecmaos-desktop-shell .snap-preview { position: fixed; z-index: 99999; box-sizing: border-box; pointer-events: none; border: 2px solid #5b6aa0;
   border-radius: 6px; background: rgba(91, 106, 160, 0.25); transition: left 80ms, top 80ms, width 80ms, height 80ms; }
-#ecmaos-desktop .snap-preview[hidden] { display: none; }
-#ecmaos-desktop .overview { position: fixed; inset: 0 0 ${TaskbarHeight}px 0; z-index: 99998; overflow: auto; padding: 24px; box-sizing: border-box; background: rgba(8, 10, 16, 0.82); }
-#ecmaos-desktop .overview h2 { margin: 16px 0 8px; font-size: 14px; font-weight: 600; opacity: 0.7; }
-#ecmaos-desktop .overview .cards { display: flex; flex-wrap: wrap; gap: 12px; }
-#ecmaos-desktop .overview .cards button { width: 200px; height: 110px; padding: 10px; text-align: left; white-space: normal; overflow: hidden; }
-#ecmaos-desktop .overview .cards button.current { border-color: #5b6aa0; background: #3a4668; }
-#ecmaos-desktop .overview .cards button small { display: block; opacity: 0.6; margin-top: 4px; }
-#ecmaos-desktop .overview .none { opacity: 0.6; }
-#ecmaos-desktop .menu hr { border: 0; border-top: 1px solid #343b50; margin: 4px 0; }
+#ecmaos-desktop-shell .snap-preview[hidden] { display: none; }
+#ecmaos-desktop-shell .overview { position: fixed; inset: 0 0 ${TaskbarHeight}px 0; z-index: 99998; overflow: auto; padding: 24px; box-sizing: border-box; background: rgba(8, 10, 16, 0.82); }
+#ecmaos-desktop-shell .overview h2 { margin: 16px 0 8px; font-size: 14px; font-weight: 600; opacity: 0.7; }
+#ecmaos-desktop-shell .overview .cards { display: flex; flex-wrap: wrap; gap: 12px; }
+#ecmaos-desktop-shell .overview .cards button { width: 200px; height: 110px; padding: 10px; text-align: left; white-space: normal; overflow: hidden; }
+#ecmaos-desktop-shell .overview .cards button.current { border-color: #5b6aa0; background: #3a4668; }
+#ecmaos-desktop-shell .overview .cards button small { display: block; opacity: 0.6; margin-top: 4px; }
+#ecmaos-desktop-shell .overview .none { opacity: 0.6; }
+#ecmaos-desktop-shell .menu hr { border: 0; border-top: 1px solid #343b50; margin: 4px 0; }
 `
 
 export interface DesktopOptions {
@@ -90,6 +95,8 @@ export class Desktop {
   private readonly _username: string
   private readonly _onExit: () => void
   private readonly _root = document.createElement('div')
+  /** The taskbar and the menus, in a layer above every window (the root, with the wallpaper, is under them) */
+  private readonly _shell = document.createElement('div')
   private readonly _style = document.createElement('style')
   private readonly _tasks = document.createElement('div')
   private readonly _clock = document.createElement('span')
@@ -117,6 +124,7 @@ export class Desktop {
     this._style.textContent = css
     document.head.appendChild(this._style)
     this._root.id = 'ecmaos-desktop'
+    this._shell.id = 'ecmaos-desktop-shell'
 
     const taskbar = document.createElement('div')
     taskbar.className = 'taskbar'
@@ -133,8 +141,8 @@ export class Desktop {
     exit.title = `Return to the terminal (${this._settings.keys.console}+F1)`
     exit.onclick = () => this.stop()
     taskbar.append(start, this._workspaceButtons, this._tasks, this._clock, exit)
-    this._root.append(taskbar)
-    document.body.appendChild(this._root)
+    this._shell.append(taskbar)
+    document.body.append(this._root, this._shell)
 
     this._kernel.windows.setWorkarea({ bottom: TaskbarHeight })
     this._kernel.windows.setMinimizeMode('hidden')
@@ -160,7 +168,8 @@ export class Desktop {
 
     const closeMenu = () => this._closeMenu()
     this._root.addEventListener('click', closeMenu)
-    this._snapper = new WindowSnapper({ windows: this._kernel.windows, root: this._root })
+    this._shell.addEventListener('click', closeMenu)
+    this._snapper = new WindowSnapper({ windows: this._kernel.windows, root: this._shell })
     this._snapper.start()
     this._disposers.push(() => { this._snapper?.stop(); this._snapper = undefined })
 
@@ -283,7 +292,7 @@ export class Desktop {
       overview.append(heading, cards)
     }
     this._overview = overview
-    this._root.appendChild(overview)
+    this._shell.appendChild(overview)
     const escape = (event: KeyboardEvent) => { if (event.key === 'Escape') { event.stopPropagation(); this._closeOverview() } }
     window.addEventListener('keydown', escape, true)
     this._overviewEscape = () => window.removeEventListener('keydown', escape, true)
@@ -306,6 +315,7 @@ export class Desktop {
     this._closeOverview()
     for (const dispose of this._disposers.splice(0)) dispose()
     this._root.remove()
+    this._shell.remove()
     this._style.remove()
     if (this._imageUrl) URL.revokeObjectURL(this._imageUrl)
     this._imageUrl = undefined
@@ -404,7 +414,7 @@ export class Desktop {
     menu.className = 'menu'
     menu.onclick = event => event.stopPropagation()
     this._menu = menu
-    this._root.appendChild(menu)
+    this._shell.appendChild(menu)
     const entries = await this.entries()
     if (this._menu !== menu) return
 
@@ -582,7 +592,7 @@ export class Desktop {
       menu.appendChild(button)
     }
     this._menu = menu
-    this._root.appendChild(menu)
+    this._shell.appendChild(menu)
     const box = menu.getBoundingClientRect()
     menu.style.left = `${Math.max(0, Math.min(x, window.innerWidth - box.width))}px`
     menu.style.top = `${Math.max(0, Math.min(y, window.innerHeight - TaskbarHeight - box.height))}px`

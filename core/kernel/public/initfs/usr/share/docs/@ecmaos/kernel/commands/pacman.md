@@ -14,7 +14,7 @@ pacman -U FILE.tgz...
 
 ## Description
 
-Arch's package manager, over [`install`](install.md). Names are Arch's where the index (`@ecmaos/package-index`) knows them. Output follows pacman's: `resolving dependencies...`, `Packages (2) a-1.0  b-2.0`, `Total Installed Size:`, `:: Proceed with installation? [Y/n]`, `(1/2) installing a`.
+Arch's package manager, over [`pkg`](pkg.md). Names are Arch's where the index (`@ecmaos/package-index`) knows them. Output follows pacman's: `resolving dependencies...`, `Packages (2) a-1.0  b-2.0`, `Total Installed Size:`, `:: Proceed with installation? [Y/n]`, `(1/2) installing a`.
 
 - `-S` installs; a package that is installed is installed again (`warning: ... is up to date -- reinstalling`) unless `--needed`. `-Sy` fetches the latest package index and the metadata of installed packages; `-Syu` then upgrades the packages installed by name; `-Ss` searches the index and npm; `-Si` shows a package's details; `-Sl` lists the index; `-Sc` empties the download cache.
 - `-R` removes; `-Rs` also removes the dependencies nothing else needs.
@@ -25,4 +25,4 @@ A name nothing knows gives `error: target not found: NAME`, and a `hint:` for np
 
 ## See also
 
-[`apt`](apt.md), [`install`](install.md)
+[`apt`](apt.md), [`dnf`](dnf.md), [`pkg`](pkg.md)

@@ -1,5 +1,5 @@
 /**
- * `pacman` over `install`'s engine. The names are Arch's (the index maps them to npm packages); the operations are
+ * `pacman` over `pkg`'s engine. The names are Arch's (the index maps them to npm packages); the operations are
  * pacman's: `-S` sync (install, `-y` refresh, `-u` upgrade, `-s` search, `-i` info, `-l` list, `-c` clean), `-R` remove,
  * `-Q` query, `-U` install a local tarball. Output is shaped like pacman's.
  */
@@ -149,7 +149,7 @@ async function sync(session, o) {
   if (found.missing.length) {
     for (const name of found.missing) err(`error: target not found: ${name}`)
     for (const name of found.missing) {
-      for (const close of await suggest(session, name)) err(`hint: ${close.name} ${close.version} is on npm (install ${close.name})`)
+      for (const close of await suggest(session, name)) err(`hint: ${close.name} ${close.version} is on npm (pkg install ${close.name})`)
     }
     return 1
   }

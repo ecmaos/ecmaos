@@ -10,7 +10,7 @@ const SCOPE = '@ecmaos-apps'
 /** The version of every group and profile meta-package (`utils/apps-packages.mjs`) */
 const META_VERSION = '1.0.0'
 
-const DB_FILE = '/var/lib/install/db.json'
+const DB_FILE = '/var/lib/pkg/db.json'
 const LIB = '/usr/lib'
 
 export interface ProfileCatalog {
@@ -42,7 +42,7 @@ export async function readExcluded(fs: Pick<typeof promises, 'readFile'>): Promi
   } catch { return new Set() }
 }
 
-/** The programs the install database has from a package (not the boot's own copies): a boot leaves them to the package */
+/** The programs the package database has from a package (not the boot's own copies): a boot leaves them to the package */
 export async function readOwned(fs: Pick<typeof promises, 'readFile'>): Promise<Set<string>> {
   try {
     const db = JSON.parse(String(await fs.readFile(DB_FILE, 'utf8'))) as { packages?: Record<string, DbEntry> }
@@ -51,7 +51,7 @@ export async function readOwned(fs: Pick<typeof promises, 'readFile'>): Promise<
 }
 
 /**
- * Writes what a boot installed into the install database, so `install`, `apt` and `pacman` see it. Each program the
+ * Writes what a boot installed into the package database, so `pkg`, `apt` and `pacman` see it. Each program the
  * catalog wrote is a `seeded` entry (its file is `/bin/NAME`, there is no directory; an upgrade replaces the file with
  * the package's), the groups of the profile hold their members, and the profile is the one explicit package: removing
  * it lets `autoremove` take the rest. A program the database already has under any version is left as it is. The
@@ -111,7 +111,7 @@ export async function recordProfile(fs: Fs, options: {
   }
 
   if (!written) return 0
-  await fs.mkdir('/var/lib/install', { recursive: true })
+  await fs.mkdir('/var/lib/pkg', { recursive: true })
   await fs.writeFile(DB_FILE, JSON.stringify({ format: stored.format ?? 1, packages }, null, 2) + '\n', { mode: 0o644 })
   return written
 }

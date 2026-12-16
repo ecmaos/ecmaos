@@ -182,14 +182,14 @@ export const migratedCommands = [
   'wget', 'gpg', 'cowsay', 'script', 'scriptreplay', 'lsattr', 'chattr', 'getfattr', 'setfattr', 'wasm', 'mkfifo', 'mknod',
   'envsubst', 'stdbuf', 'taskset', 'ionice', 'getopt', 'dircolors', 'reset',
   'ifconfig', 'route', 'arp', 'blkid', 'look', 'dc',
-  'ncal', 'lastlog', 'finger', 'pinky', 'getfacl', 'setfacl', 'units'
+  'ncal', 'lastlog', 'finger', 'pinky', 'getfacl', 'setfacl', 'units', 'install'
 ] as const
 
 /**
  * The kernel commands that ship as `execve` programs. They live in `@ecmaos/kernel` (`src/bin/commands/<name>.mjs`)
  * because they need kernel-only custom syscalls (see `#lib/main-thread-syscalls.ts`).
  */
-export const migratedKernelCommands = ['backup', 'restore', 'clear', 'df', 'reboot', 'halt', 'poweroff', 'uninstall', 'tty', 'sockets', 'user', 'umount', 'theme', 'crond', 'cron', 'kill', 'killall', 'pgrep', 'pkill', 'useradd', 'userdel', 'usermod', 'chage', 'groupadd', 'groupdel', 'groupmod', 'gpasswd', 'chpasswd', 'history', 'time', 'nc', 'open', 'video', 'play', 'web', 'view', 'mount', 'passkey', 'screensaver-daemon', 'app', 'devcli', 'download', 'load', 'passwd', 'chsh', 'screensaver', 'snake', 'upload', 'install', 'connect', 'share', 'attach', 'gateway', 'quota', 'notify-send', 'zenity', 'xclip', 'say', 'top', 'wmctrl', 'fbwin', 'telinit', 'runlevel', 'ipcs', 'ipcrm', 'host', 'nslookup', 'dig', 'ping', 'insmod', 'rmmod', 'modinfo', 'sign-module', 'depmod', 'modprobe', 'apt', 'apt-get', 'apt-cache', 'dpkg', 'pacman', 'npm', 'npx', 'yarn', 'pnpm', 'command-not-found', 'profile', 'software'] as const
+export const migratedKernelCommands = ['backup', 'restore', 'clear', 'df', 'reboot', 'halt', 'poweroff', 'tty', 'sockets', 'user', 'umount', 'theme', 'crond', 'cron', 'kill', 'killall', 'pgrep', 'pkill', 'useradd', 'userdel', 'usermod', 'chage', 'groupadd', 'groupdel', 'groupmod', 'gpasswd', 'chpasswd', 'history', 'time', 'nc', 'open', 'video', 'play', 'web', 'view', 'mount', 'passkey', 'screensaver-daemon', 'app', 'devcli', 'download', 'load', 'passwd', 'chsh', 'screensaver', 'snake', 'upload', 'pkg', 'connect', 'share', 'attach', 'gateway', 'quota', 'notify-send', 'zenity', 'xclip', 'say', 'top', 'wmctrl', 'fbwin', 'telinit', 'runlevel', 'ipcs', 'ipcrm', 'host', 'nslookup', 'dig', 'ping', 'insmod', 'rmmod', 'modinfo', 'sign-module', 'depmod', 'modprobe', 'apt', 'apt-get', 'apt-cache', 'dpkg', 'pacman', 'rpm', 'dnf', 'yum', 'npm', 'npx', 'yarn', 'pnpm', 'command-not-found', 'profile', 'software'] as const
 
 /** Resolves once: the real, on-disk directory `@ecmaos/coreutils`'s `commands-execve/` sources live in. */
 function coreutilsExecveDir(): string {

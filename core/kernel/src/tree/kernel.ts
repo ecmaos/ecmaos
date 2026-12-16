@@ -63,6 +63,7 @@ import { registerHeldOperations } from '#lib/device-holds.ts'
 import { DEFAULT_HOSTS, DEFAULT_RESOLV, DEFAULT_SERVICES } from '#lib/hosts.ts'
 import { setSyslogSink } from '#lib/syslog.ts'
 import { registerSysDepth } from '#lib/sys-depth.ts'
+import { codenameTitle, osRelease as buildOsRelease } from '#lib/os-release.ts'
 import { COLORLS_SH, DEFAULT_ENVIRONMENT, DEFAULT_FSTAB, FIRST_BOOT_ISSUE, defaultIssue, newMachineId } from '#lib/etc-defaults.ts'
 import { claimMachine, stealMachineLock } from '#lib/machine-lock.ts'
 import { DisplayOwner, type RemoteCall } from '#lib/remote-display.ts'
@@ -258,6 +259,8 @@ export class Kernel implements IKernel {
   public readonly name: string = import.meta.env['NAME'] || 'ecmaOS'
   /** Version string of the kernel */
   public readonly version: string = import.meta.env['VERSION'] || '?.?.?'
+  /** The release's codename (a wind; see `codenames.json`), or an empty string for a version that has none */
+  public readonly codename: string = import.meta.env['CODENAME'] || ''
 
   /** Authentication and authorization service */
   public readonly auth: Auth
@@ -760,14 +763,14 @@ export class Kernel implements IKernel {
       {
         // `this.name` is the package name in a build (`@ecmaos/kernel`), which is neither a name to show
         // nor a valid `ID` (lowercase letters, digits, `.`, `_` and `-`), so the file names the system itself.
-        const osRelease = [
-          'NAME="ecmaOS"',
-          `VERSION="${this.version}"`,
-          'ID=ecmaos',
-          `VERSION_ID="${this.version}"`,
-          `PRETTY_NAME="ecmaOS ${this.version}"`,
-          import.meta.env['HOMEPAGE'] ? `HOME_URL="${import.meta.env['HOMEPAGE']}"` : ''
-        ].filter(Boolean).join('\n') + '\n'
+        const osRelease = buildOsRelease({
+          version: this.version,
+          codename: this.codename,
+          buildId: import.meta.env['BUILD_ID'],
+          homepage: import.meta.env['HOMEPAGE'],
+          support: import.meta.env['REPOSITORY'],
+          bugs: import.meta.env['BUGS_URL']
+        })
 
         await this.filesystem.fs.writeFile('/etc/os-release', osRelease, { mode: 0o444 })
       }
@@ -1013,6 +1016,7 @@ export class Kernel implements IKernel {
         this.terminal.writeln(chalk.red.bold(`🐉  ${this.i18n.ns.kernel('experimental')} 🐉`))
         this.terminal.writeln(
           `${this.terminal.createSpecialLink(import.meta.env['HOMEPAGE'], import.meta.env['NAME'] || 'ecmaOS')}@${import.meta.env['VERSION']}`
+          + (this.codename ? chalk.yellow(` "${codenameTitle(this.codename)}"`) : '')
           + chalk.cyan(` [${dependencyLinks.map(link => link.link).join(', ')}]`))
 
         const author = jsonEnv<{ name?: string, email?: string, url?: string }>(import.meta.env['AUTHOR'])
@@ -2369,7 +2373,7 @@ export class Kernel implements IKernel {
     const started = new Promise<void>(resolve => { this._startPrograms = resolve })
     this._programsReady = started.then(() => staged.start()).then(async programs => {
       if (programs.installed.length) this.log.info(`Installed programs: ${programs.installed.join(', ')}`)
-      // what is here is now in the install database, so install, apt and pacman know it
+      // what is here is now in the package database, so pkg, apt and pacman know it
       if (staged.catalog) await recordProfile(this.filesystem.fs, { catalog: staged.catalog, profile, programs: staged.programs, landed: new Set([...programs.installed, ...programs.current]) }).catch(error => this.log.warn(`Could not record the profile: ${(error as Error).message}`))
       // bash is a login shell `chsh` accepts once it is here
       this.filesystem.fs.exists('/bin/bash').then(async here => {
@@ -2378,7 +2382,7 @@ export class Kernel implements IKernel {
         if (shells !== undefined && !shells.split('\n').includes('/bin/bash')) await this.filesystem.fs.writeFile('/etc/shells', shells.replace(/\n?$/, '\n') + '/bin/bash\n', { mode: 0o644 })
       }).catch(() => {})
       for (const [name, reason] of Object.entries(programs.failed)) this.log.warn(`Program ${name} was not installed: ${reason}`)
-      for (const [name, npmPackage] of Object.entries(programs.moved)) this.log.info(`${name} is an npm package now: install ${npmPackage}`)
+      for (const [name, npmPackage] of Object.entries(programs.moved)) this.log.info(`${name} is an npm package now: pkg install ${npmPackage}`)
     })
     if (this._state === KernelState.RUNNING) this._startPrograms?.()
   }

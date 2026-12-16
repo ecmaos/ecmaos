@@ -1,10 +1,10 @@
 /**
- * The names a distribution's package manager knows packages by, mapped to npm packages: the index `apt`, `pacman` and
- * the other front-ends of `install` consult. It is the npm package `@ecmaos/package-index`; the version built into
+ * The names a distribution's package manager knows packages by, mapped to npm packages: the index `apt`, `pacman`, `rpm` and
+ * the other front-ends of `pkg` consult. It is the npm package `@ecmaos/package-index`; the version built into
  * ecmaOS is the fallback, and `apt update` / `pacman -Sy` keep the latest one in the scope's state directory.
  *
  * An entry is `{ package, description, range? }` (an npm package), or `{ provided }` (ecmaOS ships it already). A
- * front-end's own section (`apt`, `pacman`) holds names only it knows, as an entry or as a string naming a `common` one
+ * front-end's own section (`apt`, `pacman`, `rpm`) holds names only it knows, as an entry or as a string naming a `common` one
  * (or a program of the catalog, which `vim-tiny` does for `vim`).
  */
 
@@ -26,7 +26,7 @@ export const INDEX_PACKAGE = '@ecmaos/package-index'
 const valid = index => (index?.schema === 1 || index?.schema === 2) && index.common && typeof index.common === 'object'
 
 /** Where a scope keeps the index `apt update` fetched */
-export const indexPath = scope => (scope.system ? '/var/lib/install/package-index.json' : join(env['HOME'] || '/root', '.local/state/install/package-index.json'))
+export const indexPath = scope => (scope.system ? '/var/lib/pkg/package-index.json' : join(env['HOME'] || '/root', '.local/state/pkg/package-index.json'))
 
 /** Where the index that ships in the system image keeps its signature files, beside `index.json` */
 export const SNAPSHOT_DIRECTORY = '/usr/share/ecmaos/package-index'
@@ -36,7 +36,7 @@ export const SNAPSHOT_DIRECTORY = '/usr/share/ecmaos/package-index'
  * with the index, else the one in the system image; `undefined` when there is none.
  */
 export function loadTrust(scope) {
-  for (const path of new Set([indexPath(scope), '/var/lib/install/package-index.json', indexPath({ system: false })])) {
+  for (const path of new Set([indexPath(scope), '/var/lib/pkg/package-index.json', indexPath({ system: false })])) {
     const stored = readJson(path)
     if (stored?.trust?.text) return stored.trust
   }
@@ -48,7 +48,7 @@ export function loadTrust(scope) {
 /** The newest index there is: the system's or the caller's fetched one, else the one built in. Gives `{ index, version, source }` */
 export function loadIndex(scope) {
   const candidates = [{ index: bundled, version: bundledManifest.version, source: 'built in' }]
-  for (const path of new Set([indexPath(scope), '/var/lib/install/package-index.json', indexPath({ system: false })])) {
+  for (const path of new Set([indexPath(scope), '/var/lib/pkg/package-index.json', indexPath({ system: false })])) {
     const stored = readJson(path)
     if (valid(stored?.index) && semver.valid(stored.version)) candidates.push({ index: stored.index, version: stored.version, source: path })
   }
@@ -89,7 +89,7 @@ export async function refreshIndex(registry, scope, { ignoreSignatures = false }
   return { version, updated: true, bytes: readBytes(tarball.path).byteLength }
 }
 
-/** The entry `name` means to `manager` (`'apt'`, `'pacman'`, or `'common'` alone), or `undefined` */
+/** The entry `name` means to `manager` (`'apt'`, `'pacman'`, `'rpm'`, or `'common'` alone), or `undefined` */
 export function lookup(index, manager, name) {
   let entry = index[manager]?.[name]
   if (typeof entry === 'string') entry = index.common[entry] ?? programNamed(index, entry)
@@ -133,7 +133,7 @@ export function entries(index, manager) {
 
 /**
  * What a command line names, without the decoration its manager adds: apt's `name:arch`, `name=version` and
- * `name/release`; pacman's `repo/name` and `name>=version`. Gives `{ name, range }`.
+ * `name/release`; pacman's `repo/name` and `name>=version`; rpm's and dnf's `name.arch` and `name-version`. Gives `{ name, range }`.
  */
 export function parseTarget(text, manager) {
   let name = String(text)
@@ -142,6 +142,11 @@ export function parseTarget(text, manager) {
     const pinned = name.match(/^([^=]+)=(.+)$/)
     if (pinned) { name = pinned[1]; range = pinned[2] }
     name = name.replace(/:[a-z0-9-]+$/, '').replace(/\/[^/]+$/, '')
+  } else if (manager === 'rpm') {
+    // `name.noarch`, `name.x86_64` and `name-1.2.3` (the version is a number with a dot, so `python3-pip` stays whole)
+    name = name.replace(/\.(noarch|x86_64|aarch64|i686|armv7hl|wasm32|src)$/, '')
+    const pinned = name.match(/^(.+?)-(\d+\.[\w.~^+]*)(?:-[\w.~^+]+)?$/)
+    if (pinned) { name = pinned[1]; range = pinned[2] }
   } else if (manager === 'pacman') {
     name = name.replace(/^[a-z0-9-]+\//, '')
     const bound = name.match(/^([^<>=]+)([<>]=?|=)(.+)$/)
@@ -152,7 +157,7 @@ export function parseTarget(text, manager) {
 
 /**
  * A note for a bare npm name that the index also maps to a different package (`jq` on npm is not ecmaOS's `jq`):
- * `install` and `npm` take names as npm's, `apt` and `pacman` as the index's. `undefined` when there is no such clash.
+ * `pkg` and `npm` take names as npm's, `apt` and `pacman` as the index's. `undefined` when there is no such clash.
  */
 export function collisionNote(index, name) {
   if (!name || name.startsWith('@')) return undefined

@@ -7,7 +7,7 @@
  */
 
 import { join } from '../path-utils.mjs'
-import { dirname, exists, mkdirp, names, readText, writeBytes } from '../install/io.mjs'
+import { dirname, exists, mkdirp, names, readText, writeBytes } from '../pkg/io.mjs'
 import { entriesOf, read } from './zip.mjs'
 import { normalize } from './pep440.mjs'
 
@@ -30,7 +30,7 @@ export function targetOf({ user = false } = {}) {
   const home = env['HOME'] || '/root'
   const system = geteuid() === 0 && !user
   const prefix = system ? '/usr' : join(home, '.local')
-  return { system, version, prefix, site: `${prefix}/lib/python${version}/site-packages`, bin: `${prefix}/bin`, cache: system ? '/var/cache/install' : join(home, '.cache/install') }
+  return { system, version, prefix, site: `${prefix}/lib/python${version}/site-packages`, bin: `${prefix}/bin`, cache: system ? '/var/cache/pkg' : join(home, '.cache/pkg') }
 }
 
 /** Every site directory pip reads: the user's and the system's */

@@ -1,7 +1,7 @@
 /**
  * `tsc`, the TypeScript compiler, as tsrs (Cloudflare and VoidZero's Rust port of TypeScript 7) built to WebAssembly. It
  * reads and writes the machine's files through the process's syscalls. The module is the one in the `@tsrs/wasm`
- * package that `install @ecmaos-apps/tsc` installs beside this one (or the file `TSRS_WASM` names).
+ * package that `pkg install @ecmaos-apps/tsc` installs beside this one (or the file `TSRS_WASM` names).
  */
 
 import { runTscAsync, makeRequest, parseReply } from '@tsrs/wasm/core'
@@ -12,7 +12,7 @@ const { argv, env, exit, writeAll, getcwd } = sys
 const encoder = new TextEncoder()
 const err = text => writeAll(2, encoder.encode(`tsc: ${text}\n`))
 
-// `install` puts @tsrs/wasm, which this package depends on at one exact version (written in by the build), here
+// `pkg` puts @tsrs/wasm, which this package depends on at one exact version (written in by the build), here
 const DEFAULT_MODULE = `/usr/lib/@tsrs/wasm/${TSRS_VERSION}/tsrs.wasm`
 
 const usage = `Usage: tsc [OPTIONS] [FILE]...
@@ -34,7 +34,7 @@ async function main() {
   const path = env?.TSRS_WASM || DEFAULT_MODULE
   let bytes
   try { bytes = readFileBytes(sys, path) } catch (error) {
-    err(`cannot read ${path}: ${error?.message ?? error}${env?.TSRS_WASM ? '' : " (try 'install @ecmaos-apps/tsc --reinstall')"}`)
+    err(`cannot read ${path}: ${error?.message ?? error}${env?.TSRS_WASM ? '' : " (try 'pkg install @ecmaos-apps/tsc --reinstall')"}`)
     return 2
   }
   const module = await WebAssembly.compile(bytes)

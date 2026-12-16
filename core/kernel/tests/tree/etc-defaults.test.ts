@@ -31,7 +31,7 @@ describe('/etc defaults', () => {
     const issue = await fs().readFile('/etc/issue', 'utf-8')
     expect(issue).toContain(`ecmaOS ${kernel.version} (\\l)`)
     // the host name is the line below the version
-    expect(issue.split('\n')[1]).toBe('🌐  \\n')
+    expect(issue.split('\n')[1]).toBe('📡  \\n')
     expect(issue).not.toContain('\\r')
     expect(issue).toContain('log in as root, password root')
   })

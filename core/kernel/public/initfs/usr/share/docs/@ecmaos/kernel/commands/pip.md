@@ -21,4 +21,4 @@ Only pure-Python wheels can be installed. A project with only native wheels (com
 
 ## See also
 
-[`install`](install.md), [`npm`](npm.md), `python3`
+[`pkg`](pkg.md), [`npm`](npm.md), `python3`

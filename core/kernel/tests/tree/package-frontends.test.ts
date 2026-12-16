@@ -10,8 +10,8 @@ import { buildNpmTarballGzip, sha512Sri } from './fixtures/npm-tarball'
 import { TestDomOptions, TestLogOptions } from './fixtures/kernel.fixtures'
 
 /**
- * The front-ends of `install` (`apt`, `apt-get`, `apt-cache`, `dpkg`, `pacman`, `npm`, `npx`, `yarn`, `pnpm`): Debian's,
- * Arch's and npm's commands, their names mapped to npm packages by `@ecmaos/package-index`. The registry is a real
+ * The front-ends of `install` (`apt`, `apt-get`, `apt-cache`, `dpkg`, `pacman`, `rpm`, `dnf`, `yum`, `npm`, `npx`, `yarn`, `pnpm`): Debian's,
+ * Arch's, Red Hat's and npm's commands, their names mapped to npm packages by `@ecmaos/package-index`. The registry is a real
  * local HTTP server, serving packages named as the built-in index maps them.
  */
 describe('package manager front-ends', () => {
@@ -44,7 +44,7 @@ describe('package manager front-ends', () => {
     latest.set(name, version)
     routes.set(`/${name}`, () => ({ body: JSON.stringify({ name, 'dist-tags': { latest: latest.get(name) }, versions: published.get(name), description: `the ${name} package`, maintainers: [{ name: 'someone', email: 'someone@example.com' }], homepage: `https://example.com/${name}` }) }))
   }
-  const db = async (path = '/var/lib/install/db.json') => JSON.parse(await fs().readFile(path, 'utf-8')).packages as Record<string, { explicit: boolean, dependencies: Record<string, string> }>
+  const db = async (path = '/var/lib/pkg/db.json') => JSON.parse(await fs().readFile(path, 'utf-8')).packages as Record<string, { explicit: boolean, dependencies: Record<string, string> }>
 
   beforeAll(async () => {
     kernel = new Kernel({ credentials: { username: 'root', password: 'root' }, dom: TestDomOptions, filesystem: DefaultFilesystemOptions, log: TestLogOptions })
@@ -324,6 +324,120 @@ describe('package manager front-ends', () => {
     })
   })
 
+  describe('rpm, dnf and yum', () => {
+    const setup = async () => {
+      await publish('rp-lib', '1.0.0', { description: 'a library' })
+      await publish('sass', '3.0.0', { description: 'the compiler', dependencies: { 'rp-lib': '^1.0.0' }, bin: { sass: 'index.js' } })
+    }
+
+    it('installs with dnf\'s table and prompt, and answers rpm queries', async () => {
+      await setup()
+      const result = await run(`dnf install -y sass --registry ${registry}`)
+      expect(result.code, result.err).toBe(0)
+      expect(result.out).toContain('Dependencies resolved.')
+      expect(result.out).toMatch(/Installing:\n sass\s+noarch\s+3\.0\.0-1\s+ecmaos/)
+      expect(result.out).toMatch(/Installing dependencies:\n rp-lib/)
+      expect(result.out).toContain('Transaction Summary')
+      expect(result.out).toContain('Is this ok [y/N]: y')
+      expect(result.out).toContain('sass-3.0.0-1.noarch')
+      expect(result.out.trim().endsWith('Complete!')).toBe(true)
+      expect(Object.keys(await db()).some(key => key.startsWith('rp-lib@'))).toBe(true)
+
+      expect((await run('rpm -q sass')).out.trim()).toBe('sass-3.0.0-1.noarch')
+      const missing = await run('rpm -q nothing-here')
+      expect(missing.code).toBe(1)
+      expect(missing.out.trim()).toBe('package nothing-here is not installed')
+      const all = (await run('rpm -qa')).out
+      expect(all).toContain('sass-3.0.0-1.noarch')
+      expect(all).toContain('rp-lib-1.0.0-1.noarch')
+      expect((await run("rpm -qa 'sa*'")).out.trim()).toBe('sass-3.0.0-1.noarch')
+      const info = (await run('rpm -qi sass')).out
+      expect(info).toMatch(/Name\s+: sass/)
+      expect(info).toMatch(/Version\s+: 3\.0\.0/)
+      expect(info).toMatch(/Release\s+: 1/)
+      expect(info).toMatch(/Architecture\s*: noarch/)
+      expect((await run('rpm -ql sass')).out).toContain('/usr/bin/sass')
+      expect((await run('rpm -qf /usr/bin/sass')).out.trim()).toBe('sass-3.0.0-1.noarch')
+      expect((await run('rpm -qf /etc/passwd')).err).toContain('is not owned by any package')
+      expect((await run('rpm -qR sass')).out.trim()).toBe('rp-lib >= 1.0.0')
+      expect((await run('rpm -q --whatrequires rp-lib')).out.trim()).toBe('sass-3.0.0-1.noarch')
+      expect((await run('rpm -q --queryformat "%{NAME} %{VERSION}-%{RELEASE}\\n" sass')).out).toBe('sass 3.0.0-1\n')
+      expect((await run('rpm -V sass')).code).toBe(0)
+      expect((await run('rpm --version')).out).toContain('RPM version')
+
+      const rpmFile = await run('rpm -i foo.rpm')
+      expect(rpmFile.code).toBe(1)
+      expect(rpmFile.err).toContain('an .rpm cannot be installed here')
+      expect(rpmFile.err).toContain('pkg install')
+
+      expect((await run('rpm -e nothing-here')).err).toContain('package nothing-here is not installed')
+      expect((await run('rpm -e sass')).code).toBe(0)
+      expect((await run('rpm -q sass')).code).toBe(1)
+      const orphans = await run('dnf autoremove -y')
+      expect(orphans.code, orphans.err).toBe(0)
+      expect(orphans.out).toContain('Removing unused dependencies')
+      expect(Object.keys(await db()).some(key => key.startsWith('rp-lib@'))).toBe(false)
+    })
+
+    it('lists, searches, shows info, upgrades, and refuses what it does not know', async () => {
+      await setup()
+      expect((await run(`dnf install -y sass.noarch --registry ${registry}`)).code).toBe(0)
+      expect((await run('dnf list installed')).out).toMatch(/Installed Packages\n[\s\S]*sass\.noarch\s+3\.0\.0-1\s+@System/)
+      let result = await run(`dnf info sass --registry ${registry}`)
+      expect(result.out).toMatch(/Name\s+: sass/)
+      expect(result.out).toMatch(/Repository\s+: @System/)
+      result = await run(`dnf search stylesheet --registry ${registry}`)
+      expect(result.out).toContain('Name & Summary Matched: stylesheet')
+      expect(result.out).toContain('sass.noarch : Sass stylesheet compiler')
+
+      await publish('sass', '3.1.0', { description: 'the compiler', dependencies: { 'rp-lib': '^1.0.0' }, bin: { sass: 'index.js' } })
+      result = await run(`dnf check-update --registry ${registry}`)
+      expect(result.code).toBe(100)
+      expect(result.out).toMatch(/sass\.noarch\s+3\.1\.0-1\s+ecmaos/)
+      result = await run(`dnf upgrade -y --registry ${registry}`)
+      expect(result.code, result.err).toBe(0)
+      expect(result.out).toMatch(/Upgrading:\n sass/)
+      expect((await run('rpm -q sass')).out.trim()).toBe('sass-3.1.0-1.noarch')
+      expect((await run(`dnf upgrade -y --registry ${registry}`)).out).toContain('Nothing to do.')
+      expect((await run(`dnf check-update --registry ${registry}`)).code).toBe(0)
+
+      result = await run(`dnf install -y nothing-here --registry ${registry}`)
+      expect(result.code).toBe(1)
+      expect(result.err).toContain('No match for argument: nothing-here')
+      expect(result.err).toContain('Error: Unable to find a match: nothing-here')
+      result = await run('dnf remove sass', 'n\n')
+      expect(result.code).toBe(1)
+      expect(result.out).toContain('Operation aborted.')
+      expect((await run('rpm -q sass')).code).toBe(0)
+      expect((await run('dnf frobnicate')).err).toContain('No such command: frobnicate')
+      expect((await run('dnf')).err === '').toBe(true)
+
+      expect((await run('dnf remove -y sass')).code).toBe(0)
+      expect((await run('dnf autoremove -y')).code).toBe(0)
+      expect((await run('rpm -qa')).out).not.toContain('sass')
+    })
+
+    it('installs a version asked for as name-version, and works with groups, and as yum', async () => {
+      await setup()
+      await publish('sass', '3.1.0', { description: 'the compiler', dependencies: { 'rp-lib': '^1.0.0' }, bin: { sass: 'index.js' } })
+      let result = await run(`dnf install -y sass-3.0.0.noarch --registry ${registry}`)
+      expect(result.code, result.err).toBe(0)
+      expect((await run('rpm -q sass')).out.trim()).toBe('sass-3.0.0-1.noarch')
+      expect((await run('dnf remove -y sass')).code).toBe(0)
+      expect((await run('dnf autoremove -y')).code).toBe(0)
+
+      result = await run('dnf group list')
+      expect(result.out).toContain('Available Groups:')
+      expect(result.out).toContain('compression')
+      expect((await run('dnf group info compression')).out).toContain('bzip2')
+      expect((await run('dnf group info nothing-here')).code).toBe(1)
+
+      expect((await run('yum --version')).out).toContain('yum-')
+      expect((await run('yum list installed')).code).toBe(0)
+      expect((await run('yum repolist')).out).toContain('ecmaos')
+    })
+  })
+
   describe('npm, npx, yarn and pnpm', () => {
     const inDir = async (dir: string, command: string, input = '') => {
       await fs().mkdir(dir, { recursive: true })
@@ -483,7 +597,7 @@ describe('package manager front-ends', () => {
       const result = await run(`apt update --registry ${registry}`)
       expect(result.code, result.err).toBe(0)
       expect(result.out).toContain('@ecmaos/package-index 9.9.9')
-      expect(JSON.parse(await fs().readFile('/var/lib/install/package-index.json', 'utf-8')).version).toBe('9.9.9')
+      expect(JSON.parse(await fs().readFile('/var/lib/pkg/package-index.json', 'utf-8')).version).toBe('9.9.9')
       const installed = await run(`apt install -y brand-new-tool --registry ${registry}`)
       expect(installed.code, installed.err).toBe(0)
       expect(await fs().exists('/usr/lib/brand-new/1.0.0')).toBe(true)

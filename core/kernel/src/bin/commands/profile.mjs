@@ -4,12 +4,12 @@
  * the bigger profile wanted (never one installed by name), after showing the plan; going up records the choice, installs
  * what the registry has and leaves the rest to the next boot, which installs what the site's catalog carries.
  */
-import { Database, keyOf, scopeOf } from './lib/install/db.mjs'
-import { Engine } from './lib/install/engine.mjs'
-import { confirm } from './lib/install/frontend.mjs'
-import { mkdirp, readText, writeAtomic } from './lib/install/io.mjs'
-import { loadIndex } from './lib/install/names.mjs'
-import { openRegistry } from './lib/install/registry.mjs'
+import { Database, keyOf, scopeOf } from './lib/pkg/db.mjs'
+import { Engine } from './lib/pkg/engine.mjs'
+import { confirm } from './lib/pkg/frontend.mjs'
+import { mkdirp, readText, writeAtomic } from './lib/pkg/io.mjs'
+import { loadIndex } from './lib/pkg/names.mjs'
+import { openRegistry } from './lib/pkg/registry.mjs'
 
 const { argv, exit, write, geteuid } = globalThis.ecmaosSyscalls
 

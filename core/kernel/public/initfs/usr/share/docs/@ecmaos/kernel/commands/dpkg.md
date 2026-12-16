@@ -12,7 +12,7 @@ dpkg -i FILE.tgz...         dpkg -r PACKAGE...      dpkg -P PACKAGE...
 
 ## Description
 
-Debian's low-level package tool, over [`install`](install.md)'s database. Packages are shown by their Debian names where the index (`@ecmaos/package-index`) has one, else by their npm names.
+Debian's low-level package tool, over [`pkg`](pkg.md)'s database. Packages are shown by their Debian names where the index (`@ecmaos/package-index`) has one, else by their npm names.
 
 - `-l` lists installed packages in `dpkg`'s table (`ii  NAME  VERSION  all  DESCRIPTION`); a pattern may use `*`.
 - `-s` shows a package's status: `Package`, `Status: install ok installed`, `Installed-Size`, `Version`, `Depends`, `Description`, and `Auto-Installed: yes` for a dependency.
@@ -25,4 +25,4 @@ root works on the whole system, anyone else on `~/.local`; `--user` picks it for
 
 ## See also
 
-[`apt`](apt.md), [`install`](install.md)
+[`apt`](apt.md), [`rpm`](rpm.md), [`pkg`](pkg.md)

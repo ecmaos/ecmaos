@@ -1,5 +1,5 @@
 /**
- * File helpers for `install` and `uninstall`, over the raw syscalls. `read()` never blocks past what is buffered and
+ * File helpers for `pkg`, over the raw syscalls. `read()` never blocks past what is buffered and
  * may return less than was asked for before the end of a file, so a whole file is read until `read()` returns 0.
  */
 

@@ -83,9 +83,10 @@ describe('Linux reflex commands', () => {
   describe('lsb_release', () => {
     it('reads /etc/os-release', async () => {
       const all = (await run('lsb_release -a')).out
-      expect(all).toMatch(/^LSB Version:\tn\/a\nDistributor ID:\tecmaOS\nDescription:\tecmaOS \S+\nRelease:\t\S+\nCodename:\tn\/a\n$/)
+      expect(all).toMatch(/^LSB Version:\tn\/a\nDistributor ID:\tecmaOS\nDescription:\tecmaOS \S+ \(\w+\)\nRelease:\t\S+\nCodename:\t[a-z]+\n$/)
       expect((await run('lsb_release -s -i')).out).toBe('ecmaOS\n')
-      expect((await run('lsb_release -ds')).out).toMatch(/^ecmaOS \S+\n$/)
+      expect((await run('lsb_release -ds')).out).toMatch(/^ecmaOS \S+ \(\w+\)\n$/)
+      expect((await run('lsb_release -cs')).out).toBe(`${kernel.codename}\n`)
       expect((await run('lsb_release -r')).out).toMatch(/^Release:\t\S+\n$/)
     })
   })

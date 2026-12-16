@@ -5,7 +5,7 @@
  * package's own dependencies are found from where it really is). It follows Node: `node:` and bare built-in names;
  * relative and absolute paths with the extensions and directory `main`/`index` Node tries; `#imports`; and bare
  * package names, found by walking up through every `node_modules`, with `exports` (conditions, subpath patterns) or
- * `main`. A package no `node_modules` has is looked for in `globalLibs` (`/usr/lib`, `~/.local/lib`), where `install`
+ * `main`. A package no `node_modules` has is looked for in `globalLibs` (`/usr/lib`, `~/.local/lib`), where `pkg`
  * puts its packages as `NAME/VERSION`, and the highest version there is the one found; that is how a package installed
  * before `node_modules` was laid out still resolves.
  *

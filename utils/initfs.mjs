@@ -99,8 +99,10 @@ function check() {
     if (differences.length) problems.push(`${mirror.copy} is behind ${mirror.source} (pnpm ${mirror.sync}):\n    ${differences.slice(0, 10).join('\n    ')}${differences.length > 10 ? `\n    and ${differences.length - 10} more` : ''}`)
   }
 
+  // The tarball is generated and not kept in git, so one that has not been built yet is not out of date
   const scratch = mkdtempSync(path.join(tmpdir(), 'ecmaos-initfs-'))
   try {
+    if (!existsSync(tarball)) return finish(problems)
     const result = spawnSync('tar', ['-x', '-f', '-', '-C', scratch], { input: gunzipSync(readFileSync(tarball)), maxBuffer: 1 << 30 })
     if (result.status !== 0) throw new Error(`tar: ${result.stderr}`)
     const differences = compare(files(folder), files(scratch))
@@ -109,11 +111,15 @@ function check() {
     rmSync(scratch, { recursive: true, force: true })
   }
 
+  finish(problems)
+}
+
+function finish(problems) {
   if (problems.length) {
     console.error(`initfs: out of date\n  ${problems.join('\n  ')}`)
     process.exit(1)
   }
-  console.log('initfs: the tarball matches the folder, and every copy matches its source')
+  console.log('initfs: every copy matches its source, and the tarball (if built) matches the folder')
 }
 
 const command = process.argv[2]

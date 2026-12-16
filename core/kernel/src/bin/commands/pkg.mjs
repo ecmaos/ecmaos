@@ -1,23 +1,24 @@
 /**
- * ecmaOS's package manager, on npm's registry. `install NAME` installs a package and its dependencies into `/usr/lib`
+ * ecmaOS's package manager, on npm's registry. `pkg install NAME` installs a package and its dependencies into `/usr/lib`
  * (root) or `~/.local/lib` (anyone else) and links its bins and `share/` files; the other subcommands remove, list,
- * look up, search for and upgrade packages. The engine is `lib/install/`; `uninstall` is `install remove`.
+ * look up, search for and upgrade packages. The engine is `lib/pkg/`; `pkg` is the one
+ * name for it, and `install` is the GNU file-copying command, as on Linux.
  */
 
 import semver from 'semver'
 
 import { join, resolve } from './lib/path-utils.mjs'
-import { Database, keyOf, scopeOf } from './lib/install/db.mjs'
-import { Engine, blue, green, parseSpec, pickVersion, red, yellow } from './lib/install/engine.mjs'
-import { exists, readJson, size } from './lib/install/io.mjs'
-import { openRegistry } from './lib/install/registry.mjs'
-import { collisionNote, loadIndex } from './lib/install/names.mjs'
-import { latestOf as latestAll, rangeOf } from './lib/install/updates.mjs'
-import { hasProvenance, verifySignature } from './lib/install/trust.mjs'
+import { Database, keyOf, scopeOf } from './lib/pkg/db.mjs'
+import { Engine, blue, green, parseSpec, pickVersion, red, yellow } from './lib/pkg/engine.mjs'
+import { exists, readJson, size } from './lib/pkg/io.mjs'
+import { openRegistry } from './lib/pkg/registry.mjs'
+import { collisionNote, loadIndex } from './lib/pkg/names.mjs'
+import { latestOf as latestAll, rangeOf } from './lib/pkg/updates.mjs'
+import { hasProvenance, verifySignature } from './lib/pkg/trust.mjs'
 
 const { argv, exit, write, getcwd, geteuid, rmRecursive } = globalThis.ecmaosSyscalls
 
-const usage = `Usage: install [COMMAND] [OPTION]... [PACKAGE]...
+const usage = `Usage: pkg [COMMAND] [OPTION]... [PACKAGE]...
 Install packages from an npm registry, and manage what is installed.
 
 Commands:
@@ -52,7 +53,7 @@ Options:
   -a, --all            with list and outdated, include dependencies
   --help               display this help and exit
 
-Packages from ecmaOS's own scopes (@ecmaos, @ecmaos-apps) and those listed in /etc/install/allow-scripts run their
+Packages from ecmaOS's own scopes (@ecmaos, @ecmaos-apps) and those listed in /etc/pkg/allow-scripts run their
 scripts without --allow-scripts.`
 
 const COMMANDS = {
@@ -96,7 +97,7 @@ function parse(args) {
     else if (arg === '-n' || arg === '--dry-run') options.dryRun = true
     else if (arg === '--autoremove') options.autoremove = true
     else if (arg === '-a' || arg === '--all') options.all = true
-    else if (arg.startsWith('-') && arg !== '-') throw new Error(`unknown option ${arg}\nTry 'install --help' for more information.`)
+    else if (arg.startsWith('-') && arg !== '-') throw new Error(`unknown option ${arg}\nTry 'pkg --help' for more information.`)
     else if (command === undefined && !operands.length && COMMANDS[arg]) command = COMMANDS[arg]
     else operands.push(arg)
   }
@@ -104,7 +105,7 @@ function parse(args) {
 }
 
 function setup(options) {
-  if (options.global && geteuid() !== 0) throw new Error('installing for the whole system needs root (sudo install -g ...)')
+  if (options.global && geteuid() !== 0) throw new Error('installing for the whole system needs root (sudo pkg install -g ...)')
   const scope = scopeOf(options)
   const db = new Database(scope)
   const registry = openRegistry(options, scope.cache)
@@ -113,7 +114,7 @@ function setup(options) {
 
 async function install({ options, operands }) {
   if (!operands.length) {
-    err(red('Usage: install <package-name>[@version]'))
+    err(red('Usage: pkg install <package-name>[@version]'))
     return 1
   }
   const { engine, scope } = setup(options)
@@ -150,7 +151,7 @@ async function list({ options, operands }) {
 
 async function info({ options, operands }) {
   const spec = operands[0] && parseSpec(operands[0])
-  if (spec?.type !== 'registry') { err(red('Usage: install info <package-name>[@version]')); return 1 }
+  if (spec?.type !== 'registry') { err(red('Usage: pkg info <package-name>[@version]')); return 1 }
   const { db, registry } = setup(options)
   const document = await registry.document(spec.name)
   const version = pickVersion(document, spec.range)
@@ -185,7 +186,7 @@ async function info({ options, operands }) {
 }
 
 async function search({ options, operands }) {
-  if (!operands.length) { err(red('Usage: install search <text>')); return 1 }
+  if (!operands.length) { err(red('Usage: pkg search <text>')); return 1 }
   const { db, registry } = setup(options)
   const found = await registry.search(operands.join(' '))
   if (!found.length) { out(`No packages match ${operands.join(' ')}`); return 1 }
@@ -208,7 +209,7 @@ async function update({ options }) {
   const fetched = Object.keys(latest).length
   out(`Refreshed the metadata of ${fetched} package${fetched === 1 ? '' : 's'} from ${registry.url}`)
   const upgradable = db.explicit().filter(entry => latest[entry.name]?.latest && semver.gt(latest[entry.name].latest, entry.version))
-  if (upgradable.length) out(`${upgradable.length} package${upgradable.length === 1 ? ' can' : 's can'} be upgraded. Run 'install outdated' to see ${upgradable.length === 1 ? 'it' : 'them'}.`)
+  if (upgradable.length) out(`${upgradable.length} package${upgradable.length === 1 ? ' can' : 's can'} be upgraded. Run 'pkg outdated' to see ${upgradable.length === 1 ? 'it' : 'them'}.`)
   else out('All packages are up to date.')
   return 0
 }
@@ -239,7 +240,7 @@ async function outdated({ options }) {
 async function upgrade({ options, operands }) {
   const { db, registry, engine } = setup(options)
   const named = operands.map(parseSpec)
-  if (named.some(spec => spec?.type !== 'registry')) { err(red('Usage: install upgrade [package-name]...')); return 1 }
+  if (named.some(spec => spec?.type !== 'registry')) { err(red('Usage: pkg upgrade [package-name]...')); return 1 }
   const entries = (named.length
     ? named.map(spec => db.versionsOf(spec.name).find(entry => entry.explicit) ?? db.versionsOf(spec.name)[0]).filter(Boolean)
     : db.upgradable())
@@ -262,7 +263,7 @@ async function main() {
   switch (parsed.command) {
     case 'install': return await install(parsed)
     case 'remove': {
-      if (!parsed.operands.length) { err(red('Usage: install remove <package-name>[@version]...')); return 1 }
+      if (!parsed.operands.length) { err(red('Usage: pkg remove <package-name>[@version]...')); return 1 }
       const { engine } = setup(parsed.options)
       return await engine.remove(parsed.operands, { autoremove: parsed.options.autoremove })
     }
@@ -273,11 +274,11 @@ async function main() {
       return ok ? 0 : 1
     }
     case 'hold': case 'unhold': {
-      if (!parsed.operands.length) { err(red(`Usage: install ${parsed.command} <package-name>...`)); return 1 }
+      if (!parsed.operands.length) { err(red(`Usage: pkg ${parsed.command} <package-name>...`)); return 1 }
       return setup(parsed.options).engine.hold(parsed.operands, parsed.command === 'hold') ? 0 : 1
     }
     case 'rollback': {
-      if (parsed.operands.length !== 1) { err(red('Usage: install rollback <package-name>')); return 1 }
+      if (parsed.operands.length !== 1) { err(red('Usage: pkg rollback <package-name>')); return 1 }
       return setup(parsed.options).engine.rollback(parsed.operands[0])
     }
     case 'list': return await list(parsed)
@@ -299,6 +300,6 @@ async function main() {
 try {
   exit(await main())
 } catch (error) {
-  err(`install: ${error instanceof Error ? error.message : String(error)}`)
+  err(`pkg: ${error instanceof Error ? error.message : String(error)}`)
   exit(1)
 }

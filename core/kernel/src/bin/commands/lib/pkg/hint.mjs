@@ -21,7 +21,7 @@ export function hintFor(index, name, { root = false } = {}) {
   const found = providerOf(index, name)
   if (!found || found.meta) return undefined
   const system = found.package.startsWith('@ecmaos-apps/')
-  const command = system && !root ? `sudo install -g ${found.package}` : `install ${found.package}`
+  const command = system && !root ? `sudo pkg install -g ${found.package}` : `pkg install ${found.package}`
   const lead = found.provider ? `Command '${name}' not found, but it is part of '${found.provider}', which can be installed with:` : `Command '${name}' not found, but can be installed with:`
   return `${lead}\n  ${command}`
 }

@@ -2,9 +2,16 @@
 
 > This file is used by the `@ecmaos-apps/news` app to update the user on the latest news.
 > This is more curated than changesets - it's more for end users and critical updates.
-> `install @ecmaos-apps/news` and `news` to see the latest news.
+> `pkg install @ecmaos-apps/news` and `news` to see the latest news.
 
 ---
+
+## 1.1.0 "Bora"
+
+- Releases have names now: winds, in alphabetical order (1.0 is Auster, 1.1 is Bora). `lsb_release -c`, `/etc/os-release` (which also has `BUILD_ID`, `SUPPORT_URL` and `BUG_REPORT_URL` now) and the boot banner show it.
+- **Breaking:** the package manager is `pkg` now, not `install`, so `install` can be the file-copying command it is on Linux. `pkg install NAME` does what `install NAME` did, and `pkg remove NAME` replaces `uninstall`. There is no alias. What the manager keeps moves with it the first time 1.1 boots.
+- There is a real `install` now: GNU's, with `-m`, `-d`, `-D`, `-t`, `-T`, `-o`, `-g`, `-p`, `-C`, `-b` and `-v`.
+- `rpm`, `dnf` and `yum` join `apt`, `dpkg` and `pacman` as front-ends of `pkg`: `dnf install jq`, `rpm -qa`, `rpm -qf /usr/bin/jq`. Packages show as release 1, `noarch` (`wasm32` for a WebAssembly program). An `.rpm` cannot be installed here; use `pkg install`.
 
 ## 1.0.0
 

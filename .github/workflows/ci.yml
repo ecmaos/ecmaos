@@ -2,9 +2,9 @@ name: CI
 
 on:
   push:
-    branches: ['feat/1.0.0', 'feat/1.0.0-**', 'main']
+    branches: ['main']
   pull_request:
-    branches: ['feat/1.0.0', 'main']
+    branches: ['main']
   # macOS and Windows cost many more CI minutes than Linux, so they run only when started by hand
   workflow_dispatch:
     inputs:
@@ -60,7 +60,7 @@ jobs:
       - name: Seed kernel .env from template
         run: cp core/kernel/.env.template core/kernel/.env
 
-      # Before the build, which rebuilds the tarball itself and would hide one that was never committed
+      # The folder's copies of the README, API docs and licenses match their sources (the tarball itself is built, not committed)
       - name: Initfs is up to date
         run: pnpm check:initfs
 

@@ -62,7 +62,7 @@ describe('boot over a persisted 0.x filesystem', () => {
 
   it('boots to RUNNING and records the filesystem as migrated', async () => {
     expect(kernel.state).toBe(KernelState.RUNNING)
-    expect(await readFsVersion(kernel.filesystem.fs)).toBe(5)
+    expect(await readFsVersion(kernel.filesystem.fs)).toBe(6)
   })
 
   it('writes a real 7-field /etc/passwd and an /etc/group for the fresh-boot root user (migration 2 is a no-op on an already-current file)', async () => {
@@ -96,7 +96,7 @@ describe('boot over a persisted 0.x filesystem', () => {
     expect(await runFsMigrations({ fs, log: quietLog })).toEqual([])
     await kernel.registerCommands()
 
-    expect(await readFsVersion(fs)).toBe(5)
+    expect(await readFsVersion(fs)).toBe(6)
     expect((await fs.readdir('/bin')).sort()).toEqual(binBefore)
     expect(await fs.readFile('/boot/init', 'utf8')).toBe(DEFAULT_BOOT_INIT)
     expect(await fs.exists('/boot/init.new')).toBe(false)
@@ -134,7 +134,7 @@ describe('boot over a persisted 0.x filesystem', () => {
     await fs.unlink(FS_VERSION_FILE)
     await fs.writeFile('/boot/init', edited)
 
-    expect(await runFsMigrations({ fs, log: quietLog })).toEqual([1, 2, 3, 4, 5])
+    expect(await runFsMigrations({ fs, log: quietLog })).toEqual([1, 2, 3, 4, 5, 6])
     expect(await fs.readFile('/boot/init', 'utf8')).toBe(edited)
     expect(await fs.readFile('/boot/init.new', 'utf8')).toBe(DEFAULT_BOOT_INIT)
   })
@@ -145,9 +145,47 @@ describe('boot over a persisted 0.x filesystem', () => {
     await fs.unlink(FS_VERSION_FILE)
     await fs.writeFile('/boot/init', edited)
 
-    expect(await runFsMigrations({ fs, log: quietLog })).toEqual([1, 2, 3, 4, 5])
+    expect(await runFsMigrations({ fs, log: quietLog })).toEqual([1, 2, 3, 4, 5, 6])
     expect(await fs.readFile('/boot/init', 'utf8')).toBe(edited)
     expect(await fs.readFile('/boot/init.new', 'utf8')).toBe(DEFAULT_BOOT_INIT)
+  })
+
+  it('migration 6 moves the package manager\'s data from install to pkg names, and overwrites nothing at the new name', async () => {
+    const fs = kernel.filesystem.fs
+    await fs.writeFile(FS_VERSION_FILE, '5\n')
+    // a 1.0 machine: the keys and the allow list, the database, and a user's own database, all under the old name
+    expect(await fs.exists('/etc/pkg')).toBe(false)
+    await fs.mkdir('/etc/install', { recursive: true })
+    await fs.writeFile('/etc/install/allow-scripts', '# trusted\nsome-package\n')
+    await fs.mkdir('/var/lib/install', { recursive: true })
+    await fs.writeFile('/var/lib/install/marker.json', 'old')
+    await fs.writeFile('/var/lib/install/extra.json', 'extra')
+    await fs.mkdir('/var/lib/pkg', { recursive: true })
+    await fs.writeFile('/var/lib/pkg/marker.json', 'new')
+    await fs.mkdir('/root/.local/state/install', { recursive: true })
+    await fs.writeFile('/root/.local/state/install/db.json', '{"packages":{}}')
+
+    expect(await runFsMigrations({ fs, log: quietLog })).toEqual([6])
+
+    // a name that is free takes the whole folder
+    expect(await fs.readFile('/etc/pkg/allow-scripts', 'utf8')).toBe('# trusted\nsome-package\n')
+    expect(await fs.exists('/etc/install')).toBe(false)
+    expect(await fs.readFile('/root/.local/state/pkg/db.json', 'utf8')).toBe('{"packages":{}}')
+    expect(await fs.exists('/root/.local/state/install')).toBe(false)
+    // a name that exists keeps what it has and takes what it lacks
+    expect(await fs.readFile('/var/lib/pkg/marker.json', 'utf8')).toBe('new')
+    expect(await fs.readFile('/var/lib/pkg/extra.json', 'utf8')).toBe('extra')
+    expect(await fs.readFile('/var/lib/install/marker.json', 'utf8')).toBe('old')
+    await fs.rm('/var/lib/install', { recursive: true })
+    await fs.rm('/var/lib/pkg/marker.json')
+    await fs.rm('/var/lib/pkg/extra.json')
+  })
+
+  it('migration 6 has nothing to do on a machine that never had the old names', async () => {
+    const fs = kernel.filesystem.fs
+    await fs.writeFile(FS_VERSION_FILE, '5\n')
+    for (const path of ['/var/lib/install', '/var/cache/install', '/etc/install', '/root/.local/state/install', '/root/.cache/install']) expect(await fs.exists(path), path).toBe(false)
+    expect(await runFsMigrations({ fs, log: quietLog })).toEqual([6])
   })
 
   it('keeps an edit of a /boot/init written for the kernel\'s shell, with the header init can run', async () => {
@@ -166,7 +204,7 @@ describe('boot over a persisted 0.x filesystem', () => {
     // same primary group - exercises both "primary group names itself" and "member list grows".
     await fs.writeFile('/etc/passwd', 'alice:1000:100:200:/home/alice:ecmaos\nbob:1001:100:200,300:/home/bob:ecmaos\n')
 
-    expect(await runFsMigrations({ fs, log: quietLog })).toEqual([1, 2, 3, 4, 5])
+    expect(await runFsMigrations({ fs, log: quietLog })).toEqual([1, 2, 3, 4, 5, 6])
 
     const passwd = await fs.readFile('/etc/passwd', 'utf8')
     expect(passwd).toContain('alice:x:1000:100:alice:/home/alice:ecmaos')

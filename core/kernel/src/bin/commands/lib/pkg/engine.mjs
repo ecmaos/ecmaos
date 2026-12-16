@@ -1,5 +1,5 @@
 /**
- * The package engine `install` and `uninstall` share. Installing is in three steps: the whole tree is resolved first
+ * The package engine `pkg` and the front-ends share. Installing is in three steps: the whole tree is resolved first
  * (each package's metadata fetched once, a dependency given a version already installed or planned when its range
  * takes one), then the new tarballs are fetched a few at a time and checked, then each package is unpacked, after its
  * dependencies, and recorded in the scope's database. Only a package asked for by name is linked into `bin` and
@@ -34,7 +34,7 @@ export function parseSpec(text) {
   return { type: 'registry', name: match[1], range: match[2] || undefined }
 }
 
-/** What a dependency's range names, or `undefined` for one `install` cannot fetch (git, a path, a URL, a workspace) */
+/** What a dependency's range names, or `undefined` for one `pkg` cannot fetch (git, a path, a URL, a workspace) */
 function dependencySpec(name, range) {
   const value = String(range ?? '').trim()
   if (value.startsWith('npm:')) {
@@ -264,7 +264,7 @@ export class Engine {
       plan = await this.resolve(requests)
     } catch (error) {
       this.discard(requests)
-      this.err(red(`install: ${error instanceof Error ? error.message : String(error)}`))
+      this.err(red(`pkg: ${error instanceof Error ? error.message : String(error)}`))
       return 1
     }
     this.summary([...plan.values()])
@@ -470,7 +470,7 @@ export class Engine {
     }
   }
 
-  /** Runs one of the package's `ecmaos:` scripts with `sh -c`, as whoever runs `install`, if its scripts may run */
+  /** Runs one of the package's `ecmaos:` scripts with `sh -c`, as whoever runs `pkg`, if its scripts may run */
   async script(node, manifest, name, directory) {
     const command = manifest.scripts?.[name]
     if (!command) return true
@@ -528,7 +528,7 @@ export class Engine {
     this.linkRuntime(entry, manifest, directory)
     // a copyleft program's source is a package of its own (`NAME-src`, the same version)
     const source = manifest.ecmaos?.source
-    if (typeof source === 'string') this.out(blue(`Corresponding source: install ${source.replace(/@[^@/]+$/, '')}`))
+    if (typeof source === 'string') this.out(blue(`Corresponding source: pkg install ${source.replace(/@[^@/]+$/, '')}`))
     entry.linked = true
     this.db.set(entry)
     return true
@@ -545,7 +545,7 @@ export class Engine {
     const source = join(directory, runtime, 'usr')
     if (!exists(source)) return
     if (!this.scope.system) {
-      this.err(yellow(`${entry.name}@${entry.version} needs files under /usr, which only a system install puts in place (sudo install -g ${entry.name})`))
+      this.err(yellow(`${entry.name}@${entry.version} needs files under /usr, which only a system install puts in place (sudo pkg install -g ${entry.name})`))
       return
     }
     try {
@@ -617,7 +617,7 @@ export class Engine {
     const files = modulesOf(manifest)
     if (!files.length) return true
     if (!this.scope.system) {
-      this.err(yellow(`${entry.name}@${entry.version} ships kernel modules, which only a system install puts in place (sudo install -g ${entry.name})`))
+      this.err(yellow(`${entry.name}@${entry.version} ships kernel modules, which only a system install puts in place (sudo pkg install -g ${entry.name})`))
       return true
     }
     try {
@@ -731,7 +731,7 @@ export class Engine {
   orphanHint() {
     const orphans = this.db.orphans()
     if (!orphans.length) return
-    this.out(`The following packages were installed as dependencies and are no longer required:\n  ${orphans.map(entry => keyOf(entry.name, entry.version)).join('\n  ')}\nUse 'install autoremove' to remove them.`)
+    this.out(`The following packages were installed as dependencies and are no longer required:\n  ${orphans.map(entry => keyOf(entry.name, entry.version)).join('\n  ')}\nUse 'pkg autoremove' to remove them.`)
   }
 
   // Removing

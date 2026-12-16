@@ -110,7 +110,10 @@ describe('Filesystem', async () => {
 
   it('should write a real /etc/os-release and /etc/hostname', async () => {
     const osRelease = await kernel.filesystem.fs.readFile('/etc/os-release', 'utf-8')
-    expect(osRelease).toContain(`VERSION="${kernel.version}"`)
+    expect(osRelease).toContain(`VERSION_ID="${kernel.version}"`)
+    // the release's name (a wind), which lsb_release -c prints
+    expect(kernel.codename).not.toBe('')
+    expect(osRelease).toContain(`VERSION_CODENAME=${kernel.codename}\n`)
 
     const hostname = await kernel.filesystem.fs.readFile('/etc/hostname', 'utf-8')
     expect(hostname.trim().length).toBeGreaterThan(0)

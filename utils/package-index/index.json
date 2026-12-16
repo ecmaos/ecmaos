@@ -94,7 +94,7 @@
       "provided": "node is part of ecmaOS (/bin/node)"
     },
     "npm": {
-      "provided": "npm is part of ecmaOS (/bin/npm), on top of install"
+      "provided": "npm is part of ecmaOS (/bin/npm), on top of pkg"
     },
     "coreutils": {
       "provided": "the core utilities are part of ecmaOS"
@@ -619,13 +619,13 @@
       "provided": "notify-send is part of ecmaOS"
     },
     "yarnpkg": {
-      "provided": "yarn is part of ecmaOS (/bin/yarn), on top of install"
+      "provided": "yarn is part of ecmaOS (/bin/yarn), on top of pkg"
     },
     "yarn": {
-      "provided": "yarn is part of ecmaOS (/bin/yarn), on top of install"
+      "provided": "yarn is part of ecmaOS (/bin/yarn), on top of pkg"
     },
     "pnpm": {
-      "provided": "pnpm is part of ecmaOS (/bin/pnpm), on top of install"
+      "provided": "pnpm is part of ecmaOS (/bin/pnpm), on top of pkg"
     },
     "ca-certificates": {
       "provided": "the certificate authorities are the browser's"
@@ -646,12 +646,168 @@
     "man-db": "man-db",
     "nodejs": "nodejs",
     "yarn": {
-      "provided": "yarn is part of ecmaOS (/bin/yarn), on top of install"
+      "provided": "yarn is part of ecmaOS (/bin/yarn), on top of pkg"
     },
     "pnpm": {
-      "provided": "pnpm is part of ecmaOS (/bin/pnpm), on top of install"
+      "provided": "pnpm is part of ecmaOS (/bin/pnpm), on top of pkg"
     },
     "python-pip": "pip"
+  },
+  "rpm": {
+    "acl": {
+      "provided": "getfacl and setfacl are part of ecmaOS"
+    },
+    "alsa-utils": "audio",
+    "at": {
+      "provided": "at is part of ecmaOS"
+    },
+    "attr": {
+      "provided": "getfattr and setfattr are part of ecmaOS"
+    },
+    "bind-utils": {
+      "provided": "dig, nslookup and host are part of ecmaOS"
+    },
+    "ca-certificates": {
+      "provided": "the certificate authorities are the browser's"
+    },
+    "cronie": {
+      "provided": "cron and crontab are part of ecmaOS"
+    },
+    "diffutils": {
+      "provided": "diff, cmp and diff3 are part of ecmaOS"
+    },
+    "dnf": {
+      "provided": "dnf is part of ecmaOS (/bin/dnf), on top of pkg"
+    },
+    "dos2unix": {
+      "provided": "dos2unix is part of ecmaOS"
+    },
+    "fd-find": "fd",
+    "figlet": "figlet",
+    "file": {
+      "provided": "file is part of ecmaOS"
+    },
+    "findutils": {
+      "provided": "find, xargs and locate are part of ecmaOS"
+    },
+    "fortune-mod": "fortune",
+    "glibc-langpack-en": {
+      "provided": "locale and localectl are part of ecmaOS, with the languages it has translations for"
+    },
+    "gnupg2": {
+      "provided": "gpg is part of ecmaOS"
+    },
+    "hostname": {
+      "provided": "hostname is part of ecmaOS"
+    },
+    "inotify-tools": {
+      "provided": "inotifywait is part of ecmaOS"
+    },
+    "iproute": {
+      "provided": "ip and ss are part of ecmaOS"
+    },
+    "iputils": {
+      "provided": "ping is part of ecmaOS"
+    },
+    "kmod": {
+      "provided": "insmod, rmmod, modprobe, lsmod and modinfo are part of ecmaOS"
+    },
+    "less": "less",
+    "libnotify": {
+      "provided": "notify-send is part of ecmaOS"
+    },
+    "lua": "lua",
+    "mlocate": {
+      "provided": "locate and updatedb are part of ecmaOS"
+    },
+    "ncurses": {
+      "provided": "tput, reset and clear are part of ecmaOS"
+    },
+    "nmap-ncat": {
+      "provided": "nc is part of ecmaOS"
+    },
+    "openssh-clients": "dropbear",
+    "openssh-server": "dropbear",
+    "passwd": {
+      "provided": "passwd, chsh and chage are part of ecmaOS"
+    },
+    "pciutils": "lspci",
+    "perl-interpreter": "perl",
+    "plocate": {
+      "provided": "locate and updatedb are part of ecmaOS"
+    },
+    "pnpm": {
+      "provided": "pnpm is part of ecmaOS (/bin/pnpm), on top of pkg"
+    },
+    "procps-ng": {
+      "provided": "ps, top, free, pgrep, pkill, kill, uptime, w and watch are part of ecmaOS"
+    },
+    "psmisc": {
+      "provided": "killall, pstree and fuser are part of ecmaOS"
+    },
+    "python-unversioned-command": "python3",
+    "python3-pip": "pip",
+    "quickjs": "qjs",
+    "quota": {
+      "provided": "quota is part of ecmaOS"
+    },
+    "redhat-lsb-core": {
+      "provided": "lsb_release is part of ecmaOS"
+    },
+    "ripgrep": "rg",
+    "rpm": {
+      "provided": "rpm is part of ecmaOS (/bin/rpm), on top of pkg"
+    },
+    "shadow-utils": {
+      "provided": "useradd, usermod and userdel are part of ecmaOS"
+    },
+    "strace": {
+      "provided": "strace is part of ecmaOS"
+    },
+    "systemd": {
+      "provided": "systemctl, journalctl and timedatectl are part of ecmaOS"
+    },
+    "sysvinit-tools": {
+      "provided": "init, runlevel and telinit are part of ecmaOS"
+    },
+    "tzdata": {
+      "provided": "the time zones are the browser's; timedatectl and /etc/timezone choose one"
+    },
+    "usbutils": "lsusb",
+    "util-linux": {
+      "provided": "the commands of util-linux that ecmaOS has (mount, lsblk, findmnt, lscpu, script, su and more) are part of ecmaOS"
+    },
+    "util-linux-core": {
+      "provided": "the commands of util-linux that ecmaOS has (mount, lsblk, findmnt, lscpu, script, su and more) are part of ecmaOS"
+    },
+    "util-linux-user": {
+      "provided": "chsh is part of ecmaOS"
+    },
+    "vim-common": "vim",
+    "vim-enhanced": "vim",
+    "vim-filesystem": "vim",
+    "vim-minimal": "vim",
+    "which": {
+      "provided": "which, run-parts and the rest of debianutils are part of ecmaOS"
+    },
+    "wmctrl": {
+      "provided": "wmctrl is part of ecmaOS"
+    },
+    "xclip": {
+      "provided": "xclip is part of ecmaOS"
+    },
+    "xxd": {
+      "provided": "xxd is part of ecmaOS"
+    },
+    "yarnpkg": {
+      "provided": "yarn is part of ecmaOS (/bin/yarn), on top of pkg"
+    },
+    "yum": {
+      "provided": "yum is part of ecmaOS (/bin/yum), on top of pkg"
+    },
+    "zenity": {
+      "provided": "zenity is part of ecmaOS"
+    }
   },
   "commands": {
     "bc": "bc",

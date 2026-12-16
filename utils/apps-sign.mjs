@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Signs what is published under `@ecmaos-apps`, so `install` can check a package against the project's key and not only
+// Signs what is published under `@ecmaos-apps`, so `pkg` can check a package against the project's key and not only
 // against the registry it came from (a stolen registry token cannot move `latest` or swap a tarball without the key).
 //
 //   node utils/apps-sign.mjs keygen PRIVATE_KEY_FILE      make an Ed25519 key: the private key goes to the file (PEM,

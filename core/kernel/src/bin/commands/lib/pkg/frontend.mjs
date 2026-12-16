@@ -27,7 +27,7 @@ export class Failure extends Error {
 
 /**
  * The scope, database, registry, engine and index a front-end works with. `options.global` / `options.user` pick the
- * scope as `install` does; `options.project` is a directory for an `npm`-style project install. The engine is quiet:
+ * scope as `pkg` does; `options.project` is a directory for an `npm`-style project install. The engine is quiet:
  * the front-end tells the story. `options.placed(node)` hears each package as it is unpacked.
  */
 export function openSession(options = {}) {

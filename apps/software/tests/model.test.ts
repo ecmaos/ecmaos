@@ -4,16 +4,16 @@ import { Software, installCommand, quote, reason, removeCommand } from '../src/m
 
 describe('the commands the window runs', () => {
   it('installs for me as the caller, and for everyone behind sudo with the password from a file', () => {
-    expect(installCommand('@ecmaos-apps/vim', 'me', false)).toBe(`install '@ecmaos-apps/vim'`)
-    expect(installCommand('@ecmaos-apps/vim', 'me', true)).toBe(`install -g '@ecmaos-apps/vim'`)
-    expect(installCommand('vim', 'everyone', true)).toBe(`install -g 'vim'`)
-    expect(installCommand('vim', 'everyone', false, '/tmp/.pw')).toBe(`sudo -S install -g 'vim' < '/tmp/.pw'`)
+    expect(installCommand('@ecmaos-apps/vim', 'me', false)).toBe(`pkg install '@ecmaos-apps/vim'`)
+    expect(installCommand('@ecmaos-apps/vim', 'me', true)).toBe(`pkg install -g '@ecmaos-apps/vim'`)
+    expect(installCommand('vim', 'everyone', true)).toBe(`pkg install -g 'vim'`)
+    expect(installCommand('vim', 'everyone', false, '/tmp/.pw')).toBe(`sudo -S pkg install -g 'vim' < '/tmp/.pw'`)
     expect(() => installCommand('vim', 'everyone', false)).toThrow(/password/)
   })
 
   it('removes from where the package is', () => {
-    expect(removeCommand('vim', false, false)).toBe(`install remove 'vim'`)
-    expect(removeCommand('vim', true, true)).toBe(`install -g remove 'vim'`)
+    expect(removeCommand('vim', false, false)).toBe(`pkg remove 'vim'`)
+    expect(removeCommand('vim', true, true)).toBe(`pkg remove -g 'vim'`)
     expect(removeCommand('vim', true, false, '/tmp/.pw')).toContain(`sudo -S`)
   })
 

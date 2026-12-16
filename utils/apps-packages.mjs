@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Turns the prebuilt WebAssembly programs of `@ecmaos/coreutils` and `@ecmaos/coreutils-copyleft` into npm packages
-// under the `@ecmaos-apps` scope, which `install` (and so `apt`, `pacman`) installs like any other package.
+// under the `@ecmaos-apps` scope, which `pkg` (and so `apt`, `pacman`) installs like any other package.
 //
 //   node utils/apps-packages.mjs build OUT [name...]   write OUT/NAME/ for the named programs (all if none): package.json,
 //                                                      NAME.wasm, a README, and the runtime files unpacked
@@ -144,7 +144,7 @@ export function buildScript(entry, out) {
     `It depends on ${Object.keys(entry.script.dependencies).map(name => `\`${name}\``).join(', ')}, so installing it installs Python.`,
     '',
     '```sh',
-    `sudo install -g ${manifest.name}   # or: apt install ${entry.script.names.apt?.[0] ?? entry.name}`,
+    `sudo pkg install -g ${manifest.name}   # or: apt install ${entry.script.names.apt?.[0] ?? entry.name}`,
     '```',
     ''
   ].join('\n'))
@@ -193,7 +193,7 @@ export function manifestFor({ name, program, manifest, copyleft }) {
 
 /**
  * The start menu entries of the programs (`utils/package-index/launchers.json`, by program name). The boot catalog
- * carries them for the programs it installs; a program's package ships its own, which `install` links into
+ * carries them for the programs it installs; a program's package ships its own, which `pkg` links into
  * `/usr/share/applications`.
  */
 export const launchers = () => Object.fromEntries(Object.entries(read(path.join(import.meta.dirname, 'package-index/launchers.json'))).filter(([name]) => !name.startsWith('_')))
@@ -244,7 +244,7 @@ export function build(entry, out) {
     `${entry.program.description}, built for ecmaOS as WebAssembly (upstream ${entry.program.version}, ${entry.program.license}).`,
     '',
     '```sh',
-    `sudo install -g ${manifest.name}   # or: apt install ${entry.name}`,
+    `sudo pkg install -g ${manifest.name}   # or: apt install ${entry.name}`,
     '```',
     '',
     `Upstream: ${entry.program.homepage}`,
@@ -255,7 +255,7 @@ export function build(entry, out) {
       `${entry.program.license}. The Corresponding Source of this package (the upstream archives, our patches and the build recipe) is the package \`${SCOPE}/${entry.name}-src\`, version ${versionOf(entry.program)}, on the registry this package came from:`,
       '',
       '```sh',
-      `apt source ${entry.name}      # or: install ${SCOPE}/${entry.name}-src`,
+      `apt source ${entry.name}      # or: pkg install ${SCOPE}/${entry.name}-src`,
       '```',
       '',
       'Anyone who passes this package on, or mirrors it, must pass on or mirror the source package with it.'
@@ -333,7 +333,7 @@ export function buildSource(entry, out) {
     '- `build/` - the scripts that turn them into the program (our changes to the source are in them)',
     '- `toolchain/` - the pins of the compiler and libc the program is built with' + (entry.program.toolchain === 'wali' ? ', and the patches to WALI\'s musl and compiler-rt (`wali/`)' : ''),
     '',
-    `Installed with \`apt source ${entry.name}\` or \`install ${SCOPE}/${entry.name}-src\`.`,
+    `Installed with \`apt source ${entry.name}\` or \`pkg install ${SCOPE}/${entry.name}-src\`.`,
     ''
   ].join('\n'))
   return directory
@@ -415,7 +415,7 @@ export function buildGroups(out) {
     mkdirSync(directory, { recursive: true })
     writeFileSync(path.join(directory, 'package.json'), JSON.stringify(manifest, null, 2) + '\n')
     writeFileSync(path.join(directory, 'LICENSE'), licenseTextFor(manifest.license))
-    writeFileSync(path.join(directory, 'README.md'), [`# ${manifest.name}`, '', `${entry.description}.`, '', 'It installs:', '', ...Object.keys(manifest.dependencies).map(dependency => `- ${dependency}`), '', '```sh', `sudo install -g ${manifest.name}`, '```', ''].join('\n'))
+    writeFileSync(path.join(directory, 'README.md'), [`# ${manifest.name}`, '', `${entry.description}.`, '', 'It installs:', '', ...Object.keys(manifest.dependencies).map(dependency => `- ${dependency}`), '', '```sh', `sudo pkg install -g ${manifest.name}`, '```', ''].join('\n'))
     written.push(directory)
   }
   for (const [name, group] of Object.entries(groups)) write('group', name, group)

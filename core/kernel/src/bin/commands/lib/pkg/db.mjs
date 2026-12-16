@@ -26,9 +26,9 @@ export function scopeOf(options = {}) {
       lib: '/usr/lib',
       bin: '/usr/bin',
       share: '/usr/share',
-      db: '/var/lib/install/db.json',
+      db: '/var/lib/pkg/db.json',
       excluded: '/etc/ecmaos/profile.d/excluded.json',
-      cache: '/var/cache/install'
+      cache: '/var/cache/pkg'
     }
   }
   const home = env['HOME'] || '/root'
@@ -37,9 +37,9 @@ export function scopeOf(options = {}) {
     lib: join(home, '.local/lib'),
     bin: join(home, '.local/bin'),
     share: join(home, '.local/share'),
-    db: join(home, '.local/state/install/db.json'),
+    db: join(home, '.local/state/pkg/db.json'),
     excluded: join(home, '.config/ecmaos/excluded.json'),
-    cache: join(home, '.cache/install')
+    cache: join(home, '.cache/pkg')
   }
 }
 

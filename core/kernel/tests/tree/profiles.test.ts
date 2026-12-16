@@ -81,7 +81,7 @@ describe('the profile at boot', () => {
     expect(await minimal.filesystem.fs.exists(PROFILE_FILE)).toBe(false)
   }, 60_000)
   it('records the profile in the install database: seeded programs, groups and the profile as the one explicit package', async () => {
-    const db = JSON.parse(await minimal.filesystem.fs.readFile('/var/lib/install/db.json', 'utf8')).packages as Record<string, { explicit: boolean, seeded?: boolean, file?: string, dependencies: Record<string, string> }>
+    const db = JSON.parse(await minimal.filesystem.fs.readFile('/var/lib/pkg/db.json', 'utf8')).packages as Record<string, { explicit: boolean, seeded?: boolean, file?: string, dependencies: Record<string, string> }>
     const profile = db['@ecmaos-apps/profile-minimal@1.0.0']!
     expect(profile.explicit).toBe(true)
     expect(Object.keys(profile.dependencies)).toEqual(expect.arrayContaining(['@ecmaos-apps/bash', '@ecmaos-apps/group-compression']))
@@ -100,8 +100,8 @@ describe('the profile at boot', () => {
       const code = await minimal.shell.execute(`${command} > /tmp/p.out 2> /tmp/p.err`)
       return { code, out: await fs.readFile('/tmp/p.out', 'utf8'), err: await fs.readFile('/tmp/p.err', 'utf8') }
     }
-    expect((await run('install list --all')).out).toMatch(/@ecmaos-apps\/xz@.* \[dependency\]/)
-    expect((await run('install remove @ecmaos-apps/xz')).code).toBe(0)
+    expect((await run('pkg list --all')).out).toMatch(/@ecmaos-apps\/xz@.* \[dependency\]/)
+    expect((await run('pkg remove @ecmaos-apps/xz')).code).toBe(0)
     expect(await fs.exists('/bin/xz')).toBe(false)
     expect(JSON.parse(await fs.readFile('/etc/ecmaos/profile.d/excluded.json', 'utf8'))).toContain('@ecmaos-apps/xz')
     expect(await fs.exists('/usr/lib/@ecmaos-apps/group-compression/1.0.0/package.json')).toBe(true)

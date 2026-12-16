@@ -3,9 +3,9 @@
  * `NAME: command not found`. It reads the package index (no network), prints on standard error and ends with 127, which
  * is the status of the command that was not found. It never installs anything.
  */
-import { scopeOf } from './lib/install/db.mjs'
-import { hintFor } from './lib/install/hint.mjs'
-import { loadIndex } from './lib/install/names.mjs'
+import { scopeOf } from './lib/pkg/db.mjs'
+import { hintFor } from './lib/pkg/hint.mjs'
+import { loadIndex } from './lib/pkg/names.mjs'
 
 const { argv, exit, write, geteuid } = globalThis.ecmaosSyscalls
 

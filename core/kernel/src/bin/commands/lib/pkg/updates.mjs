@@ -1,4 +1,4 @@
-/** What is newer than what is installed, from the registry: shared by `install` and the front-ends */
+/** What is newer than what is installed, from the registry: shared by `pkg` and the front-ends */
 
 import semver from 'semver'
 
